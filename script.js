@@ -3,7 +3,31 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+    // --- 0. AI LOADER & FADE IN LOGIC ---
+    const aiLoader = document.getElementById('ai-loader');
     
+    // Lock scroll while loading
+    document.body.style.overflow = 'hidden';
+    
+    setTimeout(() => {
+        if (aiLoader) {
+            aiLoader.classList.add('hidden');
+        }
+        
+        // After loader fades out, allow scroll and fade in page
+        setTimeout(() => {
+            document.body.classList.add('page-loaded');
+            document.body.style.overflow = '';
+            
+            // Trigger initial reveal animations manually after load
+            document.querySelectorAll('#home .reveal-text, #home .reveal-image, #main-navbar').forEach(el => {
+                el.classList.add('is-visible');
+            });
+        }, 500); // Wait for the loader to start fading out before showing page
+
+    }, 2500); // 2.5 seconds loading time
+
     // --- 1. SMOOTH SCROLL WITH LENIS (Optimized for Trackpads) ---
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lenis = null;
@@ -55,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const handleScrollEffects = () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        
+
         // 2a. Scroll Progress Bar
         if (progressBar && docHeight > 0) {
             const progress = (scrollTop / docHeight) * 100;
@@ -105,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = narrativeSection.getBoundingClientRect();
         const sectionHeight = rect.height;
         const viewHeight = window.innerHeight;
-        
+
         // Calculate progress (0 when top touches viewport top, 1 when bottom touches viewport top)
         const progress = -rect.top / (sectionHeight - viewHeight);
 
@@ -265,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) closeLightbox();
         });
-        
+
         // Escape key support
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && lightbox.classList.contains('open')) {
@@ -276,22 +300,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 7. CONTACT FORM SUBMISSION ---
     const contactForm = document.getElementById('cadastro-form');
-    
+
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const emailInput = document.getElementById('email');
             const submitBtn = contactForm.querySelector('.cta-button');
             const originalBtnText = submitBtn.innerHTML;
-            
+
             emailInput.disabled = true;
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
                 <span>Aguardando...</span>
                 <span class="material-symbols-outlined animate-spin" style="animation: spin 1s linear infinite;">sync</span>
             `;
-            
+
             // Simulate API request
             setTimeout(() => {
                 submitBtn.style.backgroundColor = '#2e7d32'; // Success green
@@ -300,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span>Reserva Solicitada!</span>
                     <span class="material-symbols-outlined">check_circle</span>
                 `;
-                
+
                 setTimeout(() => {
                     emailInput.disabled = false;
                     emailInput.value = '';
@@ -309,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     submitBtn.style.color = '';
                     submitBtn.innerHTML = originalBtnText;
                 }, 4000);
-                
+
             }, 1500);
         });
     }
