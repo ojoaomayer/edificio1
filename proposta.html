@@ -106,6 +106,7 @@ button,input,textarea{font:inherit;color:inherit}
 .hint{font-size:12px;color:var(--faint)}
 .hint b{font-weight:500;color:var(--mute)}
 .err{font-size:13px;color:#e08a7a;flex-basis:100%}
+.err a{text-decoration:underline;text-underline-offset:2px}
 .err:empty{display:none}
 .skip{background:none;border:0;padding:0;font-size:13px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,231,222,.3)}
 .skip:hover{color:var(--ink)}
@@ -517,7 +518,7 @@ const FORM_ENDPOINT = "/api/lead";
         if (!r.ok) throw 0;
       } catch {
         btn.disabled = false; bs.textContent = 'Enviar respostas';
-        err.textContent = 'Não foi possível enviar agora. Tente de novo ou escreva para contato@nivium.com.br.';
+        err.innerHTML = 'Não foi possível enviar agora. Tente de novo, ligue para <a href="tel:+5542991667003">(42) 99166-7003</a> ou escreva para <a href="mailto:contato@nivium.com.br">contato@nivium.com.br</a>.';
         return;
       }
       btn.disabled = false; bs.textContent = 'Enviar respostas';
