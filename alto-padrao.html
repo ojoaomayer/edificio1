@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Atelier — Imóveis de exceção</title>
+<meta name="description" content="Casa Atelier: curadoria de imóveis de exceção em São Paulo e no Litoral Norte. Vitrine criada pela Nivium para imobiliárias de alto padrão.">
+<link rel="icon" type="image/png" href="src/logo/dark-crop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/*
+  CASA ATELIER — vitrine Nivium para imobiliárias de alto padrão.
+  Conceito: galeria de arte. Papel marfim, tinta quase preta, verde-musgo como única cor.
+  Assinaturas: imagem que se abre com o scroll, índice de imóveis com prévia flutuante,
+  letreiro de bairros que responde à velocidade do scroll.
+*/
+:root{
+  --paper:#f2ede4; --paper2:#e9e2d6; --ink:#151311; --mute:rgba(21,19,17,.6); --faint:rgba(21,19,17,.38);
+  --line:rgba(21,19,17,.14); --green:#23392d;
+  --out:cubic-bezier(.16,1,.3,1); --ease:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(20px,4vw,60px);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--green);color:var(--paper)}
+html{scrollbar-width:thin;scrollbar-color:rgba(21,19,17,.3) var(--paper)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1480px;margin:0 auto;padding-inline:var(--pad)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform 1.3s var(--out);transition-delay:var(--d,0s)}
+.in .mask>span,.mask.in>span{transform:none}
+[data-rv]{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--out),transform 1.2s var(--out);transition-delay:var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--paper);mix-blend-mode:difference;transition:width .5s var(--out),height .5s var(--out),margin .5s var(--out);display:none}
+.has-cursor .cursor{display:block}
+.cursor.hov{width:56px;height:56px;margin:-28px 0 0 -28px}
+.has-cursor,.has-cursor *{cursor:none!important}
+.has-cursor input,.has-cursor textarea{cursor:text!important}
+
+/* ---------- preloader ---------- */
+.loader{position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--paper);display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease)}
+.loader.done{clip-path:inset(0 0 100% 0)}
+.loader .stack{position:relative;width:clamp(160px,18vw,260px);aspect-ratio:3/4}
+.loader .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.loader .stack img.on{opacity:1}
+.loader .n{position:absolute;right:var(--pad);bottom:clamp(16px,3vw,40px);font-family:var(--serif);font-size:clamp(80px,14vw,220px);line-height:.8;font-variant-numeric:tabular-nums}
+.loader .b{position:absolute;left:var(--pad);bottom:clamp(24px,3.4vw,48px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;mix-blend-mode:difference;color:#f2ede4}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:78px}
+.brand{font-family:var(--serif);font-size:26px;letter-spacing:-.01em}
+.brand i{font-style:italic}
+.nav ul{display:flex;gap:clamp(16px,2.6vw,40px);list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.06em}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--out)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- hero com imagem que se abre ---------- */
+.zoom{position:relative;height:260vh}
+.zoom .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--paper)}
+.zoom .frame{position:absolute;inset:0;clip-path:inset(calc(26% * (1 - var(--p,0))) calc(37% * (1 - var(--p,0))) round calc(4px * (1 - var(--p,0))));will-change:clip-path}
+.zoom .frame img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.35 - .33 * var(--p,0)))}
+.zoom .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));opacity:var(--p,0)}
+.zoom h1{position:absolute;inset:0;margin:0;pointer-events:none;color:#f2ede4;mix-blend-mode:difference;font-weight:400}
+.zoom h1 .w{position:absolute;top:50%;font-family:var(--serif);font-size:clamp(64px,12vw,210px);line-height:.85;letter-spacing:-.035em;white-space:nowrap}
+.zoom h1 .w1{right:calc(63% + 2vw);transform:translate(calc(var(--p,0) * -30vw),-50%)}
+.zoom h1 .w2{left:calc(63% + 2vw);width:31vw;white-space:normal;font-size:clamp(48px,8vw,140px);line-height:.9;transform:translate(calc(var(--p,0) * 30vw),-50%);font-style:italic}
+.zoom h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--out)}
+.ready .zoom h1 .w>span{transform:none}
+.ready .zoom h1 .w2>span{transition-delay:.12s}
+.zoom .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:calc(1 - var(--p,0) * 3)}
+.zoom .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#f2ede4;opacity:calc((var(--p,0) - .82) * 6)}
+.zoom .cap strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,64px);line-height:1;letter-spacing:-.02em}
+.zoom .cap span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+
+/* ---------- manifesto ---------- */
+.intro{padding:clamp(110px,15vw,220px) 0}
+.intro .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.intro .lbl{grid-column:1/4}
+.intro h2{grid-column:4/13;margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,76px);line-height:1.02;letter-spacing:-.025em}
+.intro h2 em{color:var(--green)}
+.intro p{grid-column:7/12;margin:clamp(30px,4vw,56px) 0 0;color:var(--mute);font-size:17px;max-width:46ch}
+
+/* ---------- índice de imóveis ---------- */
+.index{padding:0 0 clamp(100px,12vw,180px)}
+.index .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+.index h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.9;letter-spacing:-.03em}
+.index h2 sup{font-family:var(--sans);font-size:14px;letter-spacing:0;vertical-align:top;margin-left:6px;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:none;padding:10px 18px;border-radius:999px;font-size:13px;transition:background .4s,color .4s,border-color .4s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:60px 2.2fr 1.5fr 1fr 1fr 40px;gap:20px;align-items:center;border-bottom:1px solid var(--line);max-height:140px;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s,border-color .5s}
+.row a{display:contents}
+.row>a>*{padding:30px 0}
+.row .n{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.row .t{font-family:var(--serif);font-size:clamp(26px,2.6vw,42px);line-height:1;letter-spacing:-.02em;transition:transform .8s var(--out),color .4s}
+.row .b,.row .a{font-size:14px;color:var(--mute)}
+.row .p{font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.row .arr{justify-self:end;transition:transform .6s var(--out)}
+.row .thumb{display:none}
+.row:hover .t{transform:translateX(14px);color:var(--green)}
+.row:hover .arr{transform:translateX(6px) rotate(-45deg)}
+.row.off{max-height:0;opacity:0;border-color:transparent}
+.preview{position:fixed;left:0;top:0;z-index:40;width:clamp(240px,22vw,340px);aspect-ratio:4/5;margin:-200px 0 0 -170px;pointer-events:none;overflow:hidden;clip-path:inset(50% 50% 50% 50%);transition:clip-path .7s var(--ease)}
+.preview.on{clip-path:inset(0 0 0 0)}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .5s,transform 1s var(--out)}
+.preview img.on{opacity:1;transform:scale(1)}
+
+/* ---------- destaque ---------- */
+.feat{background:var(--green);color:var(--paper)}
+.feat .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.feat .side{grid-column:1/6;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px 0 60px}
+.feat .lbl{color:rgba(242,237,228,.6)}
+.feat h2{margin:18px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(52px,7vw,120px);line-height:.88;letter-spacing:-.035em}
+.feat .desc{margin:28px 0 0;max-width:40ch;color:rgba(242,237,228,.72)}
+.feat dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:36px 0 0}
+.feat dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,237,228,.55)}
+.feat dd{margin:0;font-family:var(--serif);font-size:30px;line-height:1.1}
+.feat .ctr{margin-top:auto;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.feat .ctr i{flex:1;max-width:200px;height:1px;background:rgba(242,237,228,.25);position:relative}
+.feat .ctr i b{position:absolute;inset:0;background:var(--paper);transform-origin:left;transform:scaleX(.25);transition:transform .8s var(--out)}
+.feat .imgs{grid-column:7/13;padding:12vh 0;display:flex;flex-direction:column;gap:12vh}
+.feat .imgs figure{margin:0}
+.feat .imgs .ph{overflow:hidden;aspect-ratio:4/5;clip-path:inset(12% 8% 12% 8%);transition:clip-path 1.4s var(--ease)}
+.feat .imgs figure.in .ph{clip-path:inset(0 0 0 0)}
+.feat .imgs img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 1.8s var(--out)}
+.feat .imgs figure.in img{transform:scale(1)}
+.feat .imgs figcaption{margin-top:12px;font-size:13px;color:rgba(242,237,228,.6)}
+
+/* ---------- letreiro de bairros ---------- */
+.marq{padding:clamp(70px,9vw,130px) 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.marq .track{display:flex;white-space:nowrap;will-change:transform}
+.marq .track span{flex:none;font-family:var(--serif);font-size:clamp(60px,10vw,170px);line-height:1;letter-spacing:-.03em;padding-right:.35em}
+.marq .track span:nth-child(even){font-style:italic;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.marq .track span::after{content:"✦";font-size:.3em;vertical-align:middle;margin-left:.6em;color:var(--green);-webkit-text-stroke:0}
+
+/* ---------- serviços ---------- */
+.serv{padding:clamp(100px,12vw,180px) 0}
+.serv .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,6vw,80px)}
+.serv .head h2{grid-column:1/8;margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,84px);line-height:.95;letter-spacing:-.03em}
+.serv .head p{grid-column:9/13;align-self:end;margin:0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.card{position:relative;padding:34px 28px 40px 0;border-right:1px solid var(--line);overflow:hidden}
+.card+.card{padding-left:28px}
+.card:last-child{border-right:0}
+.card::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .8s var(--ease);z-index:0}
+.card>*{position:relative;z-index:1;transition:color .6s}
+.card:hover::before{transform:none}
+.card:hover>*{color:var(--paper)}
+.card .n{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.card h3{margin:70px 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,42px);line-height:1;letter-spacing:-.02em}
+.card p{margin:0;color:var(--mute);max-width:34ch;font-size:15px}
+.card:hover p,.card:hover .n{color:rgba(242,237,228,.7)}
+
+/* ---------- números ---------- */
+.stats{padding:0 0 clamp(100px,12vw,180px)}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stats li{border-top:1px solid var(--line);padding-top:22px}
+.stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,140px);line-height:.85;letter-spacing:-.04em}
+.stats small{display:block;margin-top:14px;color:var(--mute);font-size:14px;max-width:28ch}
+
+/* ---------- contato ---------- */
+.contact{background:var(--ink);color:var(--paper);padding:clamp(100px,13vw,190px) 0 0;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.contact h2{grid-column:1/-1;margin:0 0 clamp(50px,7vw,100px);font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,240px);line-height:.82;letter-spacing:-.045em}
+.contact h2 em{color:#9fb5a3}
+.contact .side{grid-column:1/5}
+.contact .side p{color:rgba(242,237,228,.65);margin:0 0 30px;max-width:36ch}
+.mag{display:inline-grid;place-items:center;width:clamp(130px,12vw,170px);aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--ink);font-size:14px;letter-spacing:.04em;border:0;transition:transform .6s var(--out)}
+.mag span{display:block;transition:transform .6s var(--out)}
+form{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:30px 24px;align-content:start}
+.f{display:flex;flex-direction:column;position:relative}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,237,228,.55);margin-bottom:10px;padding:0}
+.f input,.f textarea{background:none;border:0;border-bottom:1px solid rgba(242,237,228,.28);padding:8px 0 12px;font-size:18px;border-radius:0;color:var(--paper)}
+.f textarea{resize:vertical;min-height:90px}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--paper)}
+.f .err{font-size:12px;color:#e7a98f;margin-top:6px}
+fieldset.f{border:0;margin:0;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid rgba(242,237,228,.3);border-radius:999px;font-size:14px;transition:background .3s,color .3s}
+.pills input:checked+span{background:var(--paper);color:var(--ink)}
+.pills input:focus-visible+span{outline:2px solid #9fb5a3;outline-offset:2px}
+.send{grid-column:1/-1;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.send small{color:rgba(242,237,228,.45);font-size:13px}
+.done{grid-column:6/13;display:none}
+.done h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,64px);line-height:1;margin:0 0 14px}
+.done p{color:rgba(242,237,228,.65)}
+.sent form{display:none}.sent .done{display:block}
+footer{margin-top:clamp(90px,11vw,160px);border-top:1px solid rgba(242,237,228,.14)}
+footer .wrap{display:flex!important;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:24px;font-size:12px;color:rgba(242,237,228,.5)}
+footer a{display:inline-flex;align-items:center;gap:10px;color:rgba(242,237,228,.75);transition:color .3s}
+footer a:hover{color:var(--paper)}
+footer img{height:15px;width:auto}
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px){
+  .nav ul li:not(:last-child){display:none}
+  .zoom{height:200vh}
+  .zoom .frame{clip-path:inset(calc(30% * (1 - var(--p,0))) calc(22% * (1 - var(--p,0))))}
+  .zoom h1 .w{font-size:clamp(52px,15vw,110px)}
+  .zoom h1 .w1{right:auto;left:var(--pad);top:18%;transform:translate(calc(var(--p,0) * -80vw),0)}
+  .zoom h1 .w2{left:auto;right:var(--pad);top:auto;bottom:16%;width:auto;white-space:nowrap;font-size:clamp(40px,11vw,90px);transform:translate(calc(var(--p,0) * 80vw),0)}
+  .zoom .meta span:last-child{display:none}
+  .intro .lbl,.intro h2,.intro p{grid-column:1/-1}
+  .row{grid-template-columns:72px 1fr auto;gap:4px 14px}
+  .row>a>*{padding:0}
+  .row .thumb{display:block;grid-row:1/3;width:72px;height:88px;object-fit:cover;margin:18px 0}
+  .row .n,.row .a,.row .arr{display:none}
+  .row .t{grid-column:2/4;align-self:end;font-size:26px}
+  .row .b{grid-column:2;align-self:start;font-size:13px}
+  .row .p{grid-column:3;align-self:start;font-size:13px}
+  .row:hover .t{transform:none}
+  .preview{display:none}
+  .feat .side{grid-column:1/-1;position:static;height:auto;padding:90px 0 20px}
+  .feat .ctr{display:none}
+  .feat .imgs{grid-column:1/-1;padding:20px 0 80px;gap:40px}
+  .serv .head h2,.serv .head p{grid-column:1/-1}
+  .cards{grid-template-columns:1fr}
+  .card,.card+.card{padding:28px 0 34px;border-right:0;border-bottom:1px solid var(--line)}
+  .card h3{margin-top:28px}
+  .card::before{display:none}.card:hover>*{color:inherit}.card:hover p{color:var(--mute)}
+  .stats ul{grid-template-columns:1fr}
+  .contact .side,form,.done{grid-column:1/-1}
+  .contact .side{margin-bottom:30px}
+  form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
+  .loader{display:none}
+  [data-rv],.mask>span,.zoom h1 .w>span{opacity:1!important;transform:none!important}
+  .feat .imgs .ph{clip-path:none}.feat .imgs img{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="stack">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=520&q=60" alt="">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=520&q=60" alt="">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=520&q=60" alt="">
+    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=520&q=60" alt="">
+  </div>
+  <span class="b">Casa Atelier · Imóveis de exceção</span>
+  <span class="n" id="ln">000</span>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand">Casa <i>Atelier</i></a>
+    <nav aria-label="Principal"><ul><li><a href="#colecao">Coleção</a></li><li><a href="#destaque">Destaque</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="topo">
+<section class="zoom" id="zoom" aria-label="Apresentação">
+  <div class="stick">
+    <div class="frame"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2200&q=75" alt="Casa com piscina de borda infinita e fachada branca" width="2200" height="1467" fetchpriority="high"></div>
+    <h1 aria-label="Raros por natureza"><span class="w w1" aria-hidden="true"><span>Raros</span></span><span class="w w2" aria-hidden="true"><span>por natureza.</span></span></h1>
+    <div class="meta"><span>Imóveis de exceção · São Paulo e Litoral Norte</span><span>Role ↓</span></div>
+    <div class="cap"><div><span>Em destaque</span><strong>Casa Jardim Europa</strong></div><span>1.120 m² · 5 suítes</span></div>
+  </div>
+</section>
+
+<section class="intro" aria-label="Sobre a Casa Atelier">
+  <div class="wrap">
+    <span class="lbl" data-rv>(01) Curadoria</span>
+    <h2 id="introH">Não vendemos metros quadrados. Apresentamos casas que <em>poucos</em> vão ter — para as pessoas certas, no tempo certo.</h2>
+    <p data-rv style="--d:.2s">Há dezoito anos escolhemos a dedo cada imóvel da nossa coleção. Menos de um em cada dez que avaliamos entra no portfólio. É por isso que nossos clientes confiam no que mostramos — e no que deixamos de mostrar.</p>
+  </div>
+</section>
+
+<section class="index" id="colecao" aria-label="Coleção de imóveis">
+  <div class="wrap">
+    <div class="top">
+      <h2 data-rv>Coleção<sup id="cnum">08</sup></h2>
+      <div class="filters" role="group" aria-label="Filtrar imóveis" data-rv style="--d:.1s">
+        <button aria-pressed="true" data-f="all">Todos</button><button aria-pressed="false" data-f="casa">Casas</button><button aria-pressed="false" data-f="cob">Coberturas</button><button aria-pressed="false" data-f="lit">Litoral</button>
+      </div>
+    </div>
+    <ul class="rows" id="rows">
+      <li class="row" data-cat="casa" data-img="1613490493576-7fde63acd811"><a href="#contato"><span class="n">01</span><img class="thumb" alt="" loading="lazy"><span class="t">Casa Jardim Europa</span><span class="b">Jardim Europa, SP</span><span class="a">1.120 m² · 5 suítes</span><span class="p">R$ 38 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="cob" data-img="1600607687939-ce8a6c25118c"><a href="#contato"><span class="n">02</span><img class="thumb" alt="" loading="lazy"><span class="t">Cobertura Itaim</span><span class="b">Itaim Bibi, SP</span><span class="a">640 m² · 4 suítes</span><span class="p">R$ 21,5 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="lit" data-img="1600596542815-ffad4c1539a9"><a href="#destaque"><span class="n">03</span><img class="thumb" alt="" loading="lazy"><span class="t">Casa Baleia</span><span class="b">Litoral Norte, SP</span><span class="a">860 m² · 6 suítes</span><span class="p">R$ 26 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="casa" data-img="1600585154340-be6161a56a0c"><a href="#contato"><span class="n">04</span><img class="thumb" alt="" loading="lazy"><span class="t">Residência Cidade Jardim</span><span class="b">Cidade Jardim, SP</span><span class="a">980 m² · 5 suítes</span><span class="p">R$ 32 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="cob" data-img="1600566753086-00f18fb6b3ea"><a href="#contato"><span class="n">05</span><img class="thumb" alt="" loading="lazy"><span class="t">Cobertura Vila Nova</span><span class="b">Vila Nova Conceição, SP</span><span class="a">520 m² · 4 suítes</span><span class="p">R$ 18,9 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="lit" data-img="1580587771525-78b9dba3b914"><a href="#contato"><span class="n">06</span><img class="thumb" alt="" loading="lazy"><span class="t">Casa Iporanga</span><span class="b">Guarujá, SP</span><span class="a">740 m² · 5 suítes</span><span class="p">R$ 19 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="casa" data-img="1600047509807-ba8f99d2cdde"><a href="#contato"><span class="n">07</span><img class="thumb" alt="" loading="lazy"><span class="t">Casa Alto de Pinheiros</span><span class="b">Alto de Pinheiros, SP</span><span class="a">690 m² · 4 suítes</span><span class="p">R$ 14,7 mi</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li class="row" data-cat="cob" data-img="1600573472550-8090b5e0745e"><a href="#contato"><span class="n">08</span><img class="thumb" alt="" loading="lazy"><span class="t">Cobertura Higienópolis</span><span class="b">Higienópolis, SP</span><span class="a">410 m² · 3 suítes</span><span class="p">Sob consulta</span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+<div class="preview" id="preview" aria-hidden="true"></div>
+
+<section class="feat" id="destaque" aria-label="Imóvel em destaque">
+  <div class="wrap grid">
+    <div class="side">
+      <span class="lbl">(02) Em destaque · Ref. CA-0317</span>
+      <h2><span class="mask" data-mask><span>Casa</span></span><span class="mask" data-mask><span class="it" style="--d:.08s">Baleia</span></span></h2>
+      <p class="desc" data-rv>Pé na areia em uma das últimas faixas preservadas do Litoral Norte. Projeto de 2022 em concreto, vidro e madeira de demolição, com acesso privativo à praia.</p>
+      <dl data-rv style="--d:.1s"><dt>Área</dt><dt>Suítes</dt><dt>Terreno</dt><dd>860 m²</dd><dd>6</dd><dd>2.100 m²</dd></dl>
+      <div class="ctr" aria-hidden="true"><span id="fi">01</span><i><b id="fb"></b></i><span>04</span></div>
+    </div>
+    <div class="imgs">
+      <figure data-fig><div class="ph"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=70" alt="Fachada branca com piscina" width="1100" height="1375" loading="lazy"></div><figcaption>Fachada e piscina de 22 metros</figcaption></figure>
+      <figure data-fig><div class="ph"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1100&q=70" alt="Escada de vidro aberta para o deck" width="1100" height="1375" loading="lazy"></div><figcaption>Estar integrado ao deck</figcaption></figure>
+      <figure data-fig><div class="ph"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1100&q=70" alt="Suíte com cama e janelas amplas" width="1100" height="1375" loading="lazy"></div><figcaption>Suíte principal voltada para o mar</figcaption></figure>
+      <figure data-fig><div class="ph"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1100&q=70" alt="Banheiro com banheira e janela horizontal" width="1100" height="1375" loading="lazy"></div><figcaption>Sala de banho em pedra natural</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="marq" aria-label="Bairros onde atuamos">
+  <div class="track" id="marq"><span>Jardim Europa</span><span>Cidade Jardim</span><span>Itaim Bibi</span><span>Iporanga</span><span>Vila Nova</span><span>Baleia</span><span>Pinheiros</span><span>Higienópolis</span></div>
+</section>
+
+<section class="serv" id="servicos" aria-label="Serviços">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-rv>Discrição é <span class="it">parte</span> do serviço.</h2>
+      <p data-rv style="--d:.1s">Cada cliente tem um único consultor do primeiro contato à escritura. Sem anúncios em portais, sem placas, sem exposição.</p>
+    </div>
+    <div class="cards">
+      <article class="card" data-rv><span class="n">01</span><h3>Compra assistida</h3><p>Entendemos o que você procura e trazemos apenas opções que valem a visita — inclusive as que não estão à venda publicamente.</p></article>
+      <article class="card" data-rv style="--d:.08s"><span class="n">02</span><h3>Venda reservada</h3><p>Seu imóvel apresentado a uma lista curta de compradores qualificados, com fotografia, filme e dossiê próprios.</p></article>
+      <article class="card" data-rv style="--d:.16s"><span class="n">03</span><h3>Avaliação e curadoria</h3><p>Laudo de valor com análise de mercado, histórico de negociações da região e estratégia de posicionamento.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Números">
+  <div class="wrap">
+    <ul>
+      <li data-rv><strong>R$ <span data-count="1.2" data-dec="1">0</span> bi</strong><small>em imóveis negociados desde 2008</small></li>
+      <li data-rv style="--d:.08s"><strong><span data-count="18">0</span> anos</strong><small>de curadoria no mercado de alto padrão</small></li>
+      <li data-rv style="--d:.16s"><strong><span data-count="94">0</span>%</strong><small>dos imóveis vendidos em até seis meses</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contato" aria-label="Contato">
+  <div class="wrap" id="formWrap">
+    <h2><span class="mask" data-mask><span>Vamos</span></span><span class="mask" data-mask><span style="--d:.08s"><em class="it">conversar.</em></span></span></h2>
+    <div class="side">
+      <p>Conte o que procura ou o que deseja vender. Um consultor retorna em até um dia útil, sempre com discrição.</p>
+      <button class="mag" id="mag" type="button"><span>Agendar conversa</span></button>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="contato">E-mail ou telefone</label><input id="contato" name="contato" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <fieldset class="f full"><legend>Interesse</legend><div class="pills">
+        <label><input type="radio" name="interesse" value="Comprar" checked><span>Comprar</span></label>
+        <label><input type="radio" name="interesse" value="Vender"><span>Vender</span></label>
+        <label><input type="radio" name="interesse" value="Avaliar"><span>Avaliar</span></label>
+      </div></fieldset>
+      <div class="f full"><label for="msg">Mensagem</label><textarea id="msg" name="mensagem" rows="3"></textarea></div>
+      <div class="send"><button class="mag" type="submit" style="width:auto;aspect-ratio:auto;border-radius:999px;padding:16px 30px"><span>Enviar</span></button><small>Seus dados ficam apenas conosco.</small></div>
+    </form>
+    <div class="done" id="done" tabindex="-1"><h3>Recebido.</h3><p>Obrigado, <span id="who"></span>. Um consultor entrará em contato em breve.</p></div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Casa Atelier · Marca, imóveis e dados ilustrativos.</span>
+      <a href="index.html#quem"><img src="src/logo/light-crop.png" alt="" width="671" height="360">Uma vitrine Nivium para imobiliárias de alto padrão</a>
+    </div>
+  </footer>
+</section>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+  const img = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+
+  /* scroll suave */
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ duration: 1.2, easing: t => 1 - Math.pow(1 - t, 4) }); const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+
+  /* preloader: contador + pilha de imagens */
+  const loader = $('#loader'), ln = $('#ln'), stackImgs = $$('.stack img', loader);
+  const start = () => document.body.classList.add('ready');
+  if (reduce) { start(); } else {
+    lenis && lenis.stop();
+    const t0 = performance.now(), D = 2200;
+    const step = t => {
+      const p = clamp((t - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      ln.textContent = String(Math.round(e * 100)).padStart(3, '0');
+      stackImgs.forEach((im, i) => im.classList.toggle('on', i === Math.min(stackImgs.length - 1, Math.floor(e * stackImgs.length))));
+      if (p < 1) requestAnimationFrame(step);
+      else { loader.classList.add('done'); setTimeout(start, 350); setTimeout(() => { loader.remove(); lenis && lenis.start(); }, 1300); }
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* manifesto: linhas mascaradas */
+  const introH = $('#introH');
+  introH.innerHTML = introH.innerHTML.split(' ').map((w, i) => `<span class="mask" style="display:inline-block;vertical-align:top"><span style="--d:${(i * .025).toFixed(3)}s">${w}</span></span>`).join(' ');
+
+  /* revelações */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const t = e.target;
+    t.classList.add('in');
+    $$('[data-count]', t).forEach(countUp);
+    io.unobserve(t);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-rv],[data-mask],#introH,[data-fig]').forEach(el => io.observe(el));
+
+  function countUp(el) {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    const f = v => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (reduce) { el.textContent = f(end); return; }
+    const t0 = performance.now();
+    const s = t => { const p = clamp((t - t0) / 1800); el.textContent = f(end * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(s); };
+    requestAnimationFrame(s);
+  }
+
+  /* coleção: miniaturas, prévia flutuante, filtros */
+  const rows = $$('.row'), preview = $('#preview');
+  rows.forEach(r => {
+    $('.thumb', r).src = img(r.dataset.img, 200);
+    const im = new Image(); im.src = img(r.dataset.img, 700); im.alt = ''; preview.appendChild(im); r._im = im;
+  });
+  let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py;
+  if (fine && !reduce) {
+    rows.forEach(r => {
+      r.addEventListener('pointerenter', () => { preview.classList.add('on'); $$('img', preview).forEach(i => i.classList.toggle('on', i === r._im)); });
+      r.addEventListener('pointerleave', () => preview.classList.remove('on'));
+    });
+  }
+  $$('.filters button').forEach(b => b.addEventListener('click', () => {
+    $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    let n = 0;
+    rows.forEach(r => { const show = b.dataset.f === 'all' || r.dataset.cat === b.dataset.f; r.classList.toggle('off', !show); if (show) n++; });
+    $('#cnum').textContent = String(n).padStart(2, '0');
+  }));
+
+  /* destaque: contador de imagens */
+  const figs = $$('[data-fig]'), fi = $('#fi'), fb = $('#fb');
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = figs.indexOf(e.target); fi.textContent = String(i + 1).padStart(2, '0'); fb.style.transform = `scaleX(${(i + 1) / figs.length})`; } }), { rootMargin: '-45% 0px -45% 0px' });
+  figs.forEach(f => fio.observe(f));
+
+  /* cursor */
+  const cur = $('.cursor');
+  let cx = 0, cy = 0, mx = 0, my = 0;
+  if (fine && !reduce) {
+    root.classList.add('has-cursor');
+    $$('a,button,.row,.card,label').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('hov')); el.addEventListener('pointerleave', () => cur.classList.remove('hov')); });
+  }
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+  /* botão magnético */
+  $$('.mag').forEach(m => {
+    if (!fine || reduce) return;
+    m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(); const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; m.style.transform = `translate(${x * .3}px,${y * .3}px)`; m.firstElementChild.style.transform = `translate(${x * .15}px,${y * .15}px)`; });
+    m.addEventListener('pointerleave', () => { m.style.transform = ''; m.firstElementChild.style.transform = ''; });
+  });
+  $('#mag').addEventListener('click', () => $('#nome').focus());
+
+  /* loop: hero, letreiro, prévia, cursor */
+  const zoom = $('#zoom'), marq = $('#marq');
+  marq.innerHTML += marq.innerHTML;
+  let mxp = 0, lastY = scrollY, dir = 1;
+  const loop = () => {
+    const H = innerHeight, y = scrollY;
+    const zr = zoom.getBoundingClientRect();
+    zoom.style.setProperty('--p', reduce ? 1 : clamp(-zr.top / (zr.height - H)).toFixed(4));
+    const v = lenis ? lenis.velocity : (y - lastY);
+    if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+    if (!reduce) {
+      mxp -= (0.6 + Math.min(Math.abs(v), 40) * .35) * dir;
+      const half = marq.scrollWidth / 2;
+      if (mxp <= -half) mxp += half; if (mxp > 0) mxp -= half;
+      marq.style.transform = `translate3d(${mxp.toFixed(1)}px,0,0) skewX(${clamp(-v * .25, -8, 8).toFixed(2)}deg)`;
+    }
+    tx += (mx - tx) * .12; ty += (my - ty) * .12;
+    preview.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${clamp((mx - tx) * .04, -8, 8).toFixed(2)}deg)`;
+    cx += (mx - cx) * .25; cy += (my - cy) * .25;
+    cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  /* formulário */
+  const form = $('#form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = $$('input[required]', form).filter(i => { const ok = i.value.trim().length > 1; $('.err', i.closest('.f')).textContent = ok ? '' : 'Preencha este campo.'; return !ok; });
+    if (bad.length) { bad[0].focus(); return; }
+    $('#who').textContent = $('#nome').value.trim().split(' ')[0];
+    $('#formWrap').classList.add('sent'); $('#done').focus({ preventScroll: true });
+  });
+});
+</script>
+</body>
+</html>

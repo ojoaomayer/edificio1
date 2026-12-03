@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu projeto · Nivium</title>
+<meta name="description" content="Responda algumas perguntas rápidas e receba a proposta ideal da Nivium para o seu site imobiliário.">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="icon" type="image/png" href="src/logo/dark-crop.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="src/logo/light-crop.png" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+/*
+  Questionário de qualificação · Nivium
+  Uma pergunta por tela. As respostas ficam salvas no navegador até o envio.
+  O editor de proposta em PDF (versão anterior deste arquivo) está em proposta-editor.html.
+*/
+@font-face{font-family:"Boska";src:url("fonts/Boska-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Boska";src:url("fonts/Boska-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --bg:#0b0b0a; --bg2:#121210; --ink:#ece7de; --mute:rgba(236,231,222,.64); --faint:rgba(236,231,222,.4);
+  --line:rgba(236,231,222,.14); --brass:#b89a6a; --brass-bg:rgba(184,154,106,.1);
+  --ease:cubic-bezier(.76,0,.24,1); --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4.2vw,64px);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Boska","Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:rgba(236,231,222,.22) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:rgba(236,231,222,.22);border:2px solid var(--bg);border-left-width:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+::selection{background:var(--ink);color:var(--bg)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* topo */
+.bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:31;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--brass);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s var(--out)}
+.top{position:fixed;inset:0 0 auto;z-index:30;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 var(--pad);pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:.22em}
+.logo img{height:19px;width:auto}
+.count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:center}
+.count b{color:var(--ink);font-weight:500}
+.exit{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(236,231,222,.85);padding:8px 14px;background:rgba(11,11,10,.55);border:1px solid rgba(236,231,222,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,color .3s}
+.exit:hover{background:var(--ink);color:var(--bg)}
+.exit svg{width:13px;height:13px}
+
+/* palco */
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.left{position:relative;display:flex;align-items:center;padding:120px var(--pad) 130px}
+.step{width:100%;max-width:700px;display:none;margin:0}
+.step.on{display:block}
+.qn{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.04em;color:var(--brass);font-variant-numeric:tabular-nums;margin-bottom:20px}
+.qn i{font-style:normal;opacity:.7}
+.qt{margin:0;font-weight:500;font-size:clamp(30px,3.3vw,50px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;outline:none}
+.qh{margin:14px 0 0;color:var(--mute);font-size:16px;max-width:54ch}
+
+/* opções */
+.opts{display:grid;gap:8px;margin:34px 0 0;padding:0;border:0}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:12px 16px 12px 12px;border:1px solid rgba(236,231,222,.22);cursor:pointer;transition:border-color .3s,background .3s,opacity .3s;user-select:none}
+.opt:hover{border-color:rgba(236,231,222,.55);background:rgba(236,231,222,.03)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt kbd{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1px solid rgba(236,231,222,.3);font:500 11px var(--sans);color:var(--mute);transition:background .3s,border-color .3s,color .3s}
+.opt span{flex:1;font-size:16px;line-height:1.3}
+.opt .ck{flex:none;width:16px;height:16px;opacity:0;color:var(--brass);transition:opacity .3s}
+.opt:has(input:checked){border-color:var(--brass);background:var(--brass-bg)}
+.opt:has(input:checked) kbd{background:var(--brass);border-color:var(--brass);color:#0b0b0a}
+.opt:has(input:checked) .ck{opacity:1}
+.opt:has(input:focus-visible){outline:2px solid var(--brass);outline-offset:3px}
+.opt.off{opacity:.38;pointer-events:none}
+.opt.blink{animation:blink .34s steps(2) 1}
+@keyframes blink{50%{background:rgba(184,154,106,.3)}}
+
+/* campos */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-top:26px}
+.fields .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;color:var(--mute);margin-top:16px}
+.field input,.field textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(236,231,222,.3);border-radius:0;padding:8px 0 10px;font-size:clamp(19px,1.6vw,24px);color:var(--ink);transition:border-color .3s;outline:none}
+.field textarea{resize:vertical;min-height:130px;font-size:clamp(17px,1.3vw,20px);line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:rgba(236,231,222,.28)}
+.field input:focus,.field textarea:focus{border-color:var(--brass)}
+.field.bad input{border-color:#e08a7a}
+.field .ferr{display:block;min-height:18px;font-size:12px;color:#e08a7a;margin-top:5px}
+.reveal{display:none}
+.reveal.on{display:block;animation:rise .6s var(--out)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+/* ações */
+.act{display:flex;align-items:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.btn{--h:48px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 24px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;letter-spacing:.01em;border:0;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+.btn span{position:relative;display:block;transition:transform .55s var(--out)}
+.btn span::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 16px)}
+.btn:hover span{transform:translateY(calc(-100% - 16px))}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(236,231,222,.45)}
+.btn[disabled]{opacity:.5;cursor:progress}
+.hint{font-size:12px;color:var(--faint)}
+.hint b{font-weight:500;color:var(--mute)}
+.err{font-size:13px;color:#e08a7a;flex-basis:100%}
+.err:empty{display:none}
+.skip{background:none;border:0;padding:0;font-size:13px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,231,222,.3)}
+.skip:hover{color:var(--ink)}
+
+/* abertura */
+.intro .eb{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:26px}
+.intro .eb::before{content:"";width:44px;height:1px;background:var(--brass)}
+.intro .qt{font-size:clamp(44px,5.6vw,92px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase}
+.intro .qt .it{text-transform:none;letter-spacing:-.02em}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{flex:1 1 150px;padding:14px 18px 0 0;font-size:13px;color:var(--mute)}
+.facts b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1.1;color:var(--ink)}
+.intro .resume{display:none}
+.has-progress .intro .resume{display:block}
+.has-progress .intro .fresh{display:none}
+
+/* resultado */
+.done .qt{font-size:clamp(36px,4.2vw,64px)}
+.pk{margin-top:34px;border:1px solid rgba(184,154,106,.6);background:linear-gradient(120deg,rgba(184,154,106,.1),transparent 60%);padding:clamp(22px,2.6vw,34px)}
+.pk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;background:var(--brass);color:#0b0b0a}
+.pz{font-size:12px;color:var(--mute)}
+.pk small.lbl{display:block;margin-top:22px;font-size:12px;color:var(--mute)}
+.pk h3{margin:4px 0 0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,4.6vw,72px);line-height:1}
+.pk>p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:52ch}
+.pk ul{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.pk li{position:relative;padding:9px 0 9px 24px;border-bottom:1px solid var(--line);font-size:14.5px;color:rgba(236,231,222,.85)}
+.pk li::before{content:"";position:absolute;left:0;top:1.15em;width:12px;height:1px;background:var(--brass)}
+.chips{margin-top:20px}
+.chips small{display:block;font-size:12px;color:var(--mute);margin-bottom:10px}
+.chips span{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border:1px solid rgba(236,231,222,.28);font-size:13px}
+.chips span.sig{border-color:var(--brass);color:var(--brass)}
+.next3{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next3 li{border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mute)}
+.next3 b{display:block;font-size:11px;letter-spacing:.08em;color:var(--brass);margin-bottom:6px;font-weight:500}
+.next3 strong{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:3px}
+.ans{margin-top:28px;border-top:1px solid var(--line)}
+.ans summary{cursor:pointer;padding:14px 0;font-size:14px;color:var(--mute);list-style:none;display:flex;justify-content:space-between}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:"+";color:var(--brass);font-size:18px;line-height:1;transition:transform .3s}
+.ans[open] summary::after{transform:rotate(45deg)}
+.ans dl{margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);font-size:13.5px}
+.ans dt,.ans dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.ans dt{color:var(--faint);padding-right:16px}
+
+/* imagem lateral */
+.visual{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg2)}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--out),transform 2.2s var(--out)}
+.visual img.on{opacity:1;transform:scale(1)}
+.visual::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,10,0) 22%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 30%)}
+.vcap{position:absolute;z-index:3;left:28px;right:var(--pad);bottom:30px;display:flex;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:.04em;color:rgba(236,231,222,.75)}
+.vcap b{color:var(--brass);font-weight:500}
+
+/* navegação */
+.arrows{position:fixed;right:var(--pad);bottom:28px;z-index:30;display:flex;gap:2px;transition:opacity .4s}
+.arrows button{width:46px;height:46px;display:grid;place-items:center;background:rgba(11,11,10,.7);border:1px solid rgba(236,231,222,.25);cursor:pointer;color:var(--ink);transition:background .3s,color .3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.arrows button:hover:not([disabled]){background:var(--ink);color:var(--bg)}
+.arrows button[disabled]{opacity:.35;cursor:default}
+.arrows svg{width:16px;height:16px}
+.arrows.hide{opacity:0;pointer-events:none}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr}
+  .visual{display:none}
+  .left{align-items:flex-start;padding:104px var(--pad) 120px}
+  .top{grid-template-columns:auto 1fr auto}
+  .logo span{display:none}
+  .opts.two,.fields,.next3{grid-template-columns:1fr}
+  .qt{font-size:clamp(28px,7.4vw,40px)}
+  .intro .qt{font-size:clamp(40px,11.5vw,60px)}
+  .ans dl{grid-template-columns:1fr}
+  .ans dd{border-top:0;padding-top:0}
+  .arrows{bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Nivium, voltar ao site"><img src="src/logo/light-crop.png" alt="" width="671" height="360"><span>NIVIUM</span></a>
+  <div class="count" id="count" aria-live="polite">Questionário</div>
+  <a class="exit" href="index.html">Sair <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></a>
+</header>
+
+<main class="stage">
+  <h1 class="sr">Questionário de projeto Nivium</h1>
+  <div class="left" id="steps"></div>
+  <aside class="visual" aria-hidden="true">
+    <div id="vimgs"></div>
+    <div class="vcap"><span><b>Nivium</b> · Design impecável. <span class="it">Imóveis extraordinários.</span></span></div>
+  </aside>
+</main>
+
+<div class="arrows hide" id="arrows">
+  <button type="button" id="prevBtn" aria-label="Pergunta anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button>
+  <button type="button" id="nextBtn" aria-label="Próxima pergunta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button>
+</div>
+
+<script>
+// Endpoint para receber as respostas (Formspree, Make, Zapier, sua API...). Vazio = só confirmação na tela.
+const FORM_ENDPOINT = "";
+
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const IMG = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=70`;
+  const KEY = 'nivium-questionario';
+
+  /* ---------- perguntas ---------- */
+  const Q = [
+    { id: 'segmento', type: 'single', img: '1748063578185-3d68121b11ff', title: 'Qual é o seu <span class="it">negócio</span>?', help: 'Assim ajustamos as próximas perguntas ao seu mercado.',
+      options: [['alto', 'Imobiliária de alto padrão'], ['imob', 'Imobiliária com carteira ampla'], ['incorp', 'Incorporadora ou construtora'], ['corretor', 'Corretor(a) independente'], ['temporada', 'Temporada, pousada ou cabanas'], ['outro', 'Outro']] },
+    { id: 'servico', type: 'single', img: '1640622307985-eaa37b36077f', title: 'O que você quer <span class="it">construir</span>?',
+      options: [['site', 'Um site novo'], ['redesign', 'Redesign do site atual'], ['hotsite', 'Hotsite de lançamento'], ['imovel', 'Página para um imóvel exclusivo'], ['tour', 'Tour virtual'], ['naosei', 'Ainda não sei, quero orientação']] },
+    { id: 'volume', type: 'single', img: '1764101498799-802446f744d8', title: 'Quantos imóveis o site vai <span class="it">apresentar</span>?',
+      help: a => ({ incorp: 'Conte as unidades do empreendimento, ou quantos empreendimentos entram no site.', temporada: 'Conte as cabanas, chalés ou unidades disponíveis para reserva.' }[a.segmento] || 'Conte os imóveis que costumam estar à venda ou para alugar ao mesmo tempo.'),
+      options: [['1', 'Um imóvel ou empreendimento'], ['15', 'Até 15'], ['50', 'De 16 a 50'], ['200', 'De 51 a 200'], ['200+', 'Mais de 200']] },
+    { id: 'objetivos', type: 'multi', max: 3, img: '1741156386380-0236c72eb6f9', title: 'O que o site precisa <span class="it">resolver</span>?', help: 'Escolha até três.',
+      options: [['leads', 'Gerar mais contatos qualificados'], ['marca', 'Valorizar a marca e os imóveis'], ['lancamento', 'Vender um lançamento'], ['reservas', 'Receber reservas diretas'], ['portais', 'Depender menos dos portais'], ['autonomia', 'Atualizar os imóveis sem depender de ninguém']] },
+    { id: 'recursos', type: 'multi', optional: true, img: '1600210492486-724fe5c67fb0', title: 'Quais recursos <span class="it">interessam</span>?', help: 'Escolha quantos quiser. Se ainda não souber, pode pular.',
+      options: [['tour', 'Tour virtual'], ['busca', 'Busca com filtros e mapa'], ['crm', 'Integração com CRM'], ['espelho', 'Espelho de vendas (prédio interativo)'], ['plantas', 'Plantas interativas'], ['simulador', 'Simulador de pagamento'], ['reservas', 'Motor de reservas'], ['idioma', 'Versão em inglês ou espanhol'], ['textos', 'Textos escritos por nós']] },
+    { id: 'temsite', type: 'single', noAuto: ['sim'], img: '1696393800648-662c06289a5e', title: 'Você já tem um <span class="it">site</span>?',
+      options: [['sim', 'Sim, já tenho'], ['nao', 'Ainda não']],
+      extra: '<div class="reveal field" data-when="sim"><label for="f-url">Endereço do site (opcional)</label><input id="f-url" name="url" type="url" inputmode="url" placeholder="https://" autocomplete="url"></div>' },
+    { id: 'material', type: 'single', img: '1698864551603-0f7aefaebeb4', title: 'Como estão as <span class="it">fotos e vídeos</span>?', help: 'Imagem é metade do trabalho de um site imobiliário.',
+      options: [['pro', 'Tenho fotos e vídeos profissionais'], ['parcial', 'Tenho algumas, mas precisam de tratamento'], ['nenhum', 'Não tenho, vou precisar de produção']] },
+    { id: 'prazo', type: 'single', img: '1541888946425-d81bb19240f5', title: 'Para <span class="it">quando</span> você precisa?',
+      options: [['30', 'O quanto antes (até 30 dias)'], ['60', 'Em 1 a 2 meses'], ['90', 'Em 3 meses ou mais'], ['sem', 'Ainda sem prazo definido']] },
+    { id: 'invest', type: 'single', img: '1613490493576-7fde63acd811', title: 'Qual investimento você <span class="it">prevê</span>?', help: 'Uma faixa já ajuda a montar a proposta certa. Nenhum valor aqui é compromisso.',
+      options: [['5', 'Até R$ 5 mil'], ['12', 'De R$ 5 mil a R$ 12 mil'], ['25', 'De R$ 12 mil a R$ 25 mil'], ['25+', 'Acima de R$ 25 mil'], ['conversar', 'Prefiro conversar antes']] },
+    { id: 'contato', type: 'form', img: '1521791136064-7986c2920216', title: 'Para quem enviamos a <span class="it">proposta</span>?', help: 'Usamos esses dados só para falar sobre o seu projeto.',
+      fields: [
+        { n: 'nome', l: 'Seu nome *', ac: 'name', req: true, full: true },
+        { n: 'empresa', l: 'Imobiliária ou empresa', ac: 'organization' },
+        { n: 'cidade', l: 'Cidade / UF', ac: 'address-level2' },
+        { n: 'email', l: 'E-mail *', t: 'email', ac: 'email', req: true, im: 'email' },
+        { n: 'whatsapp', l: 'WhatsApp *', t: 'tel', ac: 'tel', req: true, im: 'tel', ph: '(00) 00000-0000' },
+      ] },
+    { id: 'mais', type: 'text', optional: true, submit: true, img: '1505691938895-1758d7feb511', title: 'Quer contar mais alguma <span class="it">coisa</span>?', help: 'Sites que você admira, o imóvel principal, o que não funciona hoje… Opcional.' },
+  ];
+  const N = Q.length;
+  const LAST = N + 1; // índice da tela de resultado
+
+  /* ---------- pacotes (sem preço: o valor vai na proposta) ---------- */
+  const PKGS = {
+    vitrine: { name: 'Vitrine', prazo: 'Prazo estimado: 15 a 20 dias úteis', for: 'Uma página editorial e cinematográfica para um imóvel exclusivo, uma marca pessoal ou um refúgio de temporada.',
+      items: ['Página única com design autoral e responsivo', 'Galeria otimizada, ficha técnica, mapa e diferenciais', 'Formulário qualificador e WhatsApp com mensagem pronta', 'SEO de base, GA4/Pixel e carregamento rápido'] },
+    atelier: { name: 'Atelier', prazo: 'Prazo estimado: 25 a 35 dias úteis', for: 'Um site de marca com portfólio curado, direção de arte exclusiva e autonomia para atualizar os imóveis.',
+      items: ['Site multipáginas ou coleção curada de até 50 imóveis', 'Direção de arte exclusiva, micro-interações e motion', 'Painel simples para cadastrar e editar imóveis', 'Filtros por categoria e bairro e SEO por bairro e imóvel'] },
+    obra: { name: 'Obra Completa', prazo: 'Prazo estimado: 40 a 60 dias úteis', for: 'Um hotsite de lançamento completo ou um portal com busca, integrado ao seu funil comercial.',
+      items: ['Hotsite de lançamento ou portal com busca (50 a 1.000+ imóveis)', 'Espelho de andares, plantas e simulador, ou busca com mapa', 'Integração automática com o CRM via API/XML', 'SEO programático por bairro, condomínio e tipologia'] },
+  };
+  const ADDONS = { tour: 'Tour virtual Signature', crm: 'Integração com CRM', espelho: 'Espelho de vendas interativo', plantas: 'Plantas interativas', simulador: 'Simulador de pagamento', reservas: 'Motor de reservas', idioma: 'Segundo idioma', textos: 'Textos e curadoria editorial' };
+
+  /* ---------- estado ---------- */
+  let A = {}, cur = 0, busy = false;
+  const save = () => { if (cur > N) return; try { localStorage.setItem(KEY, JSON.stringify({ A, cur })); } catch {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.A) { A = s.A; if (s.cur > 0) document.body.classList.add('has-progress'); } } catch {}
+  const params = new URLSearchParams(location.search);
+  const svc = params.get('servico');
+  if (svc && Q[1].options.some(o => o[0] === svc)) {
+    A.servico = svc;
+    if (svc === 'tour') A.recursos = [...new Set([...(A.recursos || []), 'tour'])];
+  }
+  const origem = params.get('origem') || '';
+
+  /* ---------- montagem das telas ---------- */
+  const host = $('#steps');
+  const ck = '<svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const helpOf = q => typeof q.help === 'function' ? q.help(A) : (q.help || '');
+  const plain = h => h.replace(/<[^>]+>/g, '');
+
+  const introHTML = `<form class="step intro" data-i="0" novalidate>
+    <span class="eb">Seu projeto</span>
+    <h2 class="qt" tabindex="-1">Vamos desenhar o <span class="it">seu</span> site.</h2>
+    <p class="qh">Responda ${N} perguntas rápidas sobre o seu negócio. Com elas, preparamos uma proposta sob medida, sem reunião para começar.</p>
+    <ul class="facts"><li><b>${N}</b>perguntas</li><li><b>2 min</b>para responder</li><li><b>1 dia útil</b>para a proposta</li></ul>
+    <div class="act">
+      <button class="btn" type="submit"><span class="fresh" data-t="Começar">Começar</span><span class="resume" data-t="Continuar de onde parei">Continuar de onde parei</span></button>
+      <span class="hint fresh">ou pressione <b>Enter ↵</b></span>
+      <button class="skip resume" type="button" id="restart">Recomeçar do zero</button>
+    </div>
+  </form>`;
+
+  const stepHTML = (q, i) => {
+    let body = '';
+    if (q.type === 'single' || q.type === 'multi') {
+      const two = q.options.length >= 5 ? ' two' : '';
+      body = `<fieldset class="opts${two}"><legend class="sr">${plain(q.title)}</legend>${q.options.map(([v, l], k) =>
+        `<label class="opt"><input type="${q.type === 'multi' ? 'checkbox' : 'radio'}" name="${q.id}" value="${v}"><kbd>${String.fromCharCode(65 + k)}</kbd><span>${l}</span>${ck}</label>`).join('')}</fieldset>${q.extra || ''}`;
+    } else if (q.type === 'form') {
+      body = `<div class="fields">${q.fields.map(f => `<div class="field${f.full ? ' full' : ''}"><label for="f-${f.n}">${f.l}</label><input id="f-${f.n}" name="${f.n}" type="${f.t || 'text'}" autocomplete="${f.ac || 'off'}"${f.im ? ` inputmode="${f.im}"` : ''}${f.ph ? ` placeholder="${f.ph}"` : ''}${f.req ? ' required' : ''}><span class="ferr" aria-live="polite"></span></div>`).join('')}</div>`;
+    } else if (q.type === 'text') {
+      body = `<div class="field"><label for="f-${q.id}" class="sr">${plain(q.title)}</label><textarea id="f-${q.id}" name="${q.id}" rows="4" placeholder="Escreva aqui…"></textarea></div>`;
+    }
+    const label = q.submit ? 'Enviar respostas' : 'OK';
+    const hint = q.type === 'text' ? 'ou <b>Ctrl + Enter ↵</b>' : 'ou pressione <b>Enter ↵</b>';
+    const skip = q.optional ? '<button class="skip" type="button" data-skip>Pular</button>' : '';
+    const sub = q.type === 'multi' && q.max ? ` · até ${q.max}` : '';
+    return `<form class="step" data-i="${i}" novalidate>
+      <div class="qn">${pad(i)} <i>→</i>${q.optional ? ' <span style="color:var(--faint)">opcional</span>' : ''}</div>
+      <h2 class="qt" tabindex="-1">${q.title}</h2>
+      <p class="qh" data-help>${helpOf(q)}</p>
+      ${body}
+      <div class="act"><button class="btn" type="submit"><span data-t="${label}">${label}</span></button><span class="hint">${hint}${sub}</span>${skip}<span class="err" aria-live="polite"></span></div>
+    </form>`;
+  };
+  host.innerHTML = introHTML + Q.map((q, k) => stepHTML(q, k + 1)).join('') + '<section class="step done" data-i="' + LAST + '" id="done" aria-live="polite"></section>';
+  const steps = $$('.step', host);
+
+  // imagens laterais
+  const vimgs = $('#vimgs');
+  const imgList = ['1616756405607-590773a1fbf4', ...Q.map(q => q.img), '1623298317883-6b70254edf31'];
+  vimgs.innerHTML = imgList.map((id, k) => `<img src="${IMG(id)}" alt="" ${k > 1 ? 'loading="lazy"' : ''}>`).join('');
+  const vis = $$('img', vimgs);
+
+  /* ---------- respostas nos campos ---------- */
+  const restore = () => {
+    Q.forEach((q, k) => {
+      const f = steps[k + 1];
+      if (q.type === 'single') $$('input', f).forEach(i => i.checked = A[q.id] === i.value);
+      if (q.type === 'multi') $$('input', f).forEach(i => i.checked = (A[q.id] || []).includes(i.value));
+      if (q.type === 'form') q.fields.forEach(fl => { const i = $(`[name="${fl.n}"]`, f); i.value = A[fl.n] || ''; });
+      if (q.type === 'text') $('textarea', f).value = A[q.id] || '';
+      if (q.extra) { $('#f-url').value = A.url || ''; syncReveal(f, q); }
+      if (q.max) limit(f, q);
+    });
+  };
+  const syncReveal = (f, q) => $$('.reveal', f).forEach(r => r.classList.toggle('on', A[q.id] === r.dataset.when));
+  const limit = (f, q) => {
+    const n = (A[q.id] || []).length;
+    $$('.opt', f).forEach(o => { const i = $('input', o); o.classList.toggle('off', !i.checked && n >= q.max); });
+  };
+  const mask = v => {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d ? `(${d}` : '';
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  };
+
+  /* ---------- validação ---------- */
+  const fieldMsg = { nome: 'Informe seu nome.', email: 'Informe um e-mail válido.', whatsapp: 'Informe um WhatsApp com DDD.' };
+  const validate = i => {
+    if (i === 0 || i > N) return true;
+    const q = Q[i - 1], f = steps[i], err = $('.err', f);
+    err.textContent = '';
+    if (q.type === 'single' && !A[q.id] && !q.optional) { err.textContent = 'Escolha uma opção para continuar.'; return false; }
+    if (q.type === 'multi' && !q.optional && !(A[q.id] || []).length) { err.textContent = 'Escolha pelo menos uma opção.'; return false; }
+    if (q.type === 'form') {
+      let first = null;
+      q.fields.forEach(fl => {
+        const inp = $(`[name="${fl.n}"]`, f), box = inp.closest('.field'), v = inp.value.trim();
+        let ok = !fl.req || !!v;
+        if (ok && fl.n === 'email' && v) ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        if (ok && fl.n === 'whatsapp' && v) ok = v.replace(/\D/g, '').length >= 10;
+        box.classList.toggle('bad', !ok); $('.ferr', box).textContent = ok ? '' : fieldMsg[fl.n];
+        if (!ok && !first) first = inp;
+      });
+      if (first) { first.focus(); return false; }
+    }
+    return true;
+  };
+
+  /* ---------- navegação ---------- */
+  const count = $('#count'), barFill = $('#barFill'), arrows = $('#arrows'), prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn');
+  const ui = () => {
+    count.innerHTML = cur === 0 ? 'Questionário' : cur > N ? 'Concluído' : `<b>${pad(cur)}</b> / ${pad(N)}`;
+    barFill.style.transform = `scaleX(${cur > N ? 1 : (cur - 1 < 0 ? 0 : (cur - 1) / N)})`;
+    arrows.classList.toggle('hide', cur === 0 || cur > N);
+    prevBtn.disabled = cur <= 1;
+    vis.forEach((im, k) => im.classList.toggle('on', k === cur));
+  };
+  function go(n) {
+    if (busy || n === cur || n < 0 || n > LAST) return;
+    const from = steps[cur], to = steps[n], dir = n > cur ? 1 : -1;
+    if (n >= 1 && n <= N) { const h = $('[data-help]', to); h.textContent = helpOf(Q[n - 1]); h.hidden = !h.textContent; }
+    busy = true;
+    const show = () => {
+      from.classList.remove('on'); to.classList.add('on');
+      cur = n; ui(); save();
+      scrollTo(0, 0);
+      const focusEl = n > 0 && n <= N && ['form', 'text'].includes(Q[n - 1].type) ? $('input,textarea', to) : $('.qt', to);
+      focusEl && focusEl.focus({ preventScroll: true });
+      if (reduce) { busy = false; return; }
+      to.animate([{ opacity: 0, transform: `translateY(${dir * 46}px)` }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => busy = false;
+    };
+    if (reduce) show();
+    else from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${dir * -46}px)` }], { duration: 300, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }).onfinish = a => { show(); from.getAnimations().forEach(x => x.cancel()); };
+  }
+  const next = () => { if (busy) return; if (!validate(cur)) return; if (cur === N) finish(); else go(cur + 1); };
+  const back = () => go(Math.max(1, cur - 1));
+  prevBtn.addEventListener('click', back);
+  nextBtn.addEventListener('click', next);
+
+  /* ---------- eventos dos formulários ---------- */
+  steps.forEach((f, i) => {
+    if (f.tagName !== 'FORM') return;
+    f.addEventListener('submit', e => { e.preventDefault(); if (i === 0) go(document.body.classList.contains('has-progress') ? firstOpen() : 1); else next(); });
+    if (i === 0) return;
+    const q = Q[i - 1];
+    f.addEventListener('change', e => {
+      const t = e.target;
+      if (q.type === 'single' && t.name === q.id) { A[q.id] = t.value; syncReveal(f, q); $('.err', f).textContent = ''; }
+      if (q.type === 'multi') { A[q.id] = $$('input:checked', f).map(x => x.value); limit(f, q); $('.err', f).textContent = ''; }
+      save();
+    });
+    f.addEventListener('input', e => {
+      const t = e.target;
+      if (t.name === 'whatsapp') t.value = mask(t.value);
+      if (t.matches('input[type=text],input[type=email],input[type=tel],input[type=url],textarea')) { A[t.name] = t.value; save(); }
+      const box = t.closest('.field'); if (box && box.classList.contains('bad')) { box.classList.remove('bad'); $('.ferr', box).textContent = ''; }
+    });
+    // escolha única com clique: confirma e avança
+    if (q.type === 'single') f.addEventListener('click', e => {
+      const o = e.target.closest('.opt'); if (!o || e.detail === 0) return;
+      const v = $('input', o).value; pick(f, q, o, v);
+    });
+    const sk = $('[data-skip]', f); if (sk) sk.addEventListener('click', () => { if (q.type === 'text') { A[q.id] = ''; } cur === N ? finish() : go(cur + 1); });
+  });
+  function pick(f, q, o, v) {
+    const inp = $('input', o); inp.checked = true; A[q.id] = v; syncReveal(f, q); save();
+    if (q.noAuto && q.noAuto.includes(v)) { const r = $('.reveal.on input', f); r && setTimeout(() => r.focus(), 60); return; }
+    o.classList.remove('blink'); void o.offsetWidth; o.classList.add('blink');
+    setTimeout(() => go(cur + 1), reduce ? 0 : 420);
+  }
+  const firstOpen = () => {
+    for (let k = 0; k < N; k++) {
+      const q = Q[k];
+      if (q.optional) continue;
+      if (q.type === 'single' && !A[q.id]) return k + 1;
+      if (q.type === 'multi' && !(A[q.id] || []).length) return k + 1;
+      if (q.type === 'form' && q.fields.some(fl => fl.req && !A[fl.n])) return k + 1;
+    }
+    return N;
+  };
+  $('#restart').addEventListener('click', () => {
+    A = {}; if (svc) { A.servico = svc; if (svc === 'tour') A.recursos = ['tour']; }
+    try { localStorage.removeItem(KEY); } catch {}
+    document.body.classList.remove('has-progress'); restore(); go(1);
+  });
+
+  // teclado: Enter avança, letras escolhem
+  addEventListener('keydown', e => {
+    if (cur === 0 && e.key === 'Enter' && !e.target.closest('button,a')) { e.preventDefault(); steps[0].requestSubmit(); return; }
+    if (cur === 0 || cur > N || e.altKey || e.metaKey) return;
+    const f = steps[cur], q = Q[cur - 1], t = e.target, typing = t.matches('input[type=text],input[type=email],input[type=tel],input[type=url],textarea');
+    if (e.key === 'Enter') {
+      if (t.tagName === 'TEXTAREA') { if (e.ctrlKey) { e.preventDefault(); next(); } return; }
+      if (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'SUMMARY') return;
+      e.preventDefault(); next(); return;
+    }
+    if (typing || e.ctrlKey || e.key.length !== 1) return;
+    const k = e.key.toUpperCase().charCodeAt(0) - 65;
+    const opts = $$('.opt', f);
+    if (k < 0 || k >= opts.length) return;
+    const o = opts[k], inp = $('input', o);
+    if (q.type === 'single') pick(f, q, o, inp.value);
+    else if (q.type === 'multi' && !o.classList.contains('off')) { inp.checked = !inp.checked; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+
+  /* ---------- recomendação e qualificação ---------- */
+  function recommend() {
+    const s = { vitrine: 0, atelier: 0.5, obra: 0 }, r = A.recursos || [];
+    ({ '1': () => s.vitrine += 3, '15': () => (s.vitrine += 1, s.atelier += 2), '50': () => s.atelier += 3, '200': () => s.obra += 3, '200+': () => s.obra += 4 }[A.volume] || (() => 0))();
+    ({ imovel: () => s.vitrine += 3, hotsite: () => s.obra += 2.5, site: () => s.atelier += 1, redesign: () => s.atelier += 1, tour: () => s.vitrine += 1 }[A.servico] || (() => 0))();
+    ({ corretor: () => s.vitrine += 1.5, alto: () => s.atelier += 2, incorp: () => s.obra += 2, imob: () => (s.atelier += 1, s.obra += 1), temporada: () => s.atelier += 1.5 }[A.segmento] || (() => 0))();
+    ['crm', 'busca', 'espelho', 'simulador'].forEach(k => r.includes(k) && (s.obra += 1));
+    if (r.includes('plantas')) s.obra += .5;
+    if ((A.objetivos || []).includes('lancamento')) s.obra += 1;
+    ({ '5': () => s.vitrine += 2, '12': () => s.atelier += 2, '25': () => s.obra += 1.5, '25+': () => s.obra += 2 }[A.invest] || (() => 0))();
+    return Object.entries(s).sort((a, b) => b[1] - a[1])[0][0];
+  }
+  function leadScore() {
+    let p = { '5': 1, '12': 2, '25': 3, '25+': 4, conversar: 1.5 }[A.invest] || 0;
+    p += { '30': 3, '60': 2, '90': 1, sem: 0 }[A.prazo] || 0;
+    if (A.material === 'pro') p += 1;
+    if (A.temsite === 'sim') p += .5;
+    if ((A.mais || '').trim().length > 20) p += .5;
+    return { pontos: p, temperatura: p >= 6 ? 'quente' : p >= 3.5 ? 'morno' : 'frio' };
+  }
+  const labelOf = (id, v) => { const q = Q.find(x => x.id === id); const o = q && q.options && q.options.find(x => x[0] === v); return o ? o[1] : v; };
+
+  async function finish() {
+    const pk = recommend(), lead = leadScore(), P = PKGS[pk];
+    const extras = [...new Set([...(A.servico === 'tour' ? ['tour'] : []), ...(A.recursos || [])])].filter(k => ADDONS[k]);
+    if (A.material === 'nenhum') extras.push('foto');
+    const payload = {
+      nome: A.nome, empresa: A.empresa || '', cidade: A.cidade || '', email: A.email, whatsapp: A.whatsapp,
+      segmento: labelOf('segmento', A.segmento), servico: labelOf('servico', A.servico), volume: labelOf('volume', A.volume),
+      objetivos: (A.objetivos || []).map(v => labelOf('objetivos', v)), recursos: (A.recursos || []).map(v => labelOf('recursos', v)),
+      tem_site: labelOf('temsite', A.temsite), site_atual: A.url || '', material: labelOf('material', A.material),
+      prazo: labelOf('prazo', A.prazo), investimento: labelOf('invest', A.invest), mensagem: A.mais || '',
+      pacote_recomendado: P.name, complementos: extras.map(k => ADDONS[k] || 'Produção de fotos e vídeo'),
+      lead_pontos: lead.pontos, lead_temperatura: lead.temperatura, origem, enviado_em: new Date().toISOString(),
+    };
+    const f = steps[N], btn = $('button[type=submit]', f), bs = $('span', btn), err = $('.err', f);
+    if (FORM_ENDPOINT) {
+      btn.disabled = true; bs.textContent = 'Enviando…';
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        if (!r.ok) throw 0;
+      } catch {
+        btn.disabled = false; bs.textContent = 'Enviar respostas';
+        err.textContent = 'Não foi possível enviar agora. Tente de novo ou escreva para contato@nivium.com.br.';
+        return;
+      }
+      btn.disabled = false; bs.textContent = 'Enviar respostas';
+    }
+    renderDone(P, extras, payload);
+    try { localStorage.removeItem(KEY); } catch {}
+    document.body.classList.remove('has-progress');
+    go(LAST);
+  }
+
+  function renderDone(P, extras, d) {
+    const first = esc((d.nome || '').trim().split(/\s+/)[0] || '');
+    const chips = extras.map(k => `<span class="${k === 'tour' ? 'sig' : ''}">${esc(ADDONS[k] || 'Produção de fotos e vídeo')}</span>`).join('');
+    const rows = [
+      ['Negócio', d.segmento], ['Projeto', d.servico], ['Imóveis', d.volume], ['Objetivos', d.objetivos.join(', ')],
+      ['Recursos', d.recursos.join(', ') || '—'], ['Site atual', d.tem_site + (d.site_atual ? ` · ${d.site_atual}` : '')],
+      ['Fotos e vídeos', d.material], ['Prazo', d.prazo], ['Investimento', d.investimento],
+      ['Contato', [d.nome, d.empresa, d.cidade].filter(Boolean).join(' · ')], ['E-mail e WhatsApp', `${d.email} · ${d.whatsapp}`],
+    ].concat(d.mensagem ? [['Mensagem', d.mensagem]] : []);
+    $('#done').innerHTML = `
+      <div class="qn">Pronto <i>✓</i></div>
+      <h2 class="qt" tabindex="-1">Obrigado, <span class="it">${first}</span>.</h2>
+      <p class="qh">Recebemos suas respostas. Em até um dia útil, a proposta completa chega em <b style="color:var(--ink);font-weight:500">${esc(d.email)}</b>.</p>
+      <div class="pk">
+        <div class="pk-top"><span class="tag">Recomendado para você</span><span class="pz">${P.prazo}</span></div>
+        <small class="lbl">${d.servico === labelOf('servico', 'tour') ? 'Seu tour virtual, no formato ideal para recebê-lo:' : 'Pelo que você contou, o formato ideal é:'}</small>
+        <h3>${P.name}</h3>
+        <p>${P.for}</p>
+        <ul>${P.items.map(x => `<li>${x}</li>`).join('')}</ul>
+        ${chips ? `<div class="chips"><small>Complementos sugeridos</small>${chips}</div>` : ''}
+      </div>
+      <ol class="next3">
+        <li><b>PASSO 01</b><strong>Análise</strong>Estudamos suas respostas e o seu mercado.</li>
+        <li><b>PASSO 02</b><strong>Proposta</strong>Escopo, prazo e investimento no seu e-mail.</li>
+        <li><b>PASSO 03</b><strong>Conversa</strong>30 minutos para ajustar os detalhes.</li>
+      </ol>
+      <details class="ans"><summary>Suas respostas</summary><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v || '—')}</dd>`).join('')}</dl></details>
+      <div class="act"><a class="btn" href="index.html"><span data-t="Voltar ao site">Voltar ao site</span></a><button class="btn ghost" type="button" id="review"><span data-t="Revisar respostas">Revisar respostas</span></button></div>`;
+    $('#review').addEventListener('click', () => go(1));
+  }
+
+  restore();
+  steps[0].classList.add('on');
+  ui();
+})();
+</script>
+</body>
+</html>

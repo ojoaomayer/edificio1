@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume Residencial — Lançamento Prisma</title>
+<meta name="description" content="Lume Residencial, da Prisma Incorporadora: 24 andares na Vila Madalena, de 68 a 220 m². Hotsite de lançamento criado pela Nivium.">
+<link rel="icon" type="image/png" href="src/logo/dark-crop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/*
+  LUME — hotsite de lançamento (vitrine Nivium para incorporadoras).
+  Conceito: canteiro de obra + tabela de vendas. Grafite, concreto e laranja de sinalização.
+  Assinaturas: título-janela que vira imagem, prédio interativo andar por andar,
+  tipologias com planta desenhada por dados, régua de obra e simulador.
+*/
+:root{
+  --bg:#0f1113; --bg2:#16191c; --ink:#ecebe7; --mute:rgba(236,235,231,.6); --faint:rgba(236,235,231,.35);
+  --line:rgba(236,235,231,.12); --con:#d8d5ce; --or:#ff5a1f; --ok:#9ad48a; --res:#f2c14e;
+  --out:cubic-bezier(.16,1,.3,1); --ease:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(18px,3.4vw,52px);
+  --f:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f);font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--or);color:#000}
+html{scrollbar-width:thin;scrollbar-color:var(--or) var(--bg)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.wrap{max-width:1520px;margin:0 auto;padding-inline:var(--pad)}
+.cx{font-stretch:62%;font-variation-settings:"wdth" 62}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag::before{content:"";width:8px;height:8px;background:var(--or)}
+.h2{margin:0;font-weight:800;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(48px,7.4vw,128px);line-height:.86;letter-spacing:-.01em}
+.h2 em{font-style:normal;color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;background:var(--or);color:#0f1113;border:0;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint)}
+.btn.line::before{background:var(--or)}
+.btn.line:hover{color:#0f1113}
+[data-rv]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out);transition-delay:var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s}
+.nav.solid{background:rgba(15,17,19,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.24em;font-size:14px}
+.logo svg{width:22px;height:22px}
+.logo span{color:var(--faint);font-weight:500;letter-spacing:.1em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav ul a{opacity:.7;transition:opacity .3s}
+.nav ul a:hover{opacity:1}
+.nav .btn{height:40px;padding:0 16px;font-size:12px;white-space:nowrap}
+
+/* ---------- hero: título-janela ---------- */
+.hero{position:relative;height:230vh}
+.hero .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero .full{position:absolute;inset:0;opacity:clamp(0,calc((var(--p,0) - .45) * 3),1)}
+.hero .full img{width:100%;height:100%;object-fit:cover}
+.hero .full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,19,.35),rgba(15,17,19,.1) 40%,rgba(15,17,19,.85))}
+.hero h1{position:relative;margin:0;font-weight:900;font-variation-settings:"wdth" 62;font-size:39vw;line-height:.8;letter-spacing:-.02em;text-transform:uppercase;background:url("https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1800&q=70") center 40%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(calc(1 + var(--p,0) * var(--p,0) * 14));transform-origin:50% 46%;opacity:clamp(0,calc(1 - (var(--p,0) - .5) * 4),1);will-change:transform}
+.hero h1{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease) .1s}
+.ready .hero h1{clip-path:inset(-10% 0 -10% 0)}
+.hero .top{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;opacity:calc(1 - var(--p,0) * 4)}
+.hero .bot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero .bot p{margin:0;max-width:34ch;font-size:clamp(16px,1.3vw,19px);color:var(--mute)}
+.hero .bot p b{color:var(--ink);font-weight:600}
+.count{display:flex;gap:2px;font-variant-numeric:tabular-nums}
+.count div{background:rgba(236,235,231,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 14px 10px;min-width:74px;text-align:center}
+.count b{display:block;font-weight:800;font-variation-settings:"wdth" 62;font-size:40px;line-height:.9}
+.count small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.count .lead{background:var(--or);color:#0f1113;display:flex;flex-direction:column;justify-content:center;text-align:left;min-width:auto;padding:10px 16px}
+.count .lead small{color:#0f1113;opacity:.75}
+.count .lead b{font-size:22px}
+
+/* ---------- faixa de números ---------- */
+.band{background:var(--or);color:#0f1113;overflow:hidden}
+.band ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.band li{padding:clamp(26px,3vw,44px) var(--pad);border-left:1px solid rgba(15,17,19,.18)}
+.band li:first-child{border-left:0}
+.band b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(54px,6.4vw,108px);line-height:.85}
+.band small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- prédio interativo ---------- */
+.tower{padding:clamp(100px,12vw,170px) 0}
+.tower .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.tower .head p{max-width:42ch;color:var(--mute);margin:0}
+.tower .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,70px);align-items:start}
+.bld{position:relative;display:grid;grid-template-columns:minmax(0,400px) 24px;justify-content:start;gap:18px;align-items:stretch}
+.bld svg{width:100%;height:auto;display:block}
+.bld .fl rect.slab{fill:#1d2125;stroke:#2b3035;stroke-width:1;transition:fill .25s}
+.bld .fl rect.u{stroke:none;transition:fill .25s,opacity .25s}
+.bld .fl rect.u.v{fill:#2c3a2c}.bld .fl rect.u.r{fill:#463b20}.bld .fl rect.u.s{fill:#2a2d31}
+.bld .fl:hover rect.slab,.bld .fl.on rect.slab{fill:#2a2f35}
+.bld .fl.on rect.u.v{fill:var(--ok)}.bld .fl.on rect.u.r{fill:var(--res)}.bld .fl.on rect.u.s{fill:#565b61}
+.bld .fl{cursor:pointer}
+.bld .gnd{fill:#14171a;stroke:#2b3035}
+.bld .lbl{fill:var(--faint);font:600 9px var(--f);letter-spacing:.1em}
+.rng{writing-mode:vertical-lr;direction:rtl;width:24px;accent-color:var(--or)}
+.panel{position:sticky;top:100px;border:1px solid var(--line);background:var(--bg2)}
+.panel .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:26px 28px;border-bottom:1px solid var(--line)}
+.panel .ph b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(70px,8vw,130px);line-height:.8;font-variant-numeric:tabular-nums}
+.panel .ph small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.panel .ph .r{text-align:right}
+.panel .ph .r strong{display:block;font-size:22px;font-weight:700}
+.legend{display:flex;gap:18px;padding:14px 28px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.units{list-style:none;margin:0;padding:0}
+.units li{display:grid;grid-template-columns:70px 1fr auto auto;gap:16px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line);font-size:15px;transition:background .3s}
+.units li:last-child{border-bottom:0}
+.units li b{font-weight:800;font-variation-settings:"wdth" 62;font-size:26px;font-variant-numeric:tabular-nums}
+.units li .st{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
+.st.v{background:rgba(154,212,138,.14);color:var(--ok)}.st.r{background:rgba(242,193,78,.14);color:var(--res)}.st.s{background:rgba(236,235,231,.06);color:var(--faint)}
+.units li .pr{font-variant-numeric:tabular-nums;color:var(--mute);min-width:110px;text-align:right}
+.units li button{border:0;background:none;padding:6px 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--or);cursor:pointer}
+.units li button[disabled]{color:var(--faint);cursor:default}
+.units li.sel{background:rgba(255,90,31,.1)}
+
+/* ---------- tipologias ---------- */
+.types{padding:clamp(100px,12vw,170px) 0;background:var(--con);color:#0f1113}
+.types .h2 em{color:var(--or)}
+.tabs{display:flex;gap:0;margin:clamp(30px,4vw,56px) 0 0;border-bottom:2px solid #0f1113;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;background:none;padding:18px 22px;text-align:left;cursor:pointer;position:relative;color:rgba(15,17,19,.5);transition:color .3s}
+.tabs button b{display:block;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(28px,3vw,46px);line-height:1;text-transform:uppercase}
+.tabs button small{font-size:13px;font-weight:600;letter-spacing:.04em}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:6px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.tabs button[aria-selected=true]{color:#0f1113}
+.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.tpanel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,70px);align-items:start}
+.tplan{grid-column:1/7;background:#e7e4dd;padding:clamp(76px,7vw,110px) clamp(20px,3vw,40px) clamp(20px,3vw,40px);position:relative}
+.tplan svg{width:100%;height:auto}
+.tplan .wall{fill:none;stroke:#0f1113;stroke-width:1.4;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--ease) forwards}
+.tplan .rm{fill:rgba(255,90,31,0);transition:fill .3s}
+.tplan .rm:hover{fill:rgba(255,90,31,.18)}
+.tplan text{font:600 2.6px var(--f);letter-spacing:.08em;text-transform:uppercase;fill:#0f1113;opacity:0;animation:fadein .6s .9s forwards}
+.tplan text.m{font-weight:400;font-size:2.2px;fill:rgba(15,17,19,.55)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.tplan .area{position:absolute;right:clamp(20px,3vw,40px);top:clamp(16px,2.4vw,30px);font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(48px,5vw,84px);line-height:.85;color:var(--or)}
+.tinfo{grid-column:8/13}
+.tinfo .im{aspect-ratio:4/3;overflow:hidden;margin-bottom:28px}
+.tinfo .im img{width:100%;height:100%;object-fit:cover;animation:zoomin 1.4s var(--out)}
+@keyframes zoomin{from{transform:scale(1.15);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+.tinfo dl{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid rgba(15,17,19,.2)}
+.tinfo dl div{padding:14px 0;border-bottom:1px solid rgba(15,17,19,.2)}
+.tinfo dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,17,19,.55)}
+.tinfo dd{margin:2px 0 0;font-size:18px;font-weight:600}
+.tinfo .btn{margin-top:28px}
+
+/* ---------- lazer (arrastar) ---------- */
+.leis{padding:clamp(100px,12vw,170px) 0;overflow:hidden}
+.leis .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,60px)}
+.leis .ctl{display:flex;gap:6px}
+.leis .ctl button{width:52px;height:52px;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px;transition:background .3s,color .3s,border-color .3s}
+.leis .ctl button:hover{background:var(--or);color:#0f1113;border-color:var(--or)}
+.drag{display:flex;gap:16px;padding-inline:var(--pad);cursor:grab;touch-action:pan-y;user-select:none;will-change:transform}
+.drag.down{cursor:grabbing}
+.slide{flex:none;width:clamp(260px,30vw,460px)}
+.slide .im{aspect-ratio:3/4;overflow:hidden;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.06);transition:transform 1s var(--out)}
+.slide:hover img{transform:scale(1)}
+.slide .n{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.1em;background:var(--bg);padding:6px 9px}
+.slide h3{margin:16px 0 4px;font-weight:800;font-variation-settings:"wdth" 62;font-size:32px;line-height:1;text-transform:uppercase}
+.slide p{margin:0;color:var(--mute);font-size:14px}
+.dbar{margin:36px var(--pad) 0;height:2px;background:var(--line)}
+.dbar i{display:block;height:100%;width:20%;background:var(--or);transition:transform .2s}
+
+/* ---------- obra ---------- */
+.obra{padding:clamp(100px,12vw,170px) 0;border-top:1px solid var(--line)}
+.obra .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.obra .l{grid-column:1/6}
+.obra .l .ph{margin-top:36px;aspect-ratio:4/3;overflow:hidden;position:relative}
+.obra .l .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.obra .l .ph span{position:absolute;left:12px;bottom:12px;background:var(--or);color:#0f1113;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px}
+.stages{grid-column:7/13;list-style:none;margin:0;padding:0}
+.stages li{padding:22px 0;border-bottom:1px solid var(--line)}
+.stages li:first-child{border-top:1px solid var(--line)}
+.stages .r{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.stages .r span{font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(26px,2.4vw,38px);text-transform:uppercase;line-height:1}
+.stages .r b{font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(26px,2.4vw,38px);font-variant-numeric:tabular-nums;color:var(--or)}
+.stages .bar{height:6px;background:rgba(236,235,231,.08);position:relative;overflow:hidden}
+.stages .bar i{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,var(--or) 0 8px,#ff7a47 8px 16px);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease);transition-delay:var(--d,0s)}
+.stages.in .bar i{transform:scaleX(var(--v))}
+.obra .upd{margin-top:18px;font-size:13px;color:var(--faint)}
+
+/* ---------- simulador ---------- */
+.sim{padding:clamp(100px,12vw,170px) 0;background:var(--bg2);border-block:1px solid var(--line)}
+.sim .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.sim .l{grid-column:1/6}
+.sim .l p{color:var(--mute);margin:24px 0 0;max-width:40ch}
+.sim .r{grid-column:7/13;display:grid;gap:30px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.ctrl label output{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrl select{width:100%;background:var(--bg);border:1px solid var(--line);padding:14px 16px;font-size:16px;border-radius:0}
+input[type=range]{width:100%;accent-color:var(--or)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.res div{padding:20px;border-left:1px solid var(--line)}
+.res div:first-child{border-left:0}
+.res small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.res b{display:block;margin-top:6px;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(26px,2.4vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.res .hl{background:var(--or);color:#0f1113}.res .hl small{color:#0f1113;opacity:.7}
+.sim .note{font-size:12px;color:var(--faint);margin:0}
+
+/* ---------- localização ---------- */
+.loc{padding:clamp(100px,12vw,170px) 0}
+.loc .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.loc .h2{grid-column:1/7}
+.loc ul{grid-column:7/13;list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.loc li{break-inside:avoid;display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.loc li b{font-weight:700;color:var(--or);font-variant-numeric:tabular-nums}
+
+/* ---------- cadastro ---------- */
+.lead{position:relative;padding:clamp(100px,12vw,170px) 0;overflow:hidden}
+.lead .bg{position:absolute;inset:0;opacity:.18}
+.lead .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.lead .grid{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.lead .l{grid-column:1/6}
+.lead .l p{margin:24px 0 0;color:var(--mute);max-width:40ch}
+form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg);padding:clamp(24px,3vw,40px);border:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select{background:var(--bg2);border:1px solid var(--line);padding:14px 16px;font-size:16px;border-radius:0}
+.f input:focus,.f select:focus{outline:none;border-color:var(--or)}
+.f .err{font-size:12px;color:#ff9b77;min-height:0}
+.f.bad input{border-color:#ff9b77}
+.chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute)}
+.chk input{accent-color:var(--or);margin-top:3px}
+form .btn{grid-column:1/-1;justify-content:center}
+.done{grid-column:7/13;display:none;background:var(--or);color:#0f1113;padding:40px}
+.done h3{margin:0 0 10px;font-weight:900;font-variation-settings:"wdth" 62;font-size:64px;line-height:.9;text-transform:uppercase}
+.sent form{display:none}.sent .done{display:block}
+
+footer{border-top:1px solid var(--line);padding:30px 0 34px;font-size:12px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;max-width:80ch}
+footer a{display:inline-flex;align-items:center;gap:10px;color:var(--mute);transition:color .3s}
+footer a:hover{color:var(--ink)}
+footer img{height:15px;width:auto}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .logo span{display:none}
+  .hero h1{font-size:46vw}
+  .band ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band li:nth-child(3){border-left:0}
+  .band li:nth-child(n+3){border-top:1px solid rgba(15,17,19,.18)}
+  .tower .grid{grid-template-columns:1fr}
+  .bld{grid-template-columns:minmax(0,300px) 24px;justify-content:center}
+  .panel{position:static}
+  .units li{grid-template-columns:56px 1fr auto;gap:10px;padding:14px 18px}
+  .units li .pr{display:none}
+  .tplan,.tinfo{grid-column:1/-1}
+  .obra .l,.stages,.sim .l,.sim .r,.loc .h2,.loc ul,.lead .l,form,.done{grid-column:1/-1}
+  .stages,.sim .r,.loc ul,form{margin-top:30px}
+  .loc ul{columns:1}
+  .count div{min-width:60px;padding:10px}
+  .count b{font-size:30px}
+  .hero .top span:last-child{display:none}
+}
+@media (max-width:560px){
+  .res{grid-template-columns:1fr}.res div{border-left:0;border-top:1px solid var(--line)}.res div:first-child{border-top:0}
+  form{grid-template-columns:1fr}
+  .count .lead{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
+  [data-rv]{opacity:1!important;transform:none!important}
+  .hero h1{clip-path:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="Lume Residencial, por Prisma Incorporadora"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1L21 20H1Z" fill="none" stroke="#ff5a1f" stroke-width="2"/></svg>LUME <span>/ PRISMA</span></a>
+    <nav aria-label="Principal"><ul><li><a href="#andares">Andares</a></li><li><a href="#plantas">Plantas</a></li><li><a href="#lazer">Lazer</a></li><li><a href="#obra">Obra</a></li><li><a href="#simulador">Simulador</a></li></ul></nav>
+    <a href="#tabela" class="btn">Receber tabela</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero" aria-label="Lume Residencial">
+  <div class="stick">
+    <div class="full"><img src="https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=2000&q=72" alt="Fachada do edifício Lume com varandas e esquadrias pretas" width="2000" height="1333" fetchpriority="high"></div>
+    <h1>Lume</h1>
+    <div class="top"><span class="tag">Lançamento · Vila Madalena, SP</span><span class="tag">Prisma Incorporadora</span></div>
+    <div class="bot">
+      <p><b>24 andares de luz natural.</b> Apartamentos de 2 dorms a coberturas duplex, de 68 a 220 m², a 6 minutos do metrô.</p>
+      <div class="count" aria-label="Contagem regressiva para o lançamento">
+        <div class="lead"><small>Lançamento</small><b>12.03.27</b></div>
+        <div><b id="cd">000</b><small>dias</small></div><div><b id="ch">00</b><small>horas</small></div><div><b id="cm">00</b><small>min</small></div><div><b id="cs">00</b><small>seg</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="O empreendimento em números">
+  <ul>
+    <li><b data-count="24">0</b><small>Andares</small></li>
+    <li><b data-count="92">0</b><small>Unidades</small></li>
+    <li><b data-count="2800">0</b><small>m² de lazer</small></li>
+    <li><b>06.29</b><small>Previsão de entrega</small></li>
+  </ul>
+</section>
+
+<section class="tower" id="andares" aria-label="Escolha seu andar">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2" data-rv>Escolha<br>seu <em>andar</em></h2>
+      <p data-rv style="--d:.1s">Passe o mouse pelo prédio ou use o controle ao lado para ver a disponibilidade de cada andar em tempo real. A partir do 15º, vista livre para o Parque Villa-Lobos.</p>
+    </div>
+    <div class="grid">
+      <div class="bld" data-rv>
+        <svg id="bsvg" viewBox="0 0 300 800" role="img" aria-label="Fachada esquemática com 24 andares"></svg>
+        <input type="range" class="rng" id="frng" min="1" max="24" value="15" aria-label="Selecionar andar">
+      </div>
+      <div class="panel" data-rv style="--d:.1s" aria-live="polite">
+        <div class="ph">
+          <div><small>Andar</small><b id="pf">15</b></div>
+          <div class="r"><small>Altura da vista</small><strong id="ph">45 m</strong><small id="pa" style="margin-top:6px">3 de 4 disponíveis</small></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Disponível</span><span><i style="background:var(--res)"></i>Reservado</span><span><i style="background:#565b61"></i>Vendido</span></div>
+        <ul class="units" id="units"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="types" id="plantas" aria-label="Tipologias">
+  <div class="wrap">
+    <h2 class="h2" data-rv>Quatro <em>plantas</em>,<br>nenhuma comum</h2>
+    <div class="tabs" role="tablist" aria-label="Tipologias" id="tabs"></div>
+    <div class="tpanel" id="tpanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="leis" id="lazer" aria-label="Lazer">
+  <div class="wrap head">
+    <h2 class="h2" data-rv>2.800 m²<br>de <em>lazer</em></h2>
+    <div class="ctl"><button id="lp" aria-label="Anterior">←</button><button id="ln" aria-label="Próximo">→</button></div>
+  </div>
+  <div class="drag" id="drag">
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=70" alt="Piscina com deck e vegetação" width="900" height="1200" loading="lazy"><span class="n">01</span></div><h3>Piscina de raia</h3><p>25 metros, aquecida, no térreo</p></article>
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=70" alt="Piscina iluminada à noite com lounge" width="900" height="1200" loading="lazy"><span class="n">02</span></div><h3>Rooftop</h3><p>Piscina de borda e bar no 25º</p></article>
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=70" alt="Deck com espreguiçadeiras e piscina" width="900" height="1200" loading="lazy"><span class="n">03</span></div><h3>Solário</h3><p>Deck com espreguiçadeiras e ducha</p></article>
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=900&q=70" alt="Sala de reunião com mesa de madeira" width="900" height="1200" loading="lazy"><span class="n">04</span></div><h3>Coworking</h3><p>Salas de reunião e cabines</p></article>
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?auto=format&fit=crop&w=900&q=70" alt="Salão em pé-direito duplo com mezanino" width="900" height="1200" loading="lazy"><span class="n">05</span></div><h3>Salão de festas</h3><p>Pé-direito duplo e cozinha gourmet</p></article>
+    <article class="slide"><div class="im"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&q=70" alt="Lounge com escada e vista para a piscina" width="900" height="1200" loading="lazy"><span class="n">06</span></div><h3>Lounge</h3><p>Lobby com recepção 24 horas</p></article>
+  </div>
+  <div class="dbar"><i id="dbar"></i></div>
+</section>
+
+<section class="obra" id="obra" aria-label="Andamento da obra">
+  <div class="wrap grid">
+    <div class="l">
+      <h2 class="h2" data-rv>A obra,<br><em>ao vivo</em></h2>
+      <div class="ph" data-rv style="--d:.1s"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=70" alt="Equipe no canteiro de obras" width="1000" height="750" loading="lazy"><span>Canteiro · nov/2026</span></div>
+    </div>
+    <ul class="stages" id="stages">
+      <li><div class="r"><span>Projeto e aprovação</span><b>100%</b></div><div class="bar"><i style="--v:1"></i></div></li>
+      <li><div class="r"><span>Fundação</span><b>100%</b></div><div class="bar"><i style="--v:1;--d:.15s"></i></div></li>
+      <li><div class="r"><span>Estrutura</span><b>42%</b></div><div class="bar"><i style="--v:.42;--d:.3s"></i></div></li>
+      <li><div class="r"><span>Alvenaria</span><b>12%</b></div><div class="bar"><i style="--v:.12;--d:.45s"></i></div></li>
+      <li><div class="r"><span>Acabamento</span><b>0%</b></div><div class="bar"><i style="--v:0;--d:.6s"></i></div></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="upd">Atualizado mensalmente pelo engenheiro responsável.</p></div>
+</section>
+
+<section class="sim" id="simulador" aria-label="Simulador de pagamento">
+  <div class="wrap grid">
+    <div class="l">
+      <h2 class="h2" data-rv>Simule<br>seu <em>fluxo</em></h2>
+      <p data-rv style="--d:.1s">Entrada facilitada, parcelas mensais durante a obra e o saldo financiado na entrega das chaves.</p>
+    </div>
+    <div class="r" data-rv style="--d:.12s">
+      <div class="ctrl"><label for="stype">Tipologia</label><select id="stype"></select></div>
+      <div class="ctrl"><label for="sent">Entrada <output id="oent">20%</output></label><input type="range" id="sent" min="10" max="50" step="5" value="20"></div>
+      <div class="ctrl"><label for="sobra">Pago durante a obra <output id="oobra">20%</output></label><input type="range" id="sobra" min="10" max="40" step="5" value="20"></div>
+      <div class="res">
+        <div><small>Entrada</small><b id="rent">—</b></div>
+        <div class="hl"><small>31 mensais na obra</small><b id="rmes">—</b></div>
+        <div><small>Saldo nas chaves</small><b id="rsal">—</b></div>
+      </div>
+      <p class="note">Simulação ilustrativa, sem correção monetária. Valores e condições sujeitos à tabela vigente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="loc" aria-label="Localização">
+  <div class="wrap grid">
+    <h2 class="h2" data-rv>Tudo a<br><em>pé</em></h2>
+    <ul data-rv style="--d:.1s">
+      <li><span>Metrô Vila Madalena</span><b>6 min</b></li>
+      <li><span>Beco do Batman</span><b>9 min</b></li>
+      <li><span>Praça Pôr do Sol</span><b>12 min</b></li>
+      <li><span>Mercado de Pinheiros</span><b>14 min</b></li>
+      <li><span>Escolas e creches</span><b>5 min</b></li>
+      <li><span>Parque Villa-Lobos</span><b>8 min de carro</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lead" id="tabela" aria-label="Receber tabela">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1800&q=60" alt="" loading="lazy"></div>
+  <div class="wrap grid" id="formWrap">
+    <div class="l">
+      <h2 class="h2" data-rv>Receba a<br><em>tabela</em><br>antes</h2>
+      <p data-rv style="--d:.1s">Cadastrados têm acesso à tabela de pré-lançamento e escolhem a unidade antes da abertura oficial das vendas.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f full"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="tel">Telefone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="ftype">Tipologia</label><select id="ftype" name="tipologia"></select></div>
+      <div class="f"><label for="unit">Unidade de interesse</label><input id="unit" name="unidade" placeholder="Escolha no prédio acima"></div>
+      <label class="chk"><input type="checkbox" required id="lgpd"> Concordo em receber contato da Prisma sobre este empreendimento.</label>
+      <button class="btn" type="submit">Quero a tabela</button>
+    </form>
+    <div class="done" id="done" tabindex="-1"><h3>Cadastro feito</h3><p>Obrigado, <span id="who"></span>. A tabela de pré-lançamento chega no seu e-mail em breve.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lume Residencial e Prisma Incorporadora são marcas fictícias. Imagens, plantas, valores e prazos ilustrativos, sem valor de oferta.</p>
+    <a href="index.html#quem"><img src="src/logo/light-crop.png" alt="" width="671" height="360">Uma vitrine Nivium para incorporadoras</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+  const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const short = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mi' : 'R$ ' + Math.round(v / 1e3).toLocaleString('pt-BR') + ' mil';
+
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ duration: 1.1 }); const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
+  const go = el => lenis ? lenis.scrollTo(el, { offset: -72 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); go(el); }));
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+
+  /* contagem regressiva */
+  const target = new Date('2027-03-12T10:00:00-03:00').getTime();
+  const pad = (n, l = 2) => String(n).padStart(l, '0');
+  const tickCd = () => {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    $('#cd').textContent = pad(Math.floor(s / 86400), 3); s %= 86400;
+    $('#ch').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+    $('#cm').textContent = pad(Math.floor(s / 60)); $('#cs').textContent = pad(s % 60);
+  };
+  tickCd(); setInterval(tickCd, 1000);
+
+  /* dados das tipologias */
+  const TYPES = [
+    { id: '2d', name: '2 dorms', area: 68, beds: '2 dormitórios, 1 suíte', baths: 2, park: 1, balc: 'Varanda gourmet 9 m²', img: '1493809842364-78817add7ffb',
+      rooms: [[0,0,58,40,'Estar · jantar'],[58,0,42,22,'Varanda'],[58,22,42,18,'Cozinha'],[0,40,34,30,'Suíte'],[34,40,24,30,'Dorm.'],[58,40,20,30,'Banho'],[78,40,22,30,'Serviço']] },
+    { id: '3s', name: '3 suítes', area: 112, beds: '3 suítes', baths: 4, park: 2, balc: 'Varanda gourmet 16 m²', img: '1556912172-45b7abe8b7e1',
+      rooms: [[0,0,48,38,'Estar'],[48,0,30,38,'Jantar'],[78,0,22,38,'Varanda'],[0,38,30,32,'Suíte master'],[30,38,24,32,'Suíte'],[54,38,24,32,'Suíte'],[78,38,22,16,'Cozinha'],[78,54,22,16,'Serviço']] },
+    { id: 'gd', name: 'Garden', area: 148, beds: '3 suítes + jardim', baths: 4, park: 2, balc: 'Jardim privativo 60 m²', img: '1600566753086-00f18fb6b3ea',
+      rooms: [[0,0,100,22,'Jardim privativo'],[0,22,50,24,'Estar · jantar'],[50,22,26,24,'Cozinha'],[76,22,24,24,'Lavabo · serv.'],[0,46,34,24,'Suíte master'],[34,46,33,24,'Suíte'],[67,46,33,24,'Suíte']] },
+    { id: 'cb', name: 'Cobertura', area: 220, beds: '4 suítes, duplex', baths: 6, park: 3, balc: 'Terraço com piscina 70 m²', img: '1600573472550-8090b5e0745e',
+      rooms: [[0,0,40,36,'Terraço · piscina'],[40,0,36,36,'Estar'],[76,0,24,36,'Jantar'],[0,36,28,34,'Suíte master'],[28,36,24,34,'Suíte'],[52,36,24,34,'Suíte'],[76,36,24,17,'Cozinha'],[76,53,24,17,'Suíte']] }
+  ];
+  const M2 = 18500;
+  const priceOf = (area, floor) => Math.round(area * M2 * (1 + floor * .008) / 1000) * 1000;
+
+  /* prédio: 24 andares gerados por dados */
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const FLOORS = [];
+  for (let f = 1; f <= 24; f++) {
+    const kinds = f === 1 ? ['gd', 'gd'] : f === 24 ? ['cb', 'cb'] : ['2d', '3s', '3s', '2d'];
+    FLOORS.push({ f, units: kinds.map((k, i) => { const r = rnd() + (24 - f) * .012; return { num: `${f}${pad(i + 1)}`, type: k, st: r < .52 ? 's' : r < .64 ? 'r' : 'v' }; }) });
+  }
+  const svg = $('#bsvg'), NS = 'http://www.w3.org/2000/svg';
+  const FH = 28, BASE = 760;
+  let html = `<rect class="gnd" x="10" y="${BASE}" width="280" height="36"/><text class="lbl" x="150" y="${BASE + 22}" text-anchor="middle">TÉRREO · LAZER</text>`;
+  FLOORS.forEach(({ f, units }) => {
+    const y = BASE - f * FH, n = units.length, uw = (220 - (n + 1) * 6) / n;
+    html += `<g class="fl" data-f="${f}"><rect class="slab" x="40" y="${y}" width="220" height="${FH - 3}"/>`;
+    units.forEach((u, i) => html += `<rect class="u ${u.st}" x="${40 + 6 + i * (uw + 6)}" y="${y + 6}" width="${uw}" height="${FH - 15}"/>`);
+    html += `<text class="lbl" x="30" y="${y + 17}" text-anchor="end">${pad(f)}</text></g>`;
+  });
+  html += `<rect x="60" y="${BASE - 25 * FH}" width="180" height="${FH - 3}" fill="#1a1d21" stroke="#2b3035"/><text class="lbl" x="150" y="${BASE - 25 * FH + 16}" text-anchor="middle">ROOFTOP</text>`;
+  svg.innerHTML = html;
+
+  const units = $('#units'), rng = $('#frng'); let picked = null;
+  const stName = { v: 'Disponível', r: 'Reservado', s: 'Vendido' };
+  const setFloor = f => {
+    f = +f; rng.value = f;
+    $$('.fl', svg).forEach(g => g.classList.toggle('on', +g.dataset.f === f));
+    const fl = FLOORS[f - 1];
+    $('#pf').textContent = pad(f); $('#ph').textContent = `${f * 3} m`;
+    const av = fl.units.filter(u => u.st === 'v').length;
+    $('#pa').textContent = `${av} de ${fl.units.length} disponíveis`;
+    units.innerHTML = fl.units.map(u => {
+      const t = TYPES.find(x => x.id === u.type);
+      return `<li class="${picked === u.num ? 'sel' : ''}"><b>${u.num}</b><span>${t.name} · ${t.area} m²</span><span class="pr">${u.st === 's' ? '—' : short(priceOf(t.area, f))}</span><span style="display:flex;gap:14px;align-items:center"><span class="st ${u.st}">${stName[u.st]}</span><button data-u="${u.num}" data-t="${u.type}" ${u.st !== 'v' ? 'disabled' : ''}>${u.st === 'v' ? 'Quero' : '—'}</button></span></li>`;
+    }).join('');
+  };
+  svg.addEventListener('pointerover', e => { const g = e.target.closest('.fl'); if (g) setFloor(g.dataset.f); });
+  svg.addEventListener('click', e => { const g = e.target.closest('.fl'); if (g) setFloor(g.dataset.f); });
+  rng.addEventListener('input', () => setFloor(rng.value));
+  units.addEventListener('click', e => {
+    const b = e.target.closest('button[data-u]'); if (!b || b.disabled) return;
+    picked = b.dataset.u; $('#unit').value = `Unidade ${picked}`; $('#ftype').value = b.dataset.t;
+    setFloor(rng.value); go($('#tabela')); setTimeout(() => $('#nome').focus({ preventScroll: true }), 900);
+  });
+  setFloor((FLOORS.find(x => x.f >= 15 && x.units.filter(u => u.st === 'v').length > 1) || FLOORS[14]).f);
+
+  /* tipologias: plantas desenhadas a partir dos dados */
+  const tabs = $('#tabs'), tpanel = $('#tpanel');
+  tabs.innerHTML = TYPES.map((t, i) => `<button role="tab" id="tab-${t.id}" aria-selected="${i === 0}" data-i="${i}"><b>${t.name}</b><small>${t.area} m²</small></button>`).join('');
+  const planSvg = t => {
+    const W = 100, H = 70;
+    let s = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" role="img" aria-label="Planta da tipologia ${t.name}">`;
+    t.rooms.forEach(([x, y, w, h, n]) => {
+      const len = 2 * (w + h);
+      s += `<rect class="rm" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="wall" x="${x}" y="${y}" width="${w}" height="${h}" style="--len:${len}"/>`;
+      s += `<text x="${x + w / 2}" y="${y + h / 2}" text-anchor="middle">${n}</text><text class="m" x="${x + w / 2}" y="${y + h / 2 + 3.6}" text-anchor="middle">${(w * h * t.area / (W * H)).toFixed(1).replace('.', ',')} m²</text>`;
+    });
+    return s + '</svg>';
+  };
+  const setType = i => {
+    const t = TYPES[i];
+    $$('button', tabs).forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
+    tpanel.setAttribute('aria-labelledby', `tab-${t.id}`);
+    tpanel.innerHTML = `<div class="tplan">${planSvg(t)}<span class="area">${t.area}<small style="font-size:.4em">m²</small></span></div>
+      <div class="tinfo"><div class="im"><img src="https://images.unsplash.com/photo-${t.img}?auto=format&fit=crop&w=1100&q=70" alt="Ambiente decorado da tipologia ${t.name}" width="1100" height="825"></div>
+      <dl><div><dt>Dormitórios</dt><dd>${t.beds}</dd></div><div><dt>Banheiros</dt><dd>${t.baths}</dd></div><div><dt>Vagas</dt><dd>${t.park}</dd></div><div><dt>Destaque</dt><dd>${t.balc}</dd></div><div><dt>A partir de</dt><dd>${short(priceOf(t.area, 2))}</dd></div><div><dt>Andares</dt><dd>${t.id === 'gd' ? '1º' : t.id === 'cb' ? '24º' : '2º ao 23º'}</dd></div></dl>
+      <a href="#tabela" class="btn" data-t="${t.id}">Quero essa planta</a></div>`;
+    $('.tinfo .btn', tpanel).addEventListener('click', e => { e.preventDefault(); $('#ftype').value = t.id; go($('#tabela')); });
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setType(+b.dataset.i); });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const cur = $$('button', tabs).findIndex(b => b.getAttribute('aria-selected') === 'true');
+    const n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + TYPES.length) % TYPES.length;
+    setType(n); $$('button', tabs)[n].focus();
+  });
+  setType(0);
+
+  /* selects de tipologia */
+  const opts = TYPES.map(t => `<option value="${t.id}">${t.name} · ${t.area} m²</option>`).join('');
+  $('#stype').innerHTML = opts; $('#ftype').innerHTML = opts;
+
+  /* simulador */
+  const sim = () => {
+    const t = TYPES.find(x => x.id === $('#stype').value), total = priceOf(t.area, 12);
+    const e = +$('#sent').value / 100, o = +$('#sobra').value / 100;
+    $('#oent').textContent = $('#sent').value + '%'; $('#oobra').textContent = $('#sobra').value + '%';
+    $('#rent').textContent = short(total * e);
+    $('#rmes').textContent = brl(total * o / 31);
+    $('#rsal').textContent = short(total * (1 - e - o));
+  };
+  ['stype', 'sent', 'sobra'].forEach(id => $('#' + id).addEventListener('input', sim)); sim();
+
+  /* lazer: arrastar com inércia */
+  const drag = $('#drag'), dbar = $('#dbar');
+  let x = 0, vx = 0, down = false, sx = 0, lx = 0, moved = 0;
+  const maxX = () => Math.min(0, -(drag.scrollWidth - drag.clientWidth));
+  const step = () => $('.slide', drag).offsetWidth + 16;
+  drag.addEventListener('pointerdown', e => { down = true; moved = 0; sx = e.clientX; lx = x; vx = 0; drag.classList.add('down'); drag.setPointerCapture(e.pointerId); });
+  drag.addEventListener('pointermove', e => { if (!down) return; const nx = lx + (e.clientX - sx); vx = nx - x; x = nx; moved += Math.abs(vx); });
+  const up = () => { down = false; drag.classList.remove('down'); };
+  drag.addEventListener('pointerup', up); drag.addEventListener('pointercancel', up);
+  $('#lp').addEventListener('click', () => { vx = 0; x = clamp(Math.round((x + step()) / step()) * step(), maxX(), 0); });
+  $('#ln').addEventListener('click', () => { vx = 0; x = clamp(Math.round((x - step()) / step()) * step(), maxX(), 0); });
+  dbar.style.width = (100 / $$('.slide', drag).length * 2) + '%';
+  let rx = 0;
+  const dloop = () => {
+    if (!down) { x += vx; vx *= .92; if (x > 0) x += (0 - x) * .15; if (x < maxX()) x += (maxX() - x) * .15; }
+    rx += (x - rx) * (reduce ? 1 : .18);
+    drag.style.transform = `translate3d(${rx.toFixed(1)}px,0,0)`;
+    const p = maxX() ? rx / maxX() : 0;
+    dbar.style.transform = `translateX(${(clamp(p) * (100 / parseFloat(dbar.style.width) - 1) * 100).toFixed(1)}%)`;
+    requestAnimationFrame(dloop);
+  };
+  dloop();
+
+  /* revelações e contadores */
+  const countUp = el => {
+    const end = +el.dataset.count; if (reduce) { el.textContent = end.toLocaleString('pt-BR'); return; }
+    const t0 = performance.now(); const s = t => { const p = clamp((t - t0) / 1600); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('pt-BR'); if (p < 1) requestAnimationFrame(s); }; requestAnimationFrame(s);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); if (e.target.dataset.count) countUp(e.target); io.unobserve(e.target); }), { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-rv],[data-count],#stages').forEach(el => io.observe(el));
+
+  /* hero e nav */
+  const hero = $('#hero'), nav = $('#nav');
+  const loop = () => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--p', reduce ? 0 : clamp(-r.top / (r.height - innerHeight)).toFixed(4));
+    nav.classList.toggle('solid', scrollY > innerHeight * 1.2);
+    requestAnimationFrame(loop);
+  };
+  loop();
+
+  /* formulário */
+  const form = $('#form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = $$('input[required]', form).filter(i => {
+      const ok = i.type === 'checkbox' ? i.checked : i.checkValidity() && i.value.trim().length > 1;
+      const f = i.closest('.f'); if (f) { f.classList.toggle('bad', !ok); $('.err', f).textContent = ok ? '' : 'Verifique este campo.'; }
+      return !ok;
+    });
+    if (bad.length) { bad[0].focus(); return; }
+    $('#who').textContent = $('#nome').value.trim().split(' ')[0];
+    $('#formWrap').classList.add('sent'); $('#done').focus({ preventScroll: true });
+  });
+});
+</script>
+</body>
+</html>

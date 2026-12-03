@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serra Alta Refúgios — Cabanas na Mantiqueira</title>
+<meta name="description" content="Serra Alta Refúgios: três cabanas em 40 hectares de mata na Serra da Mantiqueira, com reserva direta. Vitrine criada pela Nivium para temporada e campo.">
+<link rel="icon" type="image/png" href="src/logo/dark-crop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+/*
+  SERRA ALTA — vitrine Nivium para temporada e campo.
+  Conceito: paisagem em camadas. O título mora entre as montanhas.
+  Assinaturas: hero em profundidade (foto, título, serras), modo noite com céu estrelado,
+  experiências com imagem que troca em cortina, calendário de reserva com cálculo do total.
+*/
+:root{
+  --bg:#efe8da; --bg2:#e5dcc9; --ink:#1f2d24; --mute:rgba(31,45,36,.66); --faint:rgba(31,45,36,.4); --line:rgba(31,45,36,.16);
+  --moss:#5f6f45; --sun:#d9893f; --card:#f7f2e8; --m1:#7d8c6a; --m2:#efe8da; --skyf:none; --deep:#1f2d24; --ondeep:#efe8da;
+  --out:cubic-bezier(.16,1,.3,1); --ease:cubic-bezier(.76,0,.24,1);
+  --pad:clamp(20px,4vw,60px);
+  --f:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme=night]{
+  --bg:#0f1713; --bg2:#16211b; --ink:#ebe4d4; --mute:rgba(235,228,212,.66); --faint:rgba(235,228,212,.4); --line:rgba(235,228,212,.14);
+  --moss:#9fb184; --sun:#e9b45c; --card:#18241d; --m1:#1b2a21; --m2:#0f1713; --skyf:brightness(.42) saturate(.7) hue-rotate(-12deg); --deep:#1b2922; --ondeep:#ebe4d4;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .9s,color .9s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--sun);color:#1f2d24}
+html{scrollbar-width:thin;scrollbar-color:var(--moss) var(--bg)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
+.kick::before{content:"";width:22px;height:1.5px;background:currentColor}
+.t{margin:0;font-weight:700;font-variation-settings:"wdth" 78,"opsz" 96;font-size:clamp(46px,6.6vw,112px);line-height:.88;letter-spacing:-.035em}
+.t em{font-style:normal;font-weight:300;color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);border:0;font-weight:600;font-size:15px;cursor:pointer;transition:transform .5s var(--out),background .4s,color .4s}
+.btn:hover{transform:translateY(-2px);background:var(--sun);color:#1f2d24}
+[data-rv]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--out),transform 1.1s var(--out);transition-delay:var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;color:#f7f2e8;transition:color .5s,background .5s}
+.nav.solid{color:var(--ink);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:28px;height:20px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+.nav ul a{opacity:.8;transition:opacity .3s}.nav ul a:hover{opacity:1}
+.nav .r{display:flex;align-items:center;gap:12px}
+.toggle{position:relative;width:68px;height:36px;border-radius:999px;border:1.5px solid currentColor;background:none;padding:0;cursor:pointer}
+.toggle i{position:absolute;top:3px;left:3px;width:27px;height:27px;border-radius:50%;background:currentColor;box-shadow:inset 0 0 0 0 currentColor;transition:transform .7s var(--out),background .5s,box-shadow .7s var(--out)}
+[data-theme=night] .toggle i{transform:translateX(32px) rotate(-30deg);background:transparent;box-shadow:inset 8px -3px 0 0 currentColor}
+.nav .btn{height:42px;padding:0 20px;font-size:14px;background:#f7f2e8;color:#1f2d24}
+.nav.solid .btn{background:var(--ink);color:var(--bg)}
+
+/* ---------- hero em camadas ---------- */
+.hero{position:relative;height:118svh;min-height:700px;overflow:hidden;background:#1f2d24}
+.hero .sky{position:absolute;inset:-6% 0 0;will-change:transform}
+.hero .sky img{width:100%;height:100%;object-fit:cover;filter:var(--skyf);transition:filter 1.2s}
+.stars{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s;pointer-events:none}
+[data-theme=night] .stars{opacity:1}
+.hero h1{position:absolute;z-index:2;left:0;right:0;top:36%;margin:0;text-align:center;color:#f7f2e8;font-weight:700;font-variation-settings:"wdth" 82,"opsz" 96;font-size:clamp(84px,17vw,300px);line-height:.8;letter-spacing:-.035em;will-change:transform;text-shadow:0 10px 60px rgba(0,0,0,.18)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40%);filter:blur(12px);transition:opacity 1.4s,transform 1.6s var(--out),filter 1.4s;transition-delay:calc(var(--i)*70ms + .2s)}
+.ready .hero h1 span{opacity:1;transform:none;filter:none}
+.hero .sub{position:absolute;z-index:2;left:0;right:0;top:calc(36% - 46px);text-align:center;color:#f7f2e8;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;will-change:transform;display:block}
+.r2{height:30%}
+.ridge path{transition:fill 1.2s}
+.r1{z-index:3}.r1 path{fill:var(--m1);opacity:.9}
+.r2{z-index:4;bottom:-1px}.r2 path{fill:var(--m2)}
+.book{position:absolute;z-index:5;left:50%;bottom:clamp(30px,8vh,80px);transform:translateX(-50%);width:min(940px,calc(100% - 2*var(--pad)));display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;padding:8px;border-radius:999px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.18);transition:background .9s}
+.book label{display:flex;flex-direction:column;padding:8px 22px;border-radius:999px;transition:background .3s;cursor:pointer}
+.book label:hover{background:var(--bg2)}
+.book small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.book input,.book select{border:0;background:none;padding:0;font-size:16px;font-weight:600;outline:none;appearance:none;-webkit-appearance:none;width:100%}
+.book input::-webkit-calendar-picker-indicator{opacity:.4}
+.book .btn{height:auto;min-height:56px}
+
+/* ---------- intro ---------- */
+.intro{padding:clamp(90px,12vw,170px) 0 clamp(60px,8vw,110px)}
+.intro .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.intro p.lead{grid-column:1/9;margin:0;font-size:clamp(28px,3.2vw,50px);line-height:1.12;letter-spacing:-.02em;font-weight:400}
+.intro p.lead b{font-weight:700;color:var(--moss)}
+.intro ul{grid-column:10/13;list-style:none;margin:0;padding:0}
+.intro li{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.intro li b{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* ---------- cabanas ---------- */
+.cabins{padding:0 0 clamp(100px,12vw,170px)}
+.cabins .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.cabins .head p{margin:0;max-width:34ch;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.cab{position:relative;display:flex;flex-direction:column}
+.cab .im{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--bg2)}
+.cab:first-child .im{aspect-ratio:auto;flex:1;min-height:420px}
+.cab .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s,transform 1.6s var(--out)}
+.cab .im img+img{opacity:0;transform:scale(1.08)}
+.cab:hover .im img+img,.cab:focus-within .im img+img{opacity:1;transform:none}
+.cab .im .badge{position:absolute;z-index:2;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:var(--card);font-size:13px;font-weight:600;transition:background .9s}
+.cab .im .price{position:absolute;z-index:2;right:16px;bottom:16px;padding:12px 18px;border-radius:18px;background:rgba(15,23,19,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f7f2e8;line-height:1.1;text-align:right}
+.cab .im .price b{display:block;font-size:26px;font-weight:700}
+.cab .im .price small{font-size:12px;opacity:.8}
+.cab h3{margin:18px 0 4px;font-weight:700;font-variation-settings:"wdth" 80;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1}
+.cab p{margin:0;color:var(--mute);font-size:15px}
+.cab .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.cab .meta li{padding:6px 12px;border-radius:999px;background:var(--bg2);font-size:13px;transition:background .9s}
+.cab .pick{margin-top:16px;align-self:flex-start;border:1.5px solid var(--ink);background:none;border-radius:999px;padding:10px 20px;font-weight:600;font-size:14px;cursor:pointer;transition:background .3s,color .3s}
+.cab .pick:hover{background:var(--ink);color:var(--bg)}
+
+/* ---------- experiências ---------- */
+.exp{padding:clamp(100px,12vw,170px) 0;background:var(--deep);color:var(--ondeep);transition:background .9s,color .9s}
+.exp .kick{color:var(--sun)}
+.exp .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.exp .l{grid-column:1/7}
+.exp .t{color:var(--ondeep)}
+.elist{list-style:none;margin:clamp(36px,5vw,60px) 0 0;padding:0}
+.elist li{border-top:1px solid color-mix(in srgb,var(--ondeep) 20%,transparent)}
+.elist li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ondeep) 20%,transparent)}
+.elist button{width:100%;display:grid;grid-template-columns:50px 1fr auto;gap:16px;align-items:center;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.elist .n{font-size:13px;font-weight:600;opacity:.5;font-variant-numeric:tabular-nums}
+.elist .nm{font-weight:600;font-variation-settings:"wdth" 80;font-size:clamp(26px,2.8vw,44px);line-height:1;letter-spacing:-.02em;opacity:.4;transition:opacity .4s,transform .7s var(--out)}
+.elist .tm{font-size:13px;opacity:.5}
+.elist .ds{grid-column:2/4;max-height:0;overflow:hidden;opacity:0;font-size:15px;transition:max-height .7s var(--ease),opacity .5s;color:color-mix(in srgb,var(--ondeep) 75%,transparent)}
+.elist li.on .nm{opacity:1;transform:translateX(10px)}
+.elist li.on .ds{max-height:120px;opacity:1}
+.exp .frame{grid-column:8/13;position:sticky;top:110px;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#000}
+.exp .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1s var(--ease),transform 1.6s var(--out)}
+.exp .frame img.on{clip-path:inset(0 0 0 0);transform:none;z-index:2}
+.exp .frame img.was{clip-path:inset(0 0 0 0);z-index:1}
+
+/* ---------- reserva ---------- */
+.res{padding:clamp(100px,12vw,170px) 0}
+.res .head{margin-bottom:clamp(36px,5vw,60px)}
+.res .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cal{background:var(--card);border-radius:28px;padding:clamp(18px,2.6vw,34px);transition:background .9s}
+.cal .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cal .top button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:18px;transition:background .3s,border-color .3s}
+.cal .top button:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cal .top button:disabled{opacity:.3;cursor:default}
+.cal .top span{font-size:14px;color:var(--mute)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px)}
+.month h4{margin:0 0 14px;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dow span{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--faint);padding-bottom:8px}
+.days button{position:relative;aspect-ratio:1;border:0;background:none;font-size:14px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums;border-radius:50%;transition:background .2s,color .2s}
+.days button:hover:not(:disabled){background:var(--bg2)}
+.days button:disabled{color:var(--faint);cursor:default;text-decoration:line-through;text-decoration-thickness:1px}
+.days button.in{background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:0}
+.days button.s,.days button.e{background:var(--ink);color:var(--bg);border-radius:50%}
+.days button.s.hasE{border-radius:50% 0 0 50%}.days button.e{border-radius:0 50% 50% 0}
+.days button.s.e{border-radius:50%}
+.legend{display:flex;gap:20px;margin-top:20px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sum{position:sticky;top:100px;background:var(--deep);color:var(--ondeep);border-radius:28px;padding:clamp(22px,2.6vw,34px);transition:background .9s,color .9s}
+.sum h3{margin:0 0 18px;font-weight:700;font-size:24px;letter-spacing:-.01em}
+.sum .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.sum .fld>span,.sum label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.sum select{background:color-mix(in srgb,var(--ondeep) 10%,transparent);border:1px solid color-mix(in srgb,var(--ondeep) 25%,transparent);border-radius:14px;padding:12px 14px;color:inherit}
+.sum select option{color:#1f2d24}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid color-mix(in srgb,var(--ondeep) 25%,transparent);border-radius:14px;padding:6px}
+.step button{width:38px;height:38px;border-radius:10px;border:0;background:color-mix(in srgb,var(--ondeep) 12%,transparent);color:inherit;font-size:18px;cursor:pointer}
+.step output{font-weight:700;font-variant-numeric:tabular-nums}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.dates div{border:1px solid color-mix(in srgb,var(--ondeep) 25%,transparent);border-radius:14px;padding:10px 14px}
+.dates small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.dates b{font-weight:700}
+.lines{list-style:none;margin:0 0 18px;padding:16px 0 0;border-top:1px solid color-mix(in srgb,var(--ondeep) 18%,transparent);font-size:15px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;opacity:.85;font-variant-numeric:tabular-nums}
+.lines li.tot{opacity:1;font-weight:700;font-size:22px;padding-top:12px;margin-top:8px;border-top:1px solid color-mix(in srgb,var(--ondeep) 18%,transparent)}
+.sum .btn{width:100%;background:var(--sun);color:#1f2d24}
+.sum .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.sum .msg{font-size:13px;opacity:.7;margin:12px 0 0;min-height:1.3em}
+.sum.ok .form{display:none}
+.sum .okm{display:none}
+.sum.ok .okm{display:block}
+.okm h3{font-size:40px;line-height:1;margin-bottom:10px}
+
+/* ---------- avaliações ---------- */
+.revs{padding:0 0 clamp(90px,11vw,150px);overflow:hidden}
+.revs .score{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.revs .score b{font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(90px,11vw,180px);line-height:.8;letter-spacing:-.05em}
+.revs .score span{color:var(--mute);padding-bottom:10px}
+.revs .score .st{color:var(--sun);font-size:22px;letter-spacing:3px;display:block}
+.rtrack{display:flex;gap:16px;width:max-content;animation:rv 50s linear infinite}
+.revs:hover .rtrack{animation-play-state:paused}
+@keyframes rv{to{transform:translateX(-50%)}}
+.rcard{width:min(420px,80vw);background:var(--card);border-radius:24px;padding:26px;transition:background .9s}
+.rcard p{margin:0 0 18px;font-size:18px;line-height:1.4}
+.rcard small{color:var(--mute);font-size:14px}
+
+/* ---------- perguntas ---------- */
+.faq{padding:clamp(90px,11vw,150px) 0;border-top:1px solid var(--line)}
+.faq .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.faq .t{grid-column:1/6;font-size:clamp(40px,5vw,80px)}
+.faq .qs{grid-column:7/13}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-weight:600;font-size:clamp(18px,1.5vw,22px)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:transform .5s var(--out),background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(45deg);background:var(--sun);border-color:var(--sun)}
+details p{margin:0;padding:0 0 22px;color:var(--mute);max-width:56ch}
+
+footer{background:var(--deep);color:var(--ondeep);padding:clamp(60px,8vw,110px) 0 30px;transition:background .9s,color .9s}
+footer .big{font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(70px,15vw,260px);line-height:.8;letter-spacing:-.05em;margin:0 0 50px}
+footer .big em{font-style:normal;font-weight:300;color:var(--sun)}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.8;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ondeep) 18%,transparent)}
+footer a{display:inline-flex;align-items:center;gap:10px}
+footer img{height:15px;width:auto}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .hero h1{top:40%}.hero .sub{top:calc(40% - 40px)}
+  .book{grid-template-columns:1fr 1fr;border-radius:26px}
+  .book .gst{grid-column:1/-1}
+  .book .btn{grid-column:1/-1}
+  .intro p.lead,.intro ul{grid-column:1/-1}
+  .cgrid{grid-template-columns:1fr}
+  .cab:first-child .im{aspect-ratio:3/4;min-height:0}
+  .exp .l,.exp .frame{grid-column:1/-1}
+  .exp .frame{position:relative;top:0;order:-1;aspect-ratio:4/3}
+  .res .grid{grid-template-columns:1fr}
+  .sum{position:static}
+  .faq .t,.faq .qs{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .months{grid-template-columns:1fr}
+  .months .month+.month{display:none}
+  .nav .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
+  [data-rv],.hero h1 span{opacity:1!important;transform:none!important;filter:none!important}
+  .rtrack{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 19L9 6l5 7 4-5 9 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Serra Alta</a>
+    <nav aria-label="Principal"><ul><li><a href="#cabanas">Cabanas</a></li><li><a href="#experiencias">Experiências</a></li><li><a href="#reserva">Reserva</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></nav>
+    <div class="r">
+      <button class="toggle" id="toggle" type="button" aria-label="Alternar modo noite" aria-pressed="false"><i></i></button>
+      <a href="#reserva" class="btn">Reservar</a>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero" aria-label="Serra Alta Refúgios">
+  <div class="sky" id="sky"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=72" alt="Vale entre montanhas e mata de araucárias" width="2200" height="1467" fetchpriority="high"></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <p class="sub" id="hsub">Cabanas na Serra da Mantiqueira</p>
+  <h1 id="h1" aria-label="Desacelere."></h1>
+  <svg class="ridge r1" id="r1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V150L120 92L210 128L330 48L430 104L560 36L680 110L790 70L900 128L1010 54L1130 112L1250 40L1360 96L1440 70V300Z"/></svg>
+  <svg class="ridge r2" id="r2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V214L90 190L190 206L300 160L380 182L470 150L600 196L700 172L820 210L940 168L1040 186L1160 150L1260 188L1360 170L1440 186V300Z"/></svg>
+  <form class="book" id="quick" aria-label="Busca rápida de disponibilidade">
+    <label><small>Chegada</small><input type="date" id="qIn"></label>
+    <label><small>Saída</small><input type="date" id="qOut"></label>
+    <label class="gst"><small>Hóspedes</small><select id="qG"><option>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 hóspedes</option><option>6 hóspedes</option></select></label>
+    <button class="btn" type="submit">Ver disponibilidade</button>
+  </form>
+</section>
+
+<section class="intro" aria-label="Sobre o refúgio">
+  <div class="wrap">
+    <p class="lead" data-rv>Três cabanas escondidas em <b>40 hectares de mata</b>, a 1.700 metros de altitude. Sem vizinhos à vista, com lareira acesa, café da roça na porta e o silêncio que a cidade esqueceu.</p>
+    <ul data-rv style="--d:.12s">
+      <li>Altitude <b>1.700 m</b></li><li>Mata nativa <b>40 ha</b></li><li>Da capital <b>2h50</b></li><li>Cabanas <b>3</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cabins" id="cabanas" aria-label="Cabanas">
+  <div class="wrap">
+    <div class="head"><div><span class="kick" data-rv>As cabanas</span><h2 class="t" data-rv style="--d:.06s">Escolha seu<br><em>refúgio</em></h2></div><p data-rv style="--d:.12s">Passe o mouse sobre cada uma para ver por dentro. Todas com lareira, enxoval de linho e café da manhã incluso.</p></div>
+    <div class="cgrid">
+      <article class="cab" data-rv><div class="im"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=70" alt="Cabana de madeira sobre o lago entre montanhas" width="1200" height="1400" loading="lazy"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=70" alt="Quarto claro com cama de casal" width="1200" height="1400" loading="lazy"><span class="badge">Mais reservada</span><span class="price"><b>R$ 890</b><small>por noite</small></span></div><h3>Cabana do Lago</h3><p>Deck sobre a água, banheira com vista e caiaque à disposição.</p><ul class="meta"><li>2 hóspedes</li><li>1 quarto</li><li>Banheira</li></ul><button class="pick" data-c="0">Escolher esta</button></article>
+      <article class="cab" data-rv style="--d:.08s"><div class="im"><img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=900&q=70" alt="Chalé de toras no meio da floresta" width="900" height="1200" loading="lazy"><img src="https://images.unsplash.com/photo-1559599189-fe84dea4eb79?auto=format&fit=crop&w=900&q=70" alt="Quarto rústico com paredes de pedra" width="900" height="1200" loading="lazy"><span class="badge">Na mata</span><span class="price"><b>R$ 1.290</b><small>por noite</small></span></div><h3>Chalé da Mata</h3><p>Entre araucárias centenárias, com ofurô e fogueira.</p><ul class="meta"><li>4 hóspedes</li><li>2 quartos</li><li>Ofurô</li></ul><button class="pick" data-c="1">Escolher esta</button></article>
+      <article class="cab" data-rv style="--d:.16s"><div class="im"><img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=900&q=70" alt="Cabana no alto da colina ao pôr do sol" width="900" height="1200" loading="lazy"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=70" alt="Sala aconchegante com sofá e janelas" width="900" height="1200" loading="lazy"><span class="badge">Pôr do sol</span><span class="price"><b>R$ 1.890</b><small>por noite</small></span></div><h3>Casa da Colina</h3><p>A maior delas: varanda de 40 m² voltada para o vale.</p><ul class="meta"><li>6 hóspedes</li><li>3 quartos</li><li>Varanda</li></ul><button class="pick" data-c="2">Escolher esta</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experiencias" aria-label="Experiências">
+  <div class="wrap grid">
+    <div class="l">
+      <span class="kick" data-rv>Experiências</span>
+      <h2 class="t" data-rv style="--d:.06s">Dias que<br>passam <em>devagar</em></h2>
+      <ul class="elist" id="elist">
+        <li class="on"><button type="button" data-i="0"><span class="n">01</span><span class="nm">Trilha ao amanhecer</span><span class="tm">2h · guiada</span><span class="ds">Saída às 6h até o mirante da Pedra do Baú, com café passado no fogareiro lá em cima.</span></button></li>
+        <li><button type="button" data-i="1"><span class="n">02</span><span class="nm">Caiaque no lago</span><span class="tm">livre</span><span class="ds">Águas calmas e geladas, cercadas de mata. Coletes e remos ficam no deck da Cabana do Lago.</span></button></li>
+        <li><button type="button" data-i="2"><span class="n">03</span><span class="nm">Mar de nuvens</span><span class="tm">inverno</span><span class="ds">De maio a agosto, o vale amanhece coberto de névoa. Vale acordar cedo — a gente avisa na véspera.</span></button></li>
+        <li><button type="button" data-i="3"><span class="n">04</span><span class="nm">Noite de lareira</span><span class="tm">todas as noites</span><span class="ds">Lenha seca empilhada na porta, fondue sob encomenda e vinhos de pequenos produtores da serra.</span></button></li>
+      </ul>
+    </div>
+    <div class="frame" id="frame" aria-hidden="true">
+      <img class="on" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="res" id="reserva" aria-label="Reserva">
+  <div class="wrap">
+    <div class="head"><span class="kick" data-rv>Reserva direta</span><h2 class="t" data-rv style="--d:.06s">Escolha as <em>datas</em></h2></div>
+    <div class="grid">
+      <div class="cal" data-rv>
+        <div class="top"><button id="prev" aria-label="Meses anteriores">←</button><span id="hint">Selecione a chegada</span><button id="next" aria-label="Próximos meses">→</button></div>
+        <div class="months" id="months"></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Selecionado</span><span><i style="background:color-mix(in srgb,var(--sun) 40%,transparent)"></i>Sua estadia</span><span><i style="border:1px solid var(--faint)"></i>Indisponível</span></div>
+      </div>
+      <aside class="sum" id="sum" aria-live="polite">
+        <div class="form">
+          <h3>Sua estadia</h3>
+          <div class="fld"><label for="cabin">Cabana</label><select id="cabin"></select></div>
+          <div class="fld"><span id="glbl">Hóspedes</span><div class="step" role="group" aria-labelledby="glbl"><button type="button" id="gm" aria-label="Menos hóspedes">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="Mais hóspedes">+</button></div></div>
+          <div class="dates"><div><small>Chegada</small><b id="din">—</b></div><div><small>Saída</small><b id="dout">—</b></div></div>
+          <ul class="lines" id="lines"><li><span>Escolha as datas no calendário</span></li></ul>
+          <button class="btn" id="go" disabled>Solicitar reserva</button>
+          <p class="msg" id="msg">Mínimo de 2 noites. Sem cobrança agora.</p>
+        </div>
+        <div class="okm"><h3>Pré-reserva feita!</h3><p>Seguramos as datas por 24 horas. Enviamos o link de pagamento e as instruções de chegada por WhatsApp.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="revs" aria-label="Avaliações">
+  <div class="wrap score"><b data-rv>4,96</b><span data-rv style="--d:.1s"><span class="st" aria-hidden="true">★★★★★</span>média de 380 avaliações de hóspedes</span></div>
+  <div class="rtrack" id="rtrack">
+    <div class="rcard"><p>“O silêncio é tão grande que no primeiro dia a gente estranha. No segundo, não quer mais ir embora.”</p><small>Ana e Pedro · Cabana do Lago</small></div>
+    <div class="rcard"><p>“Acordamos com o vale coberto de nuvens. Foi o café da manhã mais bonito da minha vida.”</p><small>Fernanda · Casa da Colina</small></div>
+    <div class="rcard"><p>“Fomos com as crianças e o cachorro. Tudo pensado, da lenha ao kit de marshmallow.”</p><small>Família Rocha · Chalé da Mata</small></div>
+    <div class="rcard"><p>“Reservei direto pelo site em dois minutos. Sem taxa de plataforma, atendimento impecável.”</p><small>Lucas · Cabana do Lago</small></div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas" aria-label="Dúvidas frequentes">
+  <div class="wrap grid">
+    <h2 class="t" data-rv>Antes de<br><em>subir</em> a serra</h2>
+    <div class="qs" data-rv style="--d:.1s">
+      <details><summary>Aceitam animais de estimação?<i aria-hidden="true"></i></summary><p>Sim, no Chalé da Mata e na Casa da Colina, com até dois pets por reserva e sem taxa extra.</p></details>
+      <details><summary>Como funciona o check-in?<i aria-hidden="true"></i></summary><p>A partir das 15h, com recepção na casa sede. Para chegadas depois das 20h, deixamos a chave em um cofre com senha enviada no dia.</p></details>
+      <details><summary>A estrada é de terra?<i aria-hidden="true"></i></summary><p>Os últimos 3 km são de terra batida e bem cuidada. Carros comuns sobem sem problema, inclusive em dias de chuva.</p></details>
+      <details><summary>Qual a política de cancelamento?<i aria-hidden="true"></i></summary><p>Reembolso integral até 15 dias antes da chegada. Depois disso, oferecemos crédito para remarcar em até 12 meses.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Até <em>logo.</em></p>
+    <div class="row"><span>Serra Alta Refúgios · Marca, cabanas, preços e avaliações ilustrativos.</span><a href="index.html#quem"><img src="src/logo/light-crop.png" alt="" width="671" height="360" id="flogo">Uma vitrine Nivium para temporada e campo</a></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+  const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ duration: 1.25 }); const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
+  const go = el => lenis ? lenis.scrollTo(el, { offset: -80 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); go(el); }));
+
+  /* título */
+  const h1 = $('#h1');
+  h1.innerHTML = [...'Desacelere.'].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'), 60));
+
+  /* modo noite + estrelas */
+  const toggle = $('#toggle'), cv = $('#stars'), ctx = cv.getContext('2d');
+  let stars = [];
+  const sizeStars = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({ length: Math.round(r.width * r.height / 2600) }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height * .62, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28 }));
+  };
+  const drawStars = t => {
+    if (root.dataset.theme === 'night') {
+      const r = cv.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      for (const s of stars) { ctx.globalAlpha = reduce ? .8 : .45 + .45 * Math.sin(t / 900 + s.p); ctx.fillStyle = '#fff8e6'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill(); }
+    }
+    requestAnimationFrame(drawStars);
+  };
+  const setTheme = night => {
+    root.dataset.theme = night ? 'night' : 'day'; toggle.setAttribute('aria-pressed', night);
+    $('#hsub').textContent = night ? 'Boa noite · o céu daqui é assim' : 'Cabanas na Serra da Mantiqueira';
+    try { localStorage.setItem('serra-theme', root.dataset.theme); } catch {}
+  };
+  let saved = null; try { saved = localStorage.getItem('serra-theme'); } catch {}
+  setTheme(saved === 'night');
+  toggle.addEventListener('click', () => setTheme(root.dataset.theme !== 'night'));
+  sizeStars(); requestAnimationFrame(drawStars); addEventListener('resize', sizeStars);
+
+  /* hero em camadas: scroll + mouse */
+  const sky = $('#sky'), r1 = $('#r1'), r2 = $('#r2'), nav = $('#nav'), hero = $('#hero');
+  let mx = 0, my = 0, smx = 0, smy = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  const loop = () => {
+    const y = scrollY;
+    smx += (mx - smx) * .06; smy += (my - smy) * .06;
+    if (!reduce && y < hero.offsetHeight) {
+      sky.style.transform = `translate3d(${(smx * -14).toFixed(1)}px,${(y * .45 + smy * -10).toFixed(1)}px,0) scale(1.06)`;
+      h1.style.transform = `translate3d(${(smx * -26).toFixed(1)}px,${(y * .32).toFixed(1)}px,0)`;
+      r1.style.transform = `translate3d(${(smx * -40).toFixed(1)}px,${(y * .14).toFixed(1)}px,0) scaleX(1.06)`;
+      r2.style.transform = `translate3d(0,0,0)`;
+    }
+    nav.classList.toggle('solid', y > hero.offsetHeight * .7);
+    requestAnimationFrame(loop);
+  };
+  loop();
+
+  /* revelações */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-rv]').forEach(el => io.observe(el));
+
+  /* experiências: imagem em cortina */
+  const eItems = $$('#elist li'), eImgs = $$('#frame img'); let ei = 0;
+  const setExp = i => {
+    if (i === ei) return;
+    eImgs.forEach(im => im.classList.remove('was')); eImgs[ei].classList.add('was'); eImgs[ei].classList.remove('on');
+    eImgs[i].classList.add('on'); eItems.forEach((li, k) => li.classList.toggle('on', k === i)); ei = i;
+  };
+  $$('#elist button').forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => setExp(i)); b.addEventListener('pointerenter', () => setExp(i)); b.addEventListener('focus', () => setExp(i)); });
+
+  /* reserva */
+  const CABINS = [{ n: 'Cabana do Lago', p: 890, max: 2 }, { n: 'Chalé da Mata', p: 1290, max: 4 }, { n: 'Casa da Colina', p: 1890, max: 6 }];
+  const CLEAN = 180, MIN = 2;
+  const cabinSel = $('#cabin');
+  cabinSel.innerHTML = CABINS.map((c, i) => `<option value="${i}">${c.n} · ${brl(c.p)}/noite</option>`).join('');
+  let ci = 0, guests = 2, sIn = null, sOut = null, hoverD = null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  const key = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  const blocked = d => { // ocupação ilustrativa, diferente para cada cabana
+    const n = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate() + ci * 11;
+    return ((n * 9301 + 49297) % 233280) / 233280 < .2 || (d.getDay() === 6 && n % 3 === 0);
+  };
+  const nights = () => sIn && sOut ? Math.round((sOut - sIn) / 864e5) : 0;
+  const fmtD = d => d ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '') : '—';
+  const rangeFree = (a, b) => { for (let d = new Date(a); d < b; d.setDate(d.getDate() + 1)) if (blocked(d)) return false; return true; };
+  const render = () => {
+    const months = $('#months'); let html = '';
+    for (let m = 0; m < 2; m++) {
+      const first = new Date(view.getFullYear(), view.getMonth() + m, 1);
+      const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      html += `<div class="month"><h4>${(s => s[0].toUpperCase() + s.slice(1))(first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }))}</h4><div class="dow">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<span>${d}</span>`).join('')}</div><div class="days">`;
+      html += '<span></span>'.repeat(first.getDay());
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(first.getFullYear(), first.getMonth(), d);
+        const dis = dt < today || (blocked(dt) && !(sOut && +dt === +sOut) && !(sIn && !sOut && dt > sIn && rangeFree(sIn, dt)));
+        const end = sOut || (sIn && hoverD && hoverD > sIn ? hoverD : null);
+        let cls = '';
+        if (sIn && +dt === +sIn) cls += ' s' + (end ? ' hasE' : '');
+        if (end && +dt === +end) cls += ' e';
+        if (sIn && end && dt > sIn && dt < end) cls += ' in';
+        html += `<button type="button" data-d="${+dt}" class="${cls.trim()}" ${dis ? 'disabled' : ''} aria-label="${dt.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}${dis ? ', indisponível' : ''}">${d}</button>`;
+      }
+      html += '</div></div>';
+    }
+    months.innerHTML = html;
+    $('#prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    $('#hint').textContent = !sIn ? 'Selecione a chegada' : !sOut ? 'Agora, a saída' : `${nights()} noites selecionadas`;
+    summary();
+  };
+  const summary = () => {
+    const c = CABINS[ci], n = nights();
+    $('#din').textContent = fmtD(sIn); $('#dout').textContent = fmtD(sOut);
+    $('#gn').textContent = guests;
+    const lines = $('#lines'), go = $('#go'), msg = $('#msg');
+    if (!n) { lines.innerHTML = '<li><span>Escolha as datas no calendário</span></li>'; go.disabled = true; msg.textContent = 'Mínimo de 2 noites. Sem cobrança agora.'; return; }
+    const sub = c.p * n, tot = sub + CLEAN;
+    lines.innerHTML = `<li><span>${brl(c.p)} × ${n} noite${n > 1 ? 's' : ''}</span><span>${brl(sub)}</span></li><li><span>Taxa de limpeza</span><span>${brl(CLEAN)}</span></li><li><span>Café da manhã</span><span>Incluso</span></li><li class="tot"><span>Total</span><span>${brl(tot)}</span></li>`;
+    const ok = n >= MIN; go.disabled = !ok;
+    msg.textContent = ok ? 'Sem cobrança agora. Pagamento só após a confirmação.' : `Esta cabana pede no mínimo ${MIN} noites.`;
+  };
+  $('#months').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
+    const d = new Date(+b.dataset.d);
+    if (!sIn || sOut || d <= sIn) { sIn = d; sOut = null; }
+    else if (rangeFree(sIn, d)) sOut = d;
+    else { sIn = d; sOut = null; }
+    render();
+  });
+  $('#months').addEventListener('pointerover', e => { const b = e.target.closest('button[data-d]'); if (!b || !sIn || sOut) return; const d = new Date(+b.dataset.d); if (+d !== +hoverD) { hoverD = d; render(); } });
+  $('#prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+  $('#next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+  const setCabin = i => { ci = i; cabinSel.value = i; guests = Math.min(guests, CABINS[i].max); if (sIn && sOut && !rangeFree(sIn, sOut)) { sIn = sOut = null; } render(); };
+  cabinSel.addEventListener('change', () => setCabin(+cabinSel.value));
+  $('#gm').addEventListener('click', () => { guests = Math.max(1, guests - 1); summary(); });
+  $('#gp').addEventListener('click', () => {
+    if (guests < CABINS[ci].max) guests++;
+    else { const up = CABINS.findIndex(c => c.max > guests); if (up > -1) { guests++; setCabin(up); $('#msg').textContent = `Trocamos para ${CABINS[up].n}, que acomoda ${CABINS[up].max} pessoas.`; return; } }
+    summary();
+  });
+  $('#go').addEventListener('click', () => { $('#sum').classList.add('ok'); });
+  $$('.pick').forEach(b => b.addEventListener('click', () => { setCabin(+b.dataset.c); go($('#reserva')); }));
+  render();
+
+  /* busca rápida do hero → calendário */
+  const iso = d => d.toISOString().slice(0, 10);
+  $('#qIn').min = iso(today); $('#qOut').min = iso(today);
+  $('#quick').addEventListener('submit', e => {
+    e.preventDefault();
+    const g = parseInt($('#qG').value, 10); guests = g;
+    const fit = CABINS.findIndex(c => c.max >= g); ci = fit;
+    const a = $('#qIn').value, b = $('#qOut').value;
+    if (a) { const [y, m, d] = a.split('-').map(Number); sIn = new Date(y, m - 1, d); view = new Date(y, m - 1, 1); sOut = null; }
+    if (a && b) { const [y, m, d] = b.split('-').map(Number); const o = new Date(y, m - 1, d); if (o > sIn && rangeFree(sIn, o)) sOut = o; }
+    setCabin(ci); go($('#reserva'));
+  });
+
+  /* avaliações em loop */
+  const rt = $('#rtrack'); rt.innerHTML += rt.innerHTML; $$('.rcard', rt).slice(4).forEach(c => c.setAttribute('aria-hidden', 'true'));
+});
+</script>
+</body>
+</html>
