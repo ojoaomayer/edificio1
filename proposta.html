@@ -208,8 +208,9 @@ button,input,textarea{font:inherit;color:inherit}
 </div>
 
 <script>
-// Endpoint para receber as respostas (Formspree, Make, Zapier, sua API...). Vazio = só confirmação na tela.
-const FORM_ENDPOINT = "";
+// Endpoint que recebe as respostas: função da Vercel em api/lead.js (envia por e-mail via Resend).
+// Vazio = só confirmação na tela, sem enviar nada.
+const FORM_ENDPOINT = "/api/lead";
 
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
