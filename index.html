@@ -498,6 +498,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
 .news input{flex:1;background:none;border:0;padding:12px 0;font-size:16px}
 .news input:focus{outline:none}
 .news .btn{--h:42px}
+.news .news-msg{margin:10px 0 0;min-height:1.4em;font-size:13px;color:var(--mute)}
 .fcol{grid-column:span 2}
 .fcol:first-of-type{grid-column:7/9}
 .fcol h4{margin:0 0 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:500}
@@ -855,7 +856,8 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
       <div class="news">
         <h3>Ideias no seu e-mail</h3>
         <p>Um texto por mês sobre sites, fotografia e conversão no mercado imobiliário.</p>
-        <form id="news" novalidate><label for="nmail" class="visually-hidden" style="position:absolute;left:-9999px">E-mail</label><input id="nmail" type="email" placeholder="Seu e-mail" autocomplete="email" required><button class="btn" type="submit"><span data-t="Assinar">Assinar</span></button></form>
+        <form id="news" novalidate><label for="nmail" class="visually-hidden" style="position:absolute;left:-9999px">E-mail</label><input id="nmail" type="email" placeholder="Seu e-mail" autocomplete="email" required><input name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn" type="submit"><span data-t="Assinar">Assinar</span></button></form>
+        <p class="news-msg" id="nmsg" aria-live="polite"></p>
       </div>
       <div class="fcol"><h4>Páginas</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#tour">Tour virtual</a></li><li><a href="#processo">Processo</a></li><li><a href="#ideias">Ideias</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
       <div class="fcol"><h4>Social</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Behance</a></li></ul></div>
@@ -1203,7 +1205,20 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---- orçamento: o pedido agora é feito pelo questionário (proposta.html) ---- */
-  $('#news').addEventListener('submit', e => { e.preventDefault(); const i = $('#nmail'); if (!i.checkValidity() || !i.value) { i.focus(); return; } i.value = ''; i.placeholder = 'Inscrição confirmada. Obrigado!'; });
+  $('#news').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.currentTarget, i = $('#nmail'), b = $('button', f), m = $('#nmsg');
+    if (!i.checkValidity() || !i.value) { i.focus(); return; }
+    b.disabled = true; m.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: i.value, site: f.elements.site.value }) });
+      if (!r.ok) throw 0;
+      i.value = ''; i.placeholder = 'Inscrição confirmada. Obrigado!'; m.textContent = 'Pronto. O próximo texto chega no seu e-mail.';
+    } catch {
+      m.textContent = 'Não foi possível inscrever agora. Tente de novo em instantes.';
+    }
+    b.disabled = false;
+  });
 
   /* ---- tour virtual: rolar = caminhar pelo imóvel ---- */
   // Cômodos na ordem do passeio. "at" = onde o cômodo começa (0 a 1) — use para alinhar com o vídeo real.
