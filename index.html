@@ -569,6 +569,14 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
   .hero .slide img,.build img{transform:none!important}
 }
 </style>
+<!-- Meta Pixel (Nivium) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1662759838639966');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1662759838639966&ev=PageView&noscript=1"></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body>
 
@@ -1213,6 +1221,7 @@ window.addEventListener('DOMContentLoaded', () => {
     try {
       const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: i.value, site: f.elements.site.value }) });
       if (!r.ok) throw 0;
+      try { if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'Newsletter' }); } catch {}
       i.value = ''; i.placeholder = 'Inscrição confirmada. Obrigado!'; m.textContent = 'Pronto. O próximo texto chega no seu e-mail.';
     } catch {
       m.textContent = 'Não foi possível inscrever agora. Tente de novo em instantes.';
