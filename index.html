@@ -511,6 +511,10 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
 .mark{margin-top:clamp(56px,8vw,110px);font-weight:600;letter-spacing:-.04em;line-height:.74;font-size:clamp(80px,24.5vw,400px);text-align:center;white-space:nowrap;user-select:none;color:var(--ink)}
 .mark span{display:inline-block;transform:translateY(40%);transition:transform 1.4s var(--out);transition-delay:calc(var(--i)*60ms)}
 .mark.in span{transform:none}
+.news .news-legal{margin:2px 0 0;font-size:12px;color:var(--faint)}
+.news .news-legal a,.legal a{color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);transition:color .3s,text-decoration-color .3s}
+.news .news-legal a:hover,.legal a:hover{color:var(--ink);text-decoration-color:var(--brass)}
+.legal-links{display:flex;gap:20px;flex-wrap:wrap}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--faint);padding:22px 0 26px;border-top:1px solid var(--line);position:relative;background:var(--bg)}
 
 /* ---------- menu mobile ---------- */
@@ -569,14 +573,8 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
   .hero .slide img,.build img{transform:none!important}
 }
 </style>
-<!-- Meta Pixel (Nivium) -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1662759838639966');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1662759838639966&ev=PageView&noscript=1"></noscript>
-<!-- /Meta Pixel -->
+<!-- Aviso de cookies + Meta Pixel (só carrega com consentimento) -->
+<script src="src/js/consentimento.js" defer></script>
 </head>
 <body>
 
@@ -863,9 +861,10 @@ fbq('track','PageView');
     <div class="fgrid">
       <div class="news">
         <h3>Ideias no seu e-mail</h3>
-        <p>Um texto por mês sobre sites, fotografia e conversão no mercado imobiliário.</p>
+        <p>Um texto por mês sobre sites, fotografia e conversão no mercado imobiliário. Cancele quando quiser.</p>
         <form id="news" novalidate><label for="nmail" class="visually-hidden" style="position:absolute;left:-9999px">E-mail</label><input id="nmail" type="email" placeholder="Seu e-mail" autocomplete="email" required><input name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn" type="submit"><span data-t="Assinar">Assinar</span></button></form>
         <p class="news-msg" id="nmsg" aria-live="polite"></p>
+        <p class="news-legal">Ao assinar, você concorda com a nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
       </div>
       <div class="fcol"><h4>Páginas</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#tour">Tour virtual</a></li><li><a href="#processo">Processo</a></li><li><a href="#ideias">Ideias</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
       <div class="fcol"><h4>Social</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Behance</a></li></ul></div>
@@ -874,7 +873,7 @@ fbq('track','PageView');
     <div class="fbrand"><img src="src/logo/light-crop.png" alt="Nivium" width="671" height="360"><p>Design impecável. <span class="it">Imóveis extraordinários.</span></p></div>
     <div class="mark" id="mark" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">V</span><span style="--i:3">I</span><span style="--i:4">U</span><span style="--i:5">M</span></div>
   </div>
-  <div class="legal"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%"><span>© 2026 Nivium. Todos os direitos reservados.</span><span>Design impecável. Imóveis extraordinários.</span></div></div>
+  <div class="legal"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%"><span>© 2026 Nivium. Todos os direitos reservados.</span><span class="legal-links"><a href="privacidade.html">Privacidade</a><a href="privacidade.html#cookies" data-cookie-prefs>Preferências de cookies</a></span></div></div>
 </footer>
 
 <!-- LEITOR DO DIÁRIO -->

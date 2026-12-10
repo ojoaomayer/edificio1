@@ -63,6 +63,9 @@ button,input,textarea{font:inherit;color:inherit}
 .qn i{font-style:normal;opacity:.7}
 .qt{margin:0;font-weight:500;font-size:clamp(30px,3.3vw,50px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;outline:none}
 .qh{margin:14px 0 0;color:var(--mute);font-size:16px;max-width:54ch}
+.qlegal{margin:18px 0 0;font-size:13px;color:var(--faint);max-width:54ch}
+.qlegal a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.qlegal a:hover{color:var(--ink)}
 
 /* opções */
 .opts{display:grid;gap:8px;margin:34px 0 0;padding:0;border:0}
@@ -185,14 +188,8 @@ button,input,textarea{font:inherit;color:inherit}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 </style>
-<!-- Meta Pixel (Nivium) -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1662759838639966');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1662759838639966&ev=PageView&noscript=1"></noscript>
-<!-- /Meta Pixel -->
+<!-- Aviso de cookies + Meta Pixel (só carrega com consentimento) -->
+<script src="src/js/consentimento.js" defer></script>
 </head>
 <body>
 <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
@@ -326,6 +323,7 @@ const FORM_ENDPOINT = "/api/lead";
       <h2 class="qt" tabindex="-1">${q.title}</h2>
       <p class="qh" data-help>${helpOf(q)}</p>
       ${body}
+      ${q.type === 'form' ? '<p class="qlegal">Não vendemos nem repassamos seus dados. Detalhes na <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>' : ''}
       <div class="act"><button class="btn" type="submit"><span data-t="${label}">${label}</span></button><span class="hint">${hint}${sub}</span>${skip}<span class="err" aria-live="polite"></span></div>
     </form>`;
   };

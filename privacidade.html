@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — Nivium</title>
+<meta name="description" content="Como a Nivium coleta, usa, compartilha e protege dados pessoais, e como você exerce seus direitos pela LGPD. Inclui a política de cookies.">
+<link rel="icon" type="image/png" href="src/logo/dark-crop.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="src/logo/light-crop.png" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.nivium.com.br/privacidade.html">
+<style>
+/*
+  POLÍTICA DE PRIVACIDADE — tratada como um memorial descritivo da obra:
+  cada cláusula numerada como um item de projeto, e o índice lateral é uma linha de cota
+  em latão que mede quanto do documento já foi lido.
+*/
+@font-face{font-family:"Boska";src:url("fonts/Boska-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Boska";src:url("fonts/Boska-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --bg:#0b0b0a; --bg2:#121210; --ink:#ece7de; --mute:rgba(236,231,222,.7); --faint:rgba(236,231,222,.42);
+  --line:rgba(236,231,222,.14); --brass:#b89a6a;
+  --ease:cubic-bezier(.76,0,.24,1); --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4.2vw,64px); --max:1440px;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Boska","Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:100px;-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:rgba(236,231,222,.22) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ink);color:var(--bg)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.btn{--h:46px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 22px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;letter-spacing:.01em;border:0;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap;font-family:inherit}
+.btn span{position:relative;display:block;transition:transform .55s var(--out)}
+.btn span::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 16px)}
+.btn:hover span{transform:translateY(calc(-100% - 16px))}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(236,231,222,.45)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;font-size:14px}
+.skip:focus{top:12px}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(11,11,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:600;font-size:17px;letter-spacing:.22em;display:flex;align-items:center;gap:10px}
+.logo img{width:auto;height:20px}
+.links{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.links>a:not(.btn){position:relative;padding:6px 0}
+.links>a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out)}
+.links>a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.links .btn{--h:38px;padding:0 16px;font-size:12px}
+
+/* ---------- abertura ---------- */
+.head{padding:clamp(150px,20vh,220px) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line)}
+.head .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.kicker{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;font:500 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);font-variant-numeric:tabular-nums;margin-bottom:clamp(20px,3vw,40px)}
+.kicker span{display:flex;align-items:center;gap:10px}
+.kicker span:first-child::before{content:"";width:22px;height:1px;background:currentColor}
+h1{grid-column:1/9;margin:0;font-weight:500;font-size:clamp(44px,7.4vw,124px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+h1 .it{font-size:1.06em;display:block}
+.lead{grid-column:9/13;margin:0;color:var(--mute);font-size:clamp(16px,1.2vw,18px);max-width:40ch}
+.lead strong{color:var(--ink);font-weight:500}
+
+/* resumo: quatro linhas que valem a leitura inteira */
+.brief{border-bottom:1px solid var(--line)}
+.brief ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.brief li{padding:clamp(28px,3vw,40px) clamp(16px,2vw,32px) clamp(28px,3vw,40px) 0;border-right:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--mute)}
+.brief li+li{padding-left:clamp(16px,2vw,32px)}
+.brief li:last-child{border-right:0}
+.brief b{display:block;margin-bottom:10px;font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--brass);font-variant-numeric:tabular-nums}
+.brief strong{display:block;color:var(--ink);font-weight:500;font-size:17px;margin-bottom:6px;letter-spacing:-.005em}
+
+/* ---------- corpo ---------- */
+.doc{padding:clamp(56px,7vw,112px) 0 clamp(80px,10vw,140px)}
+.doc>.wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.toc{grid-column:1/4;position:sticky;top:112px;align-self:start}
+.toc h2{margin:0 0 18px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.toc ol{list-style:none;margin:0;padding:0 0 0 22px;position:relative;font-size:14px;line-height:1.35}
+.toc ol::before,.toc ol::after{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.toc ol::after{background:var(--brass);transform-origin:top;transform:scaleY(var(--p,0))}
+.toc li{padding:7px 0}
+.toc a{display:flex;gap:12px;color:var(--faint);transition:color .35s}
+.toc a i{font-style:normal;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.06em;padding-top:2px;flex:none;width:18px;transition:color .35s}
+.toc a:hover{color:var(--ink)}
+.toc a.seen{color:var(--mute)}
+.toc a.on{color:var(--ink)}
+.toc a.on i,.toc a.seen i{color:var(--brass)}
+.toc .contact{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.toc .contact a{display:inline;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+
+.mtoc{display:none}
+
+article{grid-column:5/13;max-width:72ch}
+section.c{padding-bottom:clamp(48px,5vw,72px);margin-bottom:clamp(48px,5vw,72px);border-bottom:1px solid var(--line)}
+section.c:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.n{display:flex;align-items:center;gap:12px;margin-bottom:18px;font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass);font-variant-numeric:tabular-nums}
+.n::after{content:"";flex:1;max-width:72px;height:1px;background:currentColor;opacity:.6}
+article h2{margin:0 0 22px;font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+article h2 .it{font-size:1.06em}
+article h3{margin:34px 0 10px;font-weight:500;font-size:17px;letter-spacing:-.005em}
+article p,article li{color:var(--mute)}
+article p{margin:0 0 16px}
+article p:last-child{margin-bottom:0}
+article strong{color:var(--ink);font-weight:500}
+article ul{margin:0 0 16px;padding:0;list-style:none}
+article ul li{position:relative;padding-left:22px;margin-bottom:8px}
+article ul li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:1px;background:var(--brass)}
+article a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(236,231,222,.35);transition:text-decoration-color .3s}
+article a:hover{text-decoration-color:var(--brass)}
+.todo{color:var(--brass);border-bottom:1px dashed var(--brass);font-weight:500}
+
+/* fichas (tabelas) */
+.tbl{width:100%;border-collapse:collapse;margin:22px 0 8px;font-size:15px;line-height:1.5}
+.tbl th{text-align:left;font:500 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:0 16px 12px 0;border-bottom:1px solid rgba(236,231,222,.28);vertical-align:bottom}
+.tbl td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mute)}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl td:first-child{color:var(--ink)}
+.tbl code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:rgba(236,231,222,.06);padding:2px 6px;white-space:nowrap}
+.tag{display:inline-block;font:500 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);white-space:nowrap}
+.tag.mk{color:var(--brass);box-shadow:inset 0 0 0 1px rgba(184,154,106,.5)}
+
+.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:28px 0 0;padding:22px 24px;background:var(--bg2);border:1px solid var(--line)}
+.prefs p{margin:0;flex:1 1 260px;font-size:15px}
+.prefs .state{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+
+.close{margin-top:clamp(56px,6vw,88px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.close p{margin:0;font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);max-width:22ch}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--line)}
+.fbrand{display:flex;align-items:center;gap:clamp(16px,2vw,28px);padding:clamp(36px,4vw,56px) 0}
+.fbrand img{height:clamp(30px,3vw,44px);width:auto;flex:none}
+.fbrand p{margin:0;font-weight:500;font-size:clamp(18px,1.9vw,28px);line-height:1.1;letter-spacing:-.02em;text-transform:uppercase}
+.legal{font-size:12px;color:var(--faint);padding:22px 0 26px;border-top:1px solid var(--line)}
+.legal .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+.legal a{color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);transition:color .3s}
+.legal a:hover{color:var(--ink)}
+
+/* ---------- entrada ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1.1s var(--out)}
+.ready .rv{opacity:1;transform:none}
+.ready .rv.d1{transition-delay:.08s}.ready .rv.d2{transition-delay:.16s}.ready .rv.d3{transition-delay:.24s}
+
+@media (max-width:1024px){
+  h1{grid-column:1/-1}
+  .lead{grid-column:1/-1;max-width:56ch;margin-top:8px}
+  .brief ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief li:nth-child(2){border-right:0}
+  .brief li:nth-child(3){padding-left:0}
+  .brief li:nth-child(n+3){border-top:1px solid var(--line)}
+  .toc{grid-column:1/5}
+  article{grid-column:5/13}
+}
+@media (max-width:860px){
+  .toc{display:none}
+  article{grid-column:1/-1}
+  .mtoc{display:block;grid-column:1/-1;border:1px solid var(--line);margin-bottom:8px}
+  .mtoc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .mtoc summary::-webkit-details-marker{display:none}
+  .mtoc summary::after{content:"+";font-size:18px;color:var(--brass);transition:transform .4s var(--out)}
+  .mtoc[open] summary::after{transform:rotate(45deg)}
+  .mtoc ol{list-style:none;margin:0;padding:4px 18px 14px;font-size:15px}
+  .mtoc li{border-top:1px solid var(--line)}
+  .mtoc a{display:flex;gap:14px;padding:12px 0;color:var(--mute)}
+  .mtoc a i{font-style:normal;color:var(--brass);font-size:12px;padding-top:2px;width:18px;flex:none}
+}
+@media (max-width:760px){
+  .links>a:not(.btn){display:none}
+  .head{padding-top:132px}
+  .kicker{gap:6px 18px;font-size:11px}
+  .brief ol{grid-template-columns:1fr}
+  .brief li,.brief li+li{padding:22px 0;border-right:0}
+  .brief li+li{border-top:1px solid var(--line)}
+  body{font-size:16px}
+  /* tabelas viram fichas */
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:4px 0}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font:500 10px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+  .tbl td:first-child{font-size:16px;font-weight:500}
+  .prefs{padding:18px}
+  .prefs .btn{width:100%;justify-content:center}
+  .close .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;transition:none}
+  .btn span{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<!-- Aviso de cookies + Meta Pixel (só carrega com consentimento) -->
+<script src="src/js/consentimento.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Nivium, início"><img src="src/logo/light-crop.png" alt="" width="671" height="360">NIVIUM</a>
+    <nav class="links" aria-label="Principal">
+      <a href="index.html">Voltar ao site</a>
+      <a href="proposta.html?origem=privacidade" class="btn"><span data-t="Pedir orçamento">Pedir orçamento</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <header class="head">
+    <div class="wrap">
+      <p class="kicker rv"><span>Documento</span><span>Versão 1.0</span><span>Atualizada em 9 de dezembro de 2026</span></p>
+      <h1 class="rv d1">Política de <span class="it">privacidade</span></h1>
+      <p class="lead rv d2">Quais dados a Nivium recebe, para que usa, com quem divide e como você controla tudo isso. <strong>Sem letras miúdas.</strong></p>
+    </div>
+  </header>
+
+  <div class="brief" aria-label="Resumo">
+    <div class="wrap">
+      <ol>
+        <li class="rv d1"><b>01</b><strong>Só o que você envia.</strong>Nome e contato chegam pelo questionário, pela newsletter ou quando você fala com a gente.</li>
+        <li class="rv d2"><b>02</b><strong>Nada é vendido.</strong>Usamos os dados para atender você e dividimos apenas com os serviços que fazem o site funcionar.</li>
+        <li class="rv d3"><b>03</b><strong>Medição só com aceite.</strong>O Meta Pixel fica desligado até você clicar em “Aceitar” no aviso de cookies.</li>
+        <li class="rv d3"><b>04</b><strong>Um e-mail resolve.</strong>Para ver, corrigir ou apagar seus dados, escreva para contato@nivium.com.br.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="doc">
+    <div class="wrap">
+      <aside class="toc" aria-label="Índice">
+        <h2>Nesta política</h2>
+        <ol id="toc">
+          <li><a href="#quem"><i>01</i>Quem somos</a></li>
+          <li><a href="#dados"><i>02</i>Dados que recebemos</a></li>
+          <li><a href="#usos"><i>03</i>Para que usamos</a></li>
+          <li><a href="#compartilhamento"><i>04</i>Com quem dividimos</a></li>
+          <li><a href="#exterior"><i>05</i>Dados fora do Brasil</a></li>
+          <li><a href="#prazos"><i>06</i>Por quanto tempo</a></li>
+          <li><a href="#cookies"><i>07</i>Cookies</a></li>
+          <li><a href="#direitos"><i>08</i>Seus direitos</a></li>
+          <li><a href="#seguranca"><i>09</i>Segurança</a></li>
+          <li><a href="#mudancas"><i>10</i>Mudanças</a></li>
+        </ol>
+        <p class="contact">Dúvidas sobre privacidade: <a href="mailto:contato@nivium.com.br?subject=Privacidade">contato@nivium.com.br</a></p>
+      </aside>
+
+      <details class="mtoc">
+        <summary>Nesta política</summary>
+        <ol>
+          <li><a href="#quem"><i>01</i>Quem somos</a></li>
+          <li><a href="#dados"><i>02</i>Dados que recebemos</a></li>
+          <li><a href="#usos"><i>03</i>Para que usamos</a></li>
+          <li><a href="#compartilhamento"><i>04</i>Com quem dividimos</a></li>
+          <li><a href="#exterior"><i>05</i>Dados fora do Brasil</a></li>
+          <li><a href="#prazos"><i>06</i>Por quanto tempo</a></li>
+          <li><a href="#cookies"><i>07</i>Cookies</a></li>
+          <li><a href="#direitos"><i>08</i>Seus direitos</a></li>
+          <li><a href="#seguranca"><i>09</i>Segurança</a></li>
+          <li><a href="#mudancas"><i>10</i>Mudanças</a></li>
+        </ol>
+      </details>
+
+      <article>
+        <section class="c" id="quem" aria-labelledby="h-quem">
+          <span class="n">01</span>
+          <h2 id="h-quem">Quem <span class="it">somos</span></h2>
+          <p>A Nivium é um estúdio de design e tecnologia que cria sites para o mercado imobiliário. Nivium é o nome comercial usado pelo seu fundador, que atua como pessoa física. Para a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD), ele é o <strong>controlador</strong> dos dados tratados neste site: quem decide como e por que eles são usados.</p>
+          <ul>
+            <li><strong>Responsável:</strong> João Mayer</li>
+            <li><strong>Canal de privacidade:</strong> <a href="mailto:contato@nivium.com.br?subject=Privacidade">contato@nivium.com.br</a> ou <a href="tel:+5542991667003">(42) 99166-7003</a></li>
+          </ul>
+          <p>Como agente de tratamento de pequeno porte (pessoa natural, nos termos da Resolução CD/ANPD nº 2/2022), a Nivium está dispensada de nomear um encarregado de dados. Os pedidos que chegam pelo canal acima são respondidos diretamente pelo responsável. Se a Nivium passar a operar como empresa, esta política será atualizada com os dados dela.</p>
+        </section>
+
+        <section class="c" id="dados" aria-labelledby="h-dados">
+          <span class="n">02</span>
+          <h2 id="h-dados">Dados que <span class="it">recebemos</span></h2>
+          <h3>Quando você preenche o questionário de proposta</h3>
+          <p>Nome, empresa, cidade, e-mail e WhatsApp, além das respostas sobre o projeto: segmento, serviço, tamanho da carteira, objetivos, recursos desejados, site atual, material disponível, prazo, faixa de investimento e a mensagem que você escrever. Registramos também a página de onde você veio e a data do envio.</p>
+          <p>Enquanto você preenche, as respostas ficam guardadas só no seu navegador, para você não perder o progresso. Elas saem do seu aparelho quando você clica em “Enviar respostas”.</p>
+          <h3>Quando você assina a newsletter</h3>
+          <p>Apenas o e-mail.</p>
+          <h3>Quando você fala com a gente</h3>
+          <p>O que você nos enviar por e-mail, telefone, WhatsApp ou Instagram, e as anotações de atendimento que fazemos para preparar sua proposta.</p>
+          <h3>Quando você navega pelo site</h3>
+          <p>A hospedagem registra dados técnicos de acesso, como endereço IP, navegador, página visitada e horário, para manter o site seguro e funcionando. Se você aceitar os cookies de medição, o Meta Pixel também registra as páginas visitadas e ações como o envio do questionário (detalhes na <a href="#cookies">seção 07</a>).</p>
+          <h3>O que não coletamos</h3>
+          <p>Não pedimos dados sensíveis (como saúde, religião ou biometria) nem dados de pagamento pelo site. O site não é destinado a menores de 18 anos.</p>
+        </section>
+
+        <section class="c" id="usos" aria-labelledby="h-usos">
+          <span class="n">03</span>
+          <h2 id="h-usos">Para que <span class="it">usamos</span></h2>
+          <p>Cada uso tem uma base legal prevista no art. 7º da LGPD.</p>
+          <table class="tbl">
+            <thead><tr><th scope="col">Finalidade</th><th scope="col">Dados</th><th scope="col">Base legal</th></tr></thead>
+            <tbody>
+              <tr><td>Preparar e enviar sua proposta, e confirmar o recebimento por e-mail</td><td data-l="Dados">Questionário e contato</td><td data-l="Base legal">Procedimentos preliminares a um contrato, a seu pedido (inciso V)</td></tr>
+              <tr><td>Executar o projeto contratado, emitir recibos e cobranças</td><td data-l="Dados">Dados do cliente e do contrato</td><td data-l="Base legal">Execução de contrato (V) e obrigação legal (II)</td></tr>
+              <tr><td>Enviar a newsletter</td><td data-l="Dados">E-mail</td><td data-l="Base legal">Consentimento (I), que você retira quando quiser</td></tr>
+              <tr><td>Medir quais anúncios trazem visitas e propostas</td><td data-l="Dados">Dados do Meta Pixel</td><td data-l="Base legal">Consentimento (I), dado no aviso de cookies</td></tr>
+              <tr><td>Manter o site seguro e prevenir abusos</td><td data-l="Dados">Registros técnicos de acesso</td><td data-l="Base legal">Legítimo interesse (IX) e Marco Civil da Internet</td></tr>
+              <tr><td>Apresentar a Nivium a imobiliárias, incorporadoras e corretores</td><td data-l="Dados">Contatos profissionais que a própria empresa ou profissional divulga publicamente</td><td data-l="Base legal">Legítimo interesse (IX); basta pedir para não ser mais contatado</td></tr>
+            </tbody>
+          </table>
+          <p>Usamos as respostas do questionário para sugerir um pacote e organizar a ordem de retorno. Essa classificação é só uma ajuda interna: toda proposta é revisada e enviada por uma pessoa, e nenhuma decisão sobre você é tomada apenas de forma automática.</p>
+        </section>
+
+        <section class="c" id="compartilhamento" aria-labelledby="h-comp">
+          <span class="n">04</span>
+          <h2 id="h-comp">Com quem <span class="it">dividimos</span></h2>
+          <p>Não vendemos nem alugamos dados pessoais. Dividimos o necessário com os serviços que fazem o site e o atendimento funcionarem, que tratam os dados em nosso nome e seguindo nossas instruções:</p>
+          <table class="tbl">
+            <thead><tr><th scope="col">Serviço</th><th scope="col">Para quê</th></tr></thead>
+            <tbody>
+              <tr><td>Vercel</td><td data-l="Para quê">Hospedagem do site e processamento dos formulários</td></tr>
+              <tr><td>Resend</td><td data-l="Para quê">Envio dos e-mails do site e lista de assinantes da newsletter</td></tr>
+              <tr><td>ImprovMX</td><td data-l="Para quê">Encaminhamento das mensagens enviadas ao e-mail da Nivium</td></tr>
+              <tr><td>Google</td><td data-l="Para quê">Caixa de e-mail e documentos internos de atendimento</td></tr>
+              <tr><td>Meta</td><td data-l="Para quê">Meta Pixel, só com o seu aceite; e conversas, quando você nos procura pelo WhatsApp ou Instagram</td></tr>
+              <tr><td>Contabilidade e Receita Federal</td><td data-l="Para quê">Recibos e declarações fiscais exigidos por lei, quando há contratação</td></tr>
+            </tbody>
+          </table>
+          <p>Ao carregar as páginas, seu navegador também busca arquivos em serviços de terceiros: fotos (Unsplash), fontes (Google Fonts, nas páginas de demonstração) e a biblioteca de rolagem do site (unpkg). Para entregar o arquivo, esses serviços recebem seu endereço IP; eles não gravam cookies pelo nosso site.</p>
+          <p>Também podemos compartilhar dados quando uma lei ou uma ordem de autoridade exigir.</p>
+        </section>
+
+        <section class="c" id="exterior" aria-labelledby="h-ext">
+          <span class="n">05</span>
+          <h2 id="h-ext">Dados fora <span class="it">do Brasil</span></h2>
+          <p>Vários desses serviços guardam dados em servidores fora do Brasil, principalmente nos Estados Unidos. Essa transferência acontece com as garantias previstas no art. 33 da LGPD, como cláusulas contratuais e padrões de segurança adotados pelos fornecedores, e só na medida necessária para as finalidades descritas aqui.</p>
+        </section>
+
+        <section class="c" id="prazos" aria-labelledby="h-prazos">
+          <span class="n">06</span>
+          <h2 id="h-prazos">Por quanto <span class="it">tempo</span></h2>
+          <table class="tbl">
+            <thead><tr><th scope="col">Dados</th><th scope="col">Prazo</th></tr></thead>
+            <tbody>
+              <tr><td>Questionário, quando não há contratação</td><td data-l="Prazo">Até 24 meses após o último contato; depois, apagamos</td></tr>
+              <tr><td>Dados de clientes</td><td data-l="Prazo">Durante o contrato e pelo tempo exigido pela lei fiscal ou necessário para defesa em processos</td></tr>
+              <tr><td>E-mail da newsletter</td><td data-l="Prazo">Até você cancelar a assinatura</td></tr>
+              <tr><td>Registros técnicos de acesso</td><td data-l="Prazo">Pelo prazo de retenção da hospedagem e, quando a lei exigir, por 6 meses (Marco Civil da Internet, art. 15)</td></tr>
+              <tr><td>Cookies e dados no navegador</td><td data-l="Prazo">Veja a tabela da seção 07</td></tr>
+            </tbody>
+          </table>
+          <p>Terminado o prazo, os dados são apagados ou anonimizados, salvo quando a lei exigir que fiquem guardados por mais tempo.</p>
+        </section>
+
+        <section class="c" id="cookies" aria-labelledby="h-cookies">
+          <span class="n">07</span>
+          <h2 id="h-cookies">Cookies e <span class="it">armazenamento</span></h2>
+          <p>Cookies e armazenamento local são pequenos registros que um site guarda no seu navegador. O site da Nivium usa o mínimo: o que é necessário para funcionar fica sempre ativo; o que serve para medir anúncios só liga com o seu aceite, e recusar não muda nada na navegação.</p>
+          <table class="tbl">
+            <thead><tr><th scope="col">Nome</th><th scope="col">Para quê</th><th scope="col">Duração</th><th scope="col">Tipo</th></tr></thead>
+            <tbody>
+              <tr><td><code>nivium-cookies</code></td><td data-l="Para quê">Lembrar se você aceitou ou recusou os cookies de medição</td><td data-l="Duração">12 meses</td><td data-l="Tipo"><span class="tag">Necessário</span></td></tr>
+              <tr><td><code>nivium-questionario</code></td><td data-l="Para quê">Guardar as respostas do questionário enquanto você preenche</td><td data-l="Duração">Até o envio</td><td data-l="Tipo"><span class="tag">Necessário</span></td></tr>
+              <tr><td><code>serra-theme</code></td><td data-l="Para quê">Lembrar o tema claro ou escuro na página de demonstração Serra Alta</td><td data-l="Duração">Até você limpar o navegador</td><td data-l="Tipo"><span class="tag">Preferência</span></td></tr>
+              <tr><td><code>_fbp</code></td><td data-l="Para quê">Meta Pixel: distinguir visitas para medir o resultado de anúncios</td><td data-l="Duração">90 dias</td><td data-l="Tipo"><span class="tag mk">Medição · com aceite</span></td></tr>
+              <tr><td>Cookies da Meta (como <code>fr</code>)</td><td data-l="Para quê">Definidos pela própria Meta nos domínios dela para entrega e medição de anúncios, conforme a política da Meta</td><td data-l="Duração">Até 90 dias</td><td data-l="Tipo"><span class="tag mk">Medição · com aceite</span></td></tr>
+            </tbody>
+          </table>
+          <p>Os três primeiros ficam no armazenamento local do navegador e nunca saem do seu aparelho. Pedimos sua escolha de novo a cada 12 meses.</p>
+          <div class="prefs">
+            <p><span class="state" id="consentState" aria-live="polite">Sua escolha atual: ainda não definida.</span>Você pode mudar de ideia quando quiser. Se recusar depois de ter aceitado, o Pixel para de enviar dados e o cookie <code style="font-size:12px">_fbp</code> é apagado.</p>
+            <button class="btn ghost" type="button" data-cookie-prefs><span data-t="Rever preferências">Rever preferências</span></button>
+          </div>
+          <p style="margin-top:20px">Também dá para apagar cookies e dados de sites nas configurações do seu navegador.</p>
+        </section>
+
+        <section class="c" id="direitos" aria-labelledby="h-dir">
+          <span class="n">08</span>
+          <h2 id="h-dir">Seus <span class="it">direitos</span></h2>
+          <p>Pelo art. 18 da LGPD, você pode pedir a qualquer momento:</p>
+          <ul>
+            <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+            <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+            <li>portabilidade dos dados a outro fornecedor;</li>
+            <li>eliminação dos dados tratados com base no seu consentimento;</li>
+            <li>informação sobre com quem compartilhamos seus dados;</li>
+            <li>informação sobre a possibilidade de não consentir e o que acontece se não consentir;</li>
+            <li>revogação do consentimento, como cancelar a newsletter ou recusar os cookies de medição;</li>
+            <li>oposição a um tratamento feito com base em legítimo interesse, como nossos contatos comerciais.</li>
+          </ul>
+          <p>Para exercer qualquer um deles, escreva para <a href="mailto:contato@nivium.com.br?subject=Privacidade">contato@nivium.com.br</a> com o assunto “Privacidade”. Podemos pedir uma informação para confirmar que o pedido é seu. Respondemos em até 15 dias.</p>
+          <p>Se achar que não resolvemos, você pode reclamar à Autoridade Nacional de Proteção de Dados, em <a href="https://www.gov.br/anpd" rel="noopener" target="_blank">gov.br/anpd</a>.</p>
+        </section>
+
+        <section class="c" id="seguranca" aria-labelledby="h-seg">
+          <span class="n">09</span>
+          <h2 id="h-seg">Segu<span class="it">rança</span></h2>
+          <p>O site funciona só com conexão criptografada (HTTPS). O acesso aos dados é restrito a quem atende você, as chaves dos serviços ficam guardadas fora do código e escolhemos fornecedores com padrões reconhecidos de segurança.</p>
+          <p>Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente que possa trazer risco ou dano relevante a você, avisaremos você e a ANPD, como manda o art. 48 da LGPD.</p>
+        </section>
+
+        <section class="c" id="mudancas" aria-labelledby="h-mud">
+          <span class="n">10</span>
+          <h2 id="h-mud">Mudanças <span class="it">nesta política</span></h2>
+          <p>Quando algo mudar, atualizamos esta página e a data no topo. Se a mudança for relevante, como um novo uso para os seus dados, avisaremos também no site e, se você assina a newsletter, por e-mail.</p>
+        </section>
+
+        <div class="close">
+          <p>Dúvidas? Uma <span class="it">mensagem</span> resolve.</p>
+          <a class="btn" href="mailto:contato@nivium.com.br?subject=Privacidade"><span data-t="Escrever para a Nivium">Escrever para a Nivium</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><img src="src/logo/light-crop.png" alt="Nivium" width="671" height="360"><p>Design impecável. <span class="it">Imóveis extraordinários.</span></p></div>
+  </div>
+  <div class="legal">
+    <div class="wrap">
+      <span>© 2026 Nivium. Todos os direitos reservados.</span>
+      <nav aria-label="Legal"><a href="index.html">Início</a><a href="privacidade.html" aria-current="page">Privacidade</a><a href="#cookies" data-cookie-prefs>Preferências de cookies</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+
+  // índice: linha de cota em latão mede a leitura; o item atual acende
+  const toc = document.getElementById('toc');
+  const links = [...toc.querySelectorAll('a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const art = document.querySelector('article');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = art.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .35 - r.top) / (r.height - vh * .55)));
+    toc.style.setProperty('--p', p.toFixed(4));
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * .35) cur = i; });
+    links.forEach((a, i) => { a.classList.toggle('on', i === cur); a.classList.toggle('seen', i < cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // menu móvel fecha ao escolher um item
+  const m = document.querySelector('.mtoc');
+  m.addEventListener('click', e => { if (e.target.closest('a')) m.open = false; });
+
+  // estado atual do consentimento
+  const state = document.getElementById('consentState');
+  const show = () => {
+    const c = window.niviumConsent && window.niviumConsent.get();
+    state.textContent = !c ? 'Sua escolha atual: ainda não definida.'
+      : c.marketing ? 'Sua escolha atual: cookies de medição aceitos.' : 'Sua escolha atual: cookies de medição recusados.';
+  };
+  document.addEventListener('nivium:consent', show);
+  addEventListener('load', show);
+})();
+</script>
+</body>
+</html>

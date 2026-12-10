@@ -281,14 +281,8 @@ footer img{height:15px;width:auto}
   .hero h1{clip-path:none!important}
 }
 </style>
-<!-- Meta Pixel (Nivium) -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1662759838639966');
-fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1662759838639966&ev=PageView&noscript=1"></noscript>
-<!-- /Meta Pixel -->
+<!-- Aviso de cookies + Meta Pixel (só carrega com consentimento) -->
+<script src="src/js/consentimento.js" defer></script>
 </head>
 <body>
 
@@ -446,7 +440,7 @@ fbq('track','PageView');
 
 <footer>
   <div class="wrap">
-    <p>Lume Residencial e Prisma Incorporadora são marcas fictícias. Imagens, plantas, valores e prazos ilustrativos, sem valor de oferta.</p>
+    <p>Lume Residencial e Prisma Incorporadora são marcas fictícias. Imagens, plantas, valores e prazos ilustrativos, sem valor de oferta. · <a href="privacidade.html" style="text-decoration:underline;text-underline-offset:3px">Privacidade</a></p>
     <a href="index.html#quem"><img src="src/logo/light-crop.png" alt="" width="671" height="360">Uma vitrine Nivium para incorporadoras</a>
   </div>
 </footer>
