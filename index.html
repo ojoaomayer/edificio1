@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nivium — Sites para imobiliárias</title>
 <meta name="description" content="Nivium é um estúdio de design e tecnologia que projeta sites para imobiliárias, incorporadoras e corretores de alto padrão.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivium">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Nivium — Sites para imobiliárias">
+<meta property="og:description" content="Nivium é um estúdio de design e tecnologia que projeta sites para imobiliárias, incorporadoras e corretores de alto padrão.">
+<meta property="og:url" content="https://www.nivium.com.br/">
+<meta property="og:image" content="https://www.nivium.com.br/src/og/og-nivium.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nivium: sites à altura dos imóveis que você vende. Design impecável. Imóveis extraordinários.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="src/logo/dark-crop.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="src/logo/light-crop.png" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -165,7 +176,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(236,231,222,.22) var(--bg)}
 /* ---------- para quem ---------- */
 .who{padding:clamp(60px,8vw,110px) 0}
 .who .head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
-.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .card{position:relative;display:block}
 .card .build{aspect-ratio:3/4.4}
 .card .build img{transition:transform 1.8s var(--out)}
@@ -175,6 +186,7 @@ html{scrollbar-width:thin;scrollbar-color:rgba(236,231,222,.22) var(--bg)}
 .card .cap small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 .card .build::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.72))}
 .card .k{font-size:12px;color:var(--brass);font-variant-numeric:tabular-nums}
+.card .new{position:absolute;z-index:5;top:14px;left:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);padding:6px 9px;border:1px solid rgba(184,154,106,.55);background:rgba(10,10,10,.35)}
 
 /* ---------- processo ---------- */
 .proc{padding:clamp(100px,13vw,190px) 0;position:relative}
@@ -526,6 +538,9 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
 
 /* ---------- responsivo ---------- */
 @media (max-width:1024px){
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .card{flex:0 0 36vw;scroll-snap-align:start}
   .about .t{grid-column:1/8}.about .p1{grid-column:8/13}
   .about .p2{grid-column:1/6}.about .t2{grid-column:7/13}
   .belief .pic{grid-column:1/7}.belief .txt{grid-column:7/13}
@@ -684,6 +699,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
       <a class="card" href="incorporadora.html" data-cursor="Ver"><div class="build" data-build><img src="https://images.unsplash.com/photo-1764101498799-802446f744d8?auto=format&fit=crop&w=800&q=70" alt="Edifício residencial com janelas iluminadas à noite" width="800" height="1170" loading="lazy"></div><div class="cap"><div><strong>Incorporadoras</strong><small>Lançamentos e hotsites</small></div><span class="k">B</span></div></a>
       <a class="card" href="corretor.html" data-cursor="Ver"><div class="build" data-build><img src="https://images.unsplash.com/photo-1702777526211-275242233c72?auto=format&fit=crop&w=800&q=70" alt="Casa de madeira iluminada ao entardecer" width="800" height="1170" loading="lazy"></div><div class="cap"><div><strong>Corretores independentes</strong><small>Marca pessoal que vende</small></div><span class="k">C</span></div></a>
       <a class="card" href="temporada.html" data-cursor="Ver"><div class="build" data-build><img src="https://images.unsplash.com/photo-1762862170883-4cfc75c7672a?auto=format&fit=crop&w=800&q=70" alt="Casa à beira de um lago ao anoitecer" width="800" height="1170" loading="lazy"></div><div class="cap"><div><strong>Temporada e campo</strong><small>Reservas e experiências</small></div><span class="k">D</span></div></a>
+      <a class="card" href="edificio-nivium/" data-cursor="Ver"><div class="build" data-build><img src="edificio-nivium/src/images/edificio-card.webp" alt="Edifício residencial de 22 andares iluminado à noite" width="800" height="1170" loading="lazy"></div><span class="new">Novo</span><div class="cap"><div><strong>Edifício Nivium</strong><small>Lançamento ilustrativo</small></div><span class="k">E</span></div></a>
     </div>
   </div>
 </section>
@@ -867,7 +883,9 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
         <p class="news-legal">Ao assinar, você concorda com a nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
       </div>
       <div class="fcol"><h4>Páginas</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#tour">Tour virtual</a></li><li><a href="#processo">Processo</a></li><li><a href="#ideias">Ideias</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
-      <div class="fcol"><h4>Social</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Behance</a></li></ul></div>
+      <div class="fcol"><h4>Social</h4><ul><li><a href="https://www.instagram.com/nivium.br/" target="_blank" rel="noopener">Instagram</a></li>
+        <!-- WHATSAPP: trocar o número aqui se mudar -->
+        <li><a href="https://wa.me/5542991667003" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
       <div class="fcol"><h4>Contato</h4><ul><li><a href="mailto:contato@nivium.com.br">contato@nivium.com.br</a></li><li><a href="tel:+5542991667003">(42) 99166-7003</a></li><li><a href="proposta.html?origem=rodape">Pedir orçamento</a></li></ul></div>
     </div>
     <div class="fbrand"><img src="src/logo/light-crop.png" alt="Nivium" width="671" height="360"><p>Design impecável. <span class="it">Imóveis extraordinários.</span></p></div>
@@ -915,7 +933,7 @@ footer{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px);overflo
 <!-- TEXTOS DO DIÁRIO -->
 <template id="t-ia-na-venda">
   <p class="lead">A inteligência artificial já atende clientes, escreve anúncios e até mobilia imóveis. Mas quem fecha a venda continua sendo alguém em quem o cliente confia.</p>
-  <p>Em pouco tempo, a IA saiu das apresentações de tecnologia e entrou no dia a dia das imobiliárias. Hoje ela responde mensagens de madrugada, escreve descrições de anúncio, sugere preços e transforma uma sala vazia numa sala decorada. A pergunta que mais ouvimos dos nossos clientes é direta: isso substitui o corretor?</p>
+  <p>Em pouco tempo, a IA saiu das apresentações de tecnologia e entrou no dia a dia das imobiliárias. Hoje ela responde mensagens de madrugada, escreve descrições de anúncio, sugere preços e transforma uma sala vazia numa sala decorada. A pergunta que mais ouvimos de corretores é direta: isso substitui o corretor?</p>
   <p>A resposta curta é não. A longa é mais interessante: a IA assume o trabalho que o corretor menos gosta de fazer e deixa mais evidente aquilo que só ele sabe fazer.</p>
   <h2>O atendimento que nunca dorme</h2>
   <p>Boa parte dos contatos chega fora do horário comercial: à noite, no fim de semana, depois que a família terminou de ver anúncios no sofá. Um assistente bem configurado no site ou no WhatsApp responde na hora as perguntas objetivas (condomínio, metragem, vagas, se aceita pet), entende o que o cliente procura e já oferece horários de visita.</p>

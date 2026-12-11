@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edifício Nivium — Escolha o andar pela janela</title>
+<meta name="description" content="Edifício Nivium: 22 andares e 41 apartamentos de 118 a 286 m² no Alto do Mirante. Escolha o andar direto na fachada e veja o interior de cada unidade. Empreendimento ilustrativo criado pela Nivium como vitrine para incorporadoras.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivium">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Edifício Nivium — Escolha o andar pela janela">
+<meta property="og:description" content="Edifício Nivium: 22 andares e 41 apartamentos de 118 a 286 m² no Alto do Mirante. Escolha o andar direto na fachada e veja o interior de cada unidade. Empreendimento ilustrativo criado pela Nivium como vitrine para incorporadoras.">
+<meta property="og:url" content="https://www.nivium.com.br/edificio-nivium/">
+<meta property="og:image" content="https://www.nivium.com.br/src/og/og-nivium.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nivium: sites à altura dos imóveis que você vende. Design impecável. Imóveis extraordinários.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../src/logo/light-crop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" type="image/avif" imagesrcset="src/images/edificio-noite-900.avif 900w, src/images/edificio-noite-1400.avif 1400w, src/images/edificio-noite-2087.avif 2087w" imagesizes="(max-width: 860px) 231vw, max(107svh, 685px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  EDIFÍCIO NIVIUM — vitrine Nivium para incorporadoras.
+  CONCEITO: "Luz acesa, apartamento à venda." A fachada noturna é o próprio índice do prédio.
+  As janelas acesas são as unidades disponíveis. Os andares são desenhados na perspectiva da foto
+  (as lajes descem para a direita no alto e ficam retas perto do chão). O andar sob o cursor se ilumina,
+  o resto escurece, e ao clicar a faixa do andar se abre e vira a janela para dentro do apartamento.
+  O céu é um quadro técnico vivo: régua de altura, cotas que apontam o lazer, estrelas.
+  Paleta: noite #070a1c, papel #ebe6dc, luz de janela #f3b768 (só o que está disponível).
+  Tipo: Bodoni Moda (números, títulos) + Schibsted Grotesk (texto e dados).
+*/
+:root{
+  --bg:#070a1c; --bg2:#0c1129; --bg3:#111735; --ink:#ebe6dc; --mute:rgba(235,230,220,.68); --faint:rgba(235,230,220,.42);
+  --line:rgba(235,230,220,.14); --luz:#f3b768; --luz2:rgba(243,183,104,.18); --pedra:#9aa3bd; --off:rgba(235,230,220,.28);
+  --ease:cubic-bezier(.76,0,.24,1); --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4vw,60px); --max:1440px;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --serif:"Bodoni Moda","Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;scrollbar-width:thin;scrollbar-color:rgba(235,230,220,.2) var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--luz);color:var(--bg)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.k{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.k::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7;transform-origin:left;transition:transform 1s var(--out) .1s}
+.k.luz{color:var(--luz)}
+[data-rv-k]:not(.in)::before{transform:scaleX(0)}
+.h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,76px);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+.h2 .it{color:var(--luz)}
+.body{color:var(--mute);max-width:56ch;margin:0}
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 24px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;letter-spacing:.02em;border:0;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap;border-radius:999px;transition:background-color .4s}
+.btn span{position:relative;display:block;transition:transform .55s var(--out)}
+.btn span::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 16px)}
+.btn:hover span{transform:translateY(calc(-100% - 16px))}
+.btn.luz{background:var(--luz)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(235,230,220,.4)}
+.mag{transition:transform .5s var(--out)}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px;font-size:14px}
+.skip:focus{top:12px}
+
+/* palavras que sobem (títulos) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em .12em;margin:-.08em -.02em -.12em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--out);transition-delay:calc(var(--i,0) * 55ms)}
+.in .w>span,.w.in>span{transform:none}
+
+/* bolha do cursor */
+.cbub{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:var(--luz);color:var(--bg);font:500 12px/1 var(--sans);letter-spacing:.04em;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .35s var(--out)}
+.cbub.on{opacity:1;transform:translate(14px,14px) scale(1)}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;transition:transform .6s var(--ease)}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(7,10,28,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s}
+.nav.solid::before{opacity:1}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;flex-direction:column;line-height:1;gap:5px}
+.brand small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--luz)}
+.brand b{font:500 22px/1 var(--serif);letter-spacing:.24em}
+.links{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px);font-size:13px;letter-spacing:.04em}
+.links>a:not(.btn){position:relative;padding:6px 0;color:var(--mute);transition:color .3s}
+.links>a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--luz);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out)}
+.links>a:not(.btn):hover{color:var(--ink)}
+.links>a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.links .btn{--h:40px;padding:0 18px;font-size:13px}
+
+/* ---------- fachada ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--bg)}
+.hero .copy{position:absolute;z-index:5;left:var(--pad);bottom:clamp(40px,8vh,90px);width:min(440px,34vw)}
+.hero h1{margin:18px 0 20px;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.2vw,86px);line-height:.98;letter-spacing:-.03em}
+.hero h1 .it{color:var(--luz)}
+.hero .copy p{margin:0 0 26px;color:var(--mute);font-size:16px;max-width:38ch}
+.legend{list-style:none;margin:0 0 28px;padding:16px 0 0;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend b{font:500 20px/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.d{background:var(--luz);box-shadow:0 0 0 4px var(--luz2),0 0 14px var(--luz)}
+.dot.r{box-shadow:inset 0 0 0 1.5px var(--pedra)}
+.dot.v{background:var(--off)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .fx{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1.1s var(--out)}
+.hero.go .fx{opacity:1;transform:none}
+.hero.go .fx.d1{transition-delay:.15s}.hero.go .fx.d2{transition-delay:.3s}.hero.go .fx.d3{transition-delay:.45s}
+
+.tower{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:462/432;will-change:transform}
+.stage{position:absolute;inset:0;transform-origin:55% 50%;transition:transform 1.25s var(--ease);container-type:size}
+.stage.zoom{transform:scale(var(--z,4.2))}
+.scene{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 2s var(--ease)}
+.hero.go .scene{clip-path:inset(0 0 0 0)}
+.scene.built{clip-path:none!important;transition:none}
+.scene picture,.scene img.photo{position:absolute;inset:0;width:100%;height:100%}
+.scene img.photo{object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(0deg,transparent 0,#000 14%);mask-composite:intersect;transform:scale(1.08);transition:transform 2.8s var(--out)}
+.hero.go .scene img.photo{transform:none}
+.scene img.cut{position:absolute;left:32.468%;top:6.944%;width:37.229%;height:74.074%;pointer-events:none}
+.giant{position:absolute;top:15%;left:4%;right:0;margin:0;white-space:nowrap;text-align:center;pointer-events:none;font:400 25cqw/.8 var(--serif);letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px rgba(235,230,220,.24);user-select:none;will-change:transform}
+.giant span{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1.6s var(--out),opacity 1.2s;transition-delay:calc(.9s + var(--i) * 90ms)}
+.hero.go .giant span{transform:none;opacity:1}
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ov .veil{fill:#04061a;opacity:0;transition:opacity .5s;pointer-events:none}
+.ov.focus .veil{opacity:.6}
+.star{fill:#fff;animation:tw var(--d,3s) ease-in-out infinite;animation-delay:var(--dl,0s);opacity:.2}
+@keyframes tw{50%{opacity:.95}}
+.shoot{stroke:url(#shootG);stroke-width:.7;stroke-linecap:round;opacity:0;animation:shoot 13s linear infinite 5s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}1%{opacity:1}6%{opacity:0;transform:translate(70px,26px)}100%{opacity:0;transform:translate(70px,26px)}}
+.light{fill:url(#glow);mix-blend-mode:screen;opacity:0;transition:opacity .6s;pointer-events:none}
+.light.on{opacity:.5}
+.ov.focus .light.on{opacity:.36}
+.ov[data-only] .light{opacity:.06!important}
+.ov[data-only="A"] .light.tA,.ov[data-only="B"] .light.tB,.ov[data-only="C"] .light.tC{opacity:1!important;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.sweep{fill:none;stroke:var(--luz);stroke-width:.9;opacity:0;filter:url(#soft2)}
+.sweep.run{opacity:1}
+.fl{cursor:pointer;outline:none}
+.fl .hit{fill:transparent}
+.fl .u{fill:transparent;stroke:transparent;stroke-width:.7;stroke-linejoin:round;transition:stroke .3s,fill .3s}
+.fl.cur .u.d{stroke:var(--luz);fill:rgba(243,183,104,.16)}
+.fl.cur .u.r{stroke:var(--pedra);stroke-dasharray:2 1.6}
+.fl.cur .u.v{stroke:rgba(235,230,220,.35)}
+.fl.cur .u.hov{stroke-width:1.2;fill:rgba(243,183,104,.32)}
+.fl.cur .u.r.hov,.fl.cur .u.v.hov{fill:rgba(235,230,220,.1)}
+.fl:focus-visible .hit{stroke:var(--luz);stroke-width:.6;stroke-dasharray:2 2}
+.edge{fill:none;stroke:var(--luz);stroke-width:.55;opacity:0;transition:opacity .35s;pointer-events:none}
+.ov.focus .edge{opacity:1}
+.lvl{opacity:0;transition:opacity .35s;pointer-events:none}
+.ov.focus .lvl{opacity:1}
+.lvl line{stroke:var(--luz);stroke-width:.5}
+.lvl .num{font:400 15px var(--serif);fill:var(--luz)}
+.lvl .sub{font:500 3.6px var(--sans);letter-spacing:.5px;fill:rgba(235,230,220,.7)}
+.lvl .mk{fill:var(--luz)}
+/* régua de altura */
+.ruler line{stroke:rgba(235,230,220,.35);stroke-width:.35}
+.ruler .axis{stroke:rgba(235,230,220,.5);stroke-width:.4;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.8s var(--ease) 1.2s}
+.hero.go .ruler .axis{transform:none}
+.ruler .tk{opacity:0;transition:opacity .4s;transition-delay:calc(1.4s + var(--i) * 45ms)}
+.ruler .tk.big line{stroke:rgba(235,230,220,.6)}
+.ruler text{font:500 4.6px var(--sans);fill:rgba(235,230,220,.62);letter-spacing:.3px}
+.hero.go .ruler .tk{opacity:1}
+.ov.focus .ruler .tk{opacity:.45}
+.ov.focus .ruler text{opacity:0}
+/* cotas no céu */
+.cl{fill:none;stroke:rgba(243,183,104,.75);stroke-width:.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--out),opacity .4s}
+.cd{fill:var(--luz);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s var(--out),opacity .4s}
+.co{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid rgba(243,183,104,.6);font-size:12px;line-height:1.35;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .7s,transform .9s var(--out);pointer-events:none;white-space:nowrap}
+.co b{font-weight:500;color:var(--ink);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.co.l{padding-left:0;padding-right:12px;border-left:0;border-right:1px solid rgba(243,183,104,.6);text-align:right;transform:translate(-100%,8px)}
+.co.on{opacity:1;transform:none}
+.co.l.on{transform:translateX(-100%)}
+.cq.on .cl{stroke-dashoffset:0}
+.cq.on .cd{transform:scale(1)}
+.ov.focus .cq,.tower.focus .co{opacity:0!important}
+
+.ficha{position:absolute;z-index:4;right:calc(100% - 40.5%);width:min(300px,31cqw);top:0;transform:translateY(-50%);background:rgba(10,14,38,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:16px 18px 14px;opacity:0;pointer-events:none;transition:opacity .35s,top .45s var(--out)}
+.ficha.on{opacity:1}
+.ficha .fk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.ficha .fk b{white-space:nowrap;font:400 26px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.ficha .row{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px;transition:background-color .3s}
+.ficha .row .dot{grid-row:span 2}
+.ficha .row strong{font-weight:500}
+.ficha .row small{grid-column:2;color:var(--mute);font-size:12px}
+.ficha .row em{grid-row:1/3;grid-column:3;font-style:normal;font-size:12px;color:var(--mute)}
+.ficha .row.d em{color:var(--luz)}
+.ficha .row.hov{background:rgba(243,183,104,.07)}
+.ficha .hint{margin:10px 0 0;font-size:12px;color:var(--faint)}
+
+.cue{position:absolute;z-index:5;right:var(--pad);bottom:clamp(40px,8vh,90px);display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.cue i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.cue i::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--luz);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+.hero.used .cue{opacity:0}
+.pick{display:none}
+
+/* faixa corrida */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:var(--bg)}
+.marquee .tr{display:flex;width:max-content;animation:mq 38s linear infinite;will-change:transform}
+.marquee .sk{transition:transform .5s var(--out)}
+.marquee span{display:flex;align-items:center;gap:34px;padding-right:34px;font:400 clamp(26px,3vw,44px)/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.marquee span i{width:8px;height:8px;border-radius:50%;background:var(--luz);box-shadow:0 0 12px var(--luz);flex:none}
+.marquee span em{font-style:italic;color:var(--luz)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- apartamento ---------- */
+.apt{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);grid-template-rows:minmax(0,1fr);clip-path:inset(0 0 0 0)}
+.apt[hidden]{display:none}
+.apt.anim{transition:clip-path .95s var(--ease)}
+.apt.out{transition:clip-path 1.05s var(--ease),opacity .5s ease .5s;opacity:0}
+.apt-media{position:relative;overflow:hidden;background:#000}
+.apt-media .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s;animation:kb 12s var(--out) both}
+.apt-media .ph img.out{opacity:0}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.apt-media::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(0deg,rgba(4,6,20,.8),transparent);pointer-events:none}
+.rooms{position:absolute;z-index:2;left:clamp(18px,2.4vw,34px);right:clamp(18px,2.4vw,34px);bottom:clamp(18px,2.6vw,34px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rooms button{height:38px;padding:0 16px;border-radius:999px;border:0;background:rgba(7,10,28,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(235,230,220,.25);font-size:13px;cursor:pointer;transition:background-color .3s,color .3s}
+.rooms button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.apt-info{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,2.6vw,40px) clamp(22px,2.8vw,44px) 40px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.apt.show .apt-info>*{animation:up .8s var(--out) both;animation-delay:calc(.55s + var(--i,0) * 60ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.apt-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;cursor:pointer;transition:box-shadow .3s}
+.back:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.lift{display:flex;align-items:center;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.lift button{width:40px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;color:var(--mute);transition:color .3s}
+.lift button:hover{color:var(--ink)}
+.lift button:disabled{opacity:.25;cursor:default}
+.lift .disp{min-width:34px;height:40px;overflow:hidden;display:grid;place-items:center;font:400 20px/1 var(--serif);color:var(--luz);font-variant-numeric:lining-nums tabular-nums}
+.lift .disp span{display:block}
+.lift .disp.up span{animation:dUp .5s var(--out)}
+.lift .disp.dn span{animation:dDn .5s var(--out)}
+@keyframes dUp{from{transform:translateY(100%)}}
+@keyframes dDn{from{transform:translateY(-100%)}}
+.apt h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,50px);line-height:1;letter-spacing:-.02em}
+.apt h2 .it{color:var(--luz)}
+.unitsw{display:flex;gap:8px}
+.unitsw[hidden]{display:none}
+.unitsw button{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px;padding:0 16px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:13px;text-align:left;transition:box-shadow .3s,background-color .3s}
+.unitsw button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--ink);background:rgba(235,230,220,.05)}
+.unitsw button em{font-style:normal;color:var(--mute);font-size:12px}
+.status{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.status.d{color:var(--luz);box-shadow:inset 0 0 0 1px rgba(243,183,104,.45)}
+.specs{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line)}
+.specs div{padding:12px 0;border-bottom:1px solid var(--line)}
+.specs div:nth-child(odd){padding-right:14px;border-right:1px solid var(--line)}
+.specs div:nth-child(even){padding-left:16px}
+.specs dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.specs dd{margin:2px 0 0;font-size:15px}
+.plan{margin:0}
+.plan svg{width:100%;height:auto;display:block;overflow:visible}
+.plan figcaption{margin-top:8px;font-size:12px;color:var(--faint)}
+.room rect{fill:transparent;stroke:rgba(235,230,220,.5);stroke-width:.45;transition:fill .3s}
+.room text{font:500 3px var(--sans);fill:rgba(235,230,220,.62);pointer-events:none}
+.room.ph{cursor:pointer}
+.room.ph rect{fill:rgba(243,183,104,.06)}
+.room.ph:hover rect{fill:rgba(243,183,104,.2)}
+.room.ph text{fill:var(--ink)}
+.room.sel rect{fill:rgba(243,183,104,.3);stroke:var(--luz)}
+.plan .wall{fill:none;stroke:var(--ink);stroke-width:1.1}
+.plan .lbl{font:500 3.2px var(--sans);letter-spacing:.4px;fill:var(--faint)}
+.plan.draw .room rect,.plan.draw .wall{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--out) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+.plan.draw .room text{opacity:0;animation:fade .6s forwards;animation-delay:calc(.35s + var(--i,0) * 70ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.price{padding:18px 20px;background:var(--bg2);border:1px solid var(--line)}
+.price span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.price strong{display:block;margin:4px 0 2px;font:400 34px/1.1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.price small{color:var(--mute);font-size:13px}
+.apt .acts{display:grid;gap:8px}
+.apt .acts .btn{width:100%}
+.apt .note{margin:0;font-size:12px;color:var(--faint)}
+
+/* ---------- seções ---------- */
+section.s{padding:clamp(90px,11vw,170px) 0;border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(44px,5vw,80px)}
+.shead .k{grid-column:1/-1}
+.shead .h2{grid-column:1/8}
+.shead .body{grid-column:8/13}
+.nums ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums li{padding:clamp(30px,3.4vw,52px) clamp(16px,2vw,30px);border-right:1px solid var(--line)}
+.nums li:first-child{padding-left:0}
+.nums li:last-child{border-right:0}
+.nums b{display:block;font:400 clamp(44px,5vw,80px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.nums b small{font-size:.4em;margin-left:4px;color:var(--mute);letter-spacing:0}
+.nums li>span{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.proj figure{grid-column:1/7;margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}
+.proj figure img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.proj figure figcaption{position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.06em;color:rgba(235,230,220,.7)}
+.proj .txt{grid-column:8/13}
+.proj .txt .h2{margin:18px 0 24px}
+.proj .txt p{color:var(--mute);margin:0 0 16px}
+.feats{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.feats li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feats li span:last-child{color:var(--mute);text-align:right}
+[data-clip]{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
+[data-clip].in{clip-path:inset(0 0 0 0)}
+[data-clip] img{transform:scale(1.18);transition:transform 2s var(--out)}
+[data-clip].in img{transform:scale(1)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.ptabs button{height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:14px;transition:background-color .3s,color .3s,box-shadow .3s}
+.ptabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.pgrid .plan{grid-column:1/8;padding:clamp(20px,3vw,44px);background:var(--bg2);border:1px solid var(--line)}
+.pgrid .pinfo{grid-column:9/13}
+.pinfo>*{animation:up .7s var(--out) both;animation-delay:calc(var(--i,0) * 60ms)}
+.pinfo h3{margin:0 0 6px;font:400 clamp(32px,3vw,46px)/1 var(--serif);letter-spacing:-.02em}
+.pinfo h3 .it{color:var(--luz)}
+.pinfo p{color:var(--mute);margin:14px 0 22px}
+.pinfo .specs{margin-bottom:26px}
+.pinfo .avail{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.corte{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:stretch}
+.levels{grid-column:1/6;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.levels li{border-bottom:1px solid var(--line);position:relative}
+.levels li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--luz);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--out)}
+.levels li:has([aria-selected="true"])::after{transform:none}
+.levels button{width:100%;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:24px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--mute);transition:color .35s}
+.levels button b{grid-row:span 2;font:400 30px/1 var(--serif);color:var(--faint);transition:color .35s,transform .5s var(--out);font-variant-numeric:lining-nums}
+.levels button strong{font-weight:500;font-size:18px;color:inherit}
+.levels button span{font-size:14px;line-height:1.5}
+.levels button[aria-selected="true"],.levels button:hover{color:var(--ink)}
+.levels button[aria-selected="true"] b{color:var(--luz);transform:translateX(6px)}
+.lzimg{grid-column:7/13;position:relative;min-height:540px;overflow:hidden;background:var(--bg2);margin:0}
+.lzimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path 1.1s var(--ease),transform 1.8s var(--out)}
+.lzimg img.on{clip-path:inset(0 0 0 0);transform:none;z-index:2}
+.lzimg img.prev{clip-path:inset(0 0 0 0);transform:none;z-index:1;transition:none}
+.lzimg figcaption{position:absolute;z-index:3;left:18px;bottom:16px;font-size:11px;letter-spacing:.06em;color:rgba(235,230,220,.75)}
+.loc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.map{grid-column:1/8;position:relative;aspect-ratio:7/5;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.map .st,.map .av{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
+.map.in .st,.map.in .av{stroke-dashoffset:0}
+.map .av{transition-delay:.2s}
+.map .st{stroke:rgba(235,230,220,.16);stroke-width:1.2;fill:none}
+.map .av{stroke:rgba(235,230,220,.3);stroke-width:2.4;fill:none}
+.map .park{fill:rgba(140,170,120,.12);stroke:rgba(140,170,120,.3);opacity:0;transition:opacity 1.2s .8s}
+.map.in .park{opacity:1}
+.map .ring{fill:none;stroke:rgba(243,183,104,.25);stroke-dasharray:3 5;transform-box:fill-box;transform-origin:center;transform:scale(.2);opacity:0;transition:transform 1.6s var(--out) 1s,opacity 1s 1s}
+.map.in .ring{transform:none;opacity:1}
+.map .rl{font:500 9px var(--sans);fill:rgba(243,183,104,.6);letter-spacing:.5px}
+.map .poi{opacity:0;transition:opacity .5s;transition-delay:calc(1.3s + var(--i) * 120ms)}
+.map.in .poi{opacity:1}
+.map .poi circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
+.map .poi text{font:500 9px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map .poi.on circle{fill:var(--luz);stroke:var(--luz)}
+.map .poi.on text{fill:var(--bg)}
+.map .poi .ln{stroke:var(--luz);stroke-width:1.2;stroke-dasharray:3 4;fill:none;opacity:0;transition:opacity .3s}
+.map .poi.on .ln{opacity:1}
+.map .me circle{fill:var(--luz)}
+.map .me .halo{fill:var(--luz);opacity:.25;transform-box:fill-box;transform-origin:center;animation:halo 2.4s ease-out infinite}
+@keyframes halo{from{transform:scale(1);opacity:.35}to{transform:scale(3.2);opacity:0}}
+.map .me text{font:400 15px var(--serif);fill:var(--ink)}
+.places{grid-column:9/13}
+.places .addr{margin:0 0 26px;font:400 24px/1.25 var(--serif)}
+.places ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.places li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:default;transition:color .3s,padding .4s var(--out);color:var(--mute)}
+.places li i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--ink);transition:background-color .3s,color .3s}
+.places li span:last-child{font-size:13px;color:var(--faint)}
+.places li.on{color:var(--ink);padding-left:6px}
+.places li.on i{background:var(--luz);color:var(--bg);box-shadow:none}
+.obra{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.obra .big{grid-column:1/5}
+.obra .big b{display:block;font:400 clamp(90px,11vw,180px)/.85 var(--serif);letter-spacing:-.04em;color:var(--luz);font-variant-numeric:lining-nums tabular-nums}
+.obra .big p{color:var(--mute);margin:18px 0 0;max-width:30ch}
+.steps{grid-column:6/13;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 0 18px;border-bottom:1px solid var(--line);font-size:15px}
+.steps li span:nth-child(2){color:var(--mute);font-variant-numeric:tabular-nums}
+.steps .bar{grid-column:1/-1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.steps .bar i{position:absolute;inset:0;background:var(--luz);transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease)}
+.steps li:nth-child(n) .bar i{transition-delay:calc(var(--n,0) * 110ms)}
+.steps.in .bar i{transform:scaleX(var(--p))}
+.steps .bar i.done{background:var(--ink)}
+.cond{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cond li{padding:clamp(26px,3vw,44px) clamp(14px,2vw,28px);border-right:1px solid var(--line)}
+.cond li:first-child{padding-left:0}
+.cond li:last-child{border-right:0}
+.cond b{display:block;font:400 clamp(40px,4vw,64px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.cond strong{display:block;margin:14px 0 6px;font-weight:500}
+.cond li>span{color:var(--mute);font-size:14px}
+.fine{margin:18px 0 0;font-size:13px;color:var(--faint)}
+.visit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.visit .txt{grid-column:1/6}
+.visit .txt .h2{margin:18px 0 22px}
+.visit .txt ul{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.visit .txt li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;display:flex;gap:14px}
+.visit .txt li b{font:400 16px var(--serif);color:var(--luz);font-weight:400}
+form.f{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:26px 22px;align-content:start}
+.f .fld{display:flex;flex-direction:column;gap:8px;position:relative}
+.f .fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--luz);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
+.f .fld:focus-within::after{transform:none}
+.f .full{grid-column:1/-1}
+.f label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid rgba(235,230,220,.3);padding:10px 0;font-size:17px;border-radius:0;outline:none}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+.f select option{background:var(--bg2);color:var(--ink)}
+.f textarea{resize:vertical;min-height:90px}
+.f .send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.f .msg{font-size:14px;color:var(--mute);margin:0;flex:1 1 240px}
+.f .msg.ok{color:var(--luz)}
+.tech{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.tech dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:0}
+.tech dl div{padding:16px 0;border-top:1px solid var(--line)}
+.tech dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tech dd{margin:4px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);padding:clamp(56px,7vw,100px) 0 0;overflow:hidden}
+.fwm{font:400 clamp(90px,21vw,340px)/.8 var(--serif);letter-spacing:.06em;text-align:center;color:var(--ink);margin:0 0 clamp(30px,4vw,60px);white-space:nowrap}
+.fwm span{display:inline-block;transform:translateY(70%);transition:transform 1.4s var(--out);transition-delay:calc(var(--i) * 60ms)}
+.fwm.in span{transform:none}
+.fwm .it{color:var(--luz);letter-spacing:0}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;padding:22px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.legal p{margin:0;max-width:84ch}
+.legal a{text-decoration:underline;text-underline-offset:3px;color:var(--mute)}
+.niv{display:inline-flex;align-items:center;gap:10px;color:var(--mute);text-decoration:none!important;white-space:nowrap}
+.niv img{height:14px;width:auto}
+[data-rv]{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1.1s var(--out)}
+[data-rv].in{opacity:1;transform:none}
+
+/* ---------- abertura: o elevador sobe até o 22º e as portas se abrem para a fachada ---------- */
+.op{position:fixed;inset:0;z-index:2147483600;color:var(--ink);cursor:pointer;overflow:hidden;animation:opFail .01s 16s forwards}
+@keyframes opFail{to{visibility:hidden;opacity:0}}
+.op .door{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.7s var(--ease)}
+.op .door.l{left:0;background:linear-gradient(90deg,#05081a 0%,#0a0f2c 70%,#0e1538 100%)}
+.op .door.r{right:0;background:linear-gradient(270deg,#05081a 0%,#0a0f2c 70%,#0e1538 100%)}
+.op .door::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(235,230,220,.07)}
+.op .door.l::after{right:0}.op .door.r::after{left:0}
+.op.s5 .door.l{transform:translateX(-101%)}
+.op.s5 .door.r{transform:translateX(101%)}
+.op .seam{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--luz);box-shadow:0 0 22px 2px rgba(243,183,104,.55);transform:scaleY(0);transition:transform .75s var(--ease),opacity .6s}
+.op.s4 .seam{transform:scaleY(1)}
+.op.s5 .seam{opacity:0}
+.op-c{position:absolute;inset:0;transition:opacity .55s,transform .9s var(--ease)}
+.op.s4 .op-c{opacity:0;transform:scale(.97)}
+.op .fi{opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1.1s var(--out)}
+.op.s1 .fi{opacity:1;transform:none}
+.op .fi.d1{transition-delay:.15s}.op .fi.d2{transition-delay:.3s}
+.op-tl{position:absolute;left:var(--pad);top:20px;display:flex;flex-direction:column;gap:5px;line-height:1}
+.op-tl small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--luz)}
+.op-tl b{font:500 22px/1 var(--serif);letter-spacing:.24em}
+.op-tr,.op-bl{position:absolute;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.op-tr{right:var(--pad);top:30px;text-align:right}
+.op-bl{left:var(--pad);bottom:clamp(24px,5vh,48px)}
+.op-bl b{font:400 30px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-transform:none;font-variant-numeric:lining-nums tabular-nums;margin-right:4px}
+.op-skip{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,48px);height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:12px;letter-spacing:.06em;color:var(--mute);cursor:pointer;transition:box-shadow .3s,color .3s}
+.op-skip:hover{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.op-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.op-up{width:14px;height:14px;color:var(--luz);margin-bottom:18px;opacity:0;transition:opacity .5s}
+.op.s2 .op-up{opacity:1;animation:opUp 1s ease-in-out infinite}
+.op.s3 .op-up{opacity:0;animation:none}
+@keyframes opUp{50%{transform:translateY(-5px);opacity:.35}}
+.op-n{position:relative;font:400 clamp(110px,24vw,330px)/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.op-win{height:1em;overflow:hidden;padding:0 .04em}
+.op-strip{display:flex;flex-direction:column;transition:transform 3.2s cubic-bezier(.68,0,.22,1)}
+.op-strip span{display:block;height:1em}
+.op.s2 .op-strip{transform:translateY(-22em)}
+.op.s3 .op-strip{transform:translateY(-23em);transition:transform .9s var(--ease)}
+.op-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.4em;line-height:1;letter-spacing:.2em;padding:.08em 0 .04em .2em;overflow:hidden;white-space:nowrap}
+.op-word span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--out);transition-delay:calc(.3s + var(--i) * 75ms)}
+.op.s3 .op-word span{transform:none}
+.op-sub{display:grid;margin:22px 0 0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.op-sub span{grid-area:1/1;transition:opacity .6s,transform .9s var(--out)}
+.op-sub .b{white-space:nowrap;font:italic 400 clamp(20px,2vw,28px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--luz);opacity:0;transform:translateY(10px)}
+.op.s3 .op-sub .a{opacity:0;transform:translateY(-10px)}
+.op.s3 .op-sub .b{opacity:1;transform:none;transition-delay:.7s}
+.op-bar{width:min(320px,52vw);height:1px;margin-top:30px;background:var(--line);overflow:hidden}
+.op-bar i{display:block;height:100%;background:var(--luz);transform-origin:left;transform:scaleX(0);transition:transform 3.2s cubic-bezier(.68,0,.22,1)}
+.op.s2 .op-bar i{transform:none}
+@media (max-width:860px){.op-tr{display:none}.op-tl{top:20px}}
+@media (prefers-reduced-motion:reduce){.op{display:none}}
+
+@media (max-width:1100px){
+  .hero .copy{width:min(400px,40vw)}
+  .co{display:none}.cq{display:none}
+}
+@media (max-width:860px){
+  .links>a:not(.btn){display:none}
+  .hero{height:auto;min-height:0;padding-top:96px}
+  .hero .copy{position:relative;left:auto;bottom:auto;width:auto;padding-inline:var(--pad)}
+  .hero h1{font-size:clamp(44px,12vw,64px);margin:14px 0 14px}
+  .hero .copy p{margin-bottom:20px}
+  .legend{margin-bottom:0;gap:16px}
+  .hero .acts,.cue,.ficha,.ruler{display:none}
+  .tower{position:relative;inset:auto;height:180vw;aspect-ratio:auto;width:100%;overflow:hidden;margin-top:10px}
+  .stage{inset:auto;left:-77.5vw;top:-10vw;width:231vw;height:216vw}
+  .scene img.photo{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 12%);mask-image:linear-gradient(0deg,transparent 0,#000 12%)}
+  .giant{top:12%}
+  .lvl .num{font-size:11px}
+  .pick{display:block;position:relative;z-index:6;margin:-28vw var(--pad) 0;background:rgba(12,17,41,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:16px}
+  .pick .ph{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .pick .ph p{margin:0;font-size:14px;color:var(--mute)}
+  .pick .ph b{font:400 30px/1 var(--serif);color:var(--ink)}
+  .pick .lift{flex:none}
+  .pick .units{display:grid;gap:8px;margin-top:14px}
+  .pick .units button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;padding:12px 14px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:14px;animation:up .5s var(--out) both;animation-delay:calc(var(--i,0) * 70ms)}
+  .pick .units button .dot{grid-row:span 2}
+  .pick .units button small{grid-column:2;color:var(--mute);font-size:12px}
+  .pick .units button em{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;color:var(--mute)}
+  .pick .units button.d em{color:var(--luz)}
+  .pick .units button.d{box-shadow:inset 0 0 0 1px rgba(243,183,104,.45)}
+  .pick .empty{margin:10px 0 0;font-size:13px;color:var(--faint)}
+  .unitsw button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:auto;padding:10px 14px}
+  .apt{grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto;overscroll-behavior:contain;display:block}
+  .apt-media{height:52svh;position:sticky;top:0;z-index:0}
+  .apt-info{position:relative;z-index:1;background:var(--bg);border-left:0;border-top:1px solid var(--line);overflow:visible;padding:20px var(--pad) 48px}
+  .apt-top{position:absolute;top:calc(-52svh + 14px);left:var(--pad);right:var(--pad)}
+  .apt.show .apt-info>.apt-top{animation:none}
+  .apt-top .back,.apt-top .lift{background:rgba(7,10,28,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .rooms{bottom:14px;left:14px;right:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .rooms::-webkit-scrollbar{display:none}
+  .rooms button{flex:none}
+  .shead .h2,.shead .body{grid-column:1/-1}
+  .nums ol{grid-template-columns:1fr 1fr}
+  .nums li:nth-child(2){border-right:0}
+  .nums li:nth-child(3){padding-left:0}
+  .nums li:nth-child(n+3){border-top:1px solid var(--line)}
+  .proj figure,.proj .txt{grid-column:1/-1}
+  .proj figure{aspect-ratio:4/3}
+  .pgrid .plan,.pgrid .pinfo{grid-column:1/-1}
+  .levels,.lzimg{grid-column:1/-1}
+  .lzimg{min-height:0;aspect-ratio:4/3;order:-1}
+  .map,.places{grid-column:1/-1}
+  .obra .big,.steps{grid-column:1/-1}
+  .cond{grid-template-columns:1fr 1fr}
+  .cond li:nth-child(2){border-right:0}
+  .cond li:nth-child(3){padding-left:0}
+  .cond li:nth-child(n+3){border-top:1px solid var(--line)}
+  .visit .txt,form.f{grid-column:1/-1}
+  .tech dl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  form.f{grid-template-columns:1fr}
+  .f .fld{grid-column:1/-1}
+  .tech dl{grid-template-columns:1fr}
+  .cond li{padding-inline:0 12px}
+  .cond li+li{padding-left:12px}
+  .cond li:nth-child(3){padding-left:0}
+  .ptabs button{flex:1;padding:0 10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+  .star,.shoot,.marquee .tr{animation:none!important}
+  .shoot{display:none}
+  .w>span{transform:none}
+  [data-rv]{opacity:1;transform:none}
+  [data-clip]{clip-path:none}
+}
+</style>
+<!-- Aviso de cookies da Nivium (o Pixel só carrega com consentimento) -->
+<script src="../src/js/consentimento.js" defer></script>
+</head>
+<body>
+<div class="op" id="op">
+  <div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div>
+  <i class="seam" aria-hidden="true"></i>
+  <div class="op-c" aria-hidden="true">
+    <div class="op-tl fi"><small>Edifício</small><b>NIVIUM</b></div>
+    <p class="op-tr fi d1">Lançamento<br>Alto do Mirante</p>
+    <div class="op-mid">
+      <svg class="op-up" viewBox="0 0 14 14"><path d="M7 2l5 8H2z" fill="currentColor"/></svg>
+      <div class="op-n"><div class="op-win"><div class="op-strip"><span>T</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span></span></div></div><div class="op-word"><span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">V</span><span style="--i:3">I</span><span style="--i:4">U</span><span style="--i:5">M</span></div></div>
+      <p class="op-sub fi d1"><span class="a">andar</span><span class="b">Escolha o andar pela janela.</span></p>
+      <div class="op-bar fi d2"><i></i></div>
+    </div>
+    <p class="op-bl fi d2">a <b id="opM">0</b> m do chão</p>
+  </div>
+  <button class="op-skip fi d2" type="button" id="opSkip">Pular abertura</button>
+</div>
+<a class="skip" href="#andares">Pular para a escolha de andares</a>
+<div class="cbub" id="cbub" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand" aria-label="Edifício Nivium, início"><small>Edifício</small><b>NIVIUM</b></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#plantas">Plantas</a><a href="#lazer">Lazer</a><a href="#local">Localização</a><a href="#obra">Obra</a>
+      <a href="#visita" class="btn luz mag"><span data-t="Agendar visita">Agendar visita</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- FACHADA -->
+  <section class="hero" id="andares" aria-label="Escolha o andar pela fachada">
+    <div class="copy" id="heroCopy">
+      <span class="k luz fx">Edifício Nivium · Lançamento no Alto do Mirante</span>
+      <h1 data-split>Escolha o andar <span class="it">pela janela.</span></h1>
+      <p class="fx d1">Vinte e dois andares, 41 apartamentos de 118 a 286 m². As janelas acesas ainda estão à venda: passe pela fachada e entre em qualquer andar.</p>
+      <ul class="legend fx d2" id="legend">
+        <li><i class="dot d"></i><b id="cD" data-to="0">0</b> disponíveis</li>
+        <li><i class="dot r"></i><b id="cR" data-to="0">0</b> reservados</li>
+        <li><i class="dot v"></i><b id="cV" data-to="0">0</b> vendidos</li>
+      </ul>
+      <div class="acts fx d3">
+        <a class="btn luz mag" href="#visita"><span data-t="Agendar visita">Agendar visita</span></a>
+        <a class="btn ghost mag" href="#plantas"><span data-t="Ver plantas">Ver plantas</span></a>
+      </div>
+    </div>
+
+    <div class="tower" id="tower">
+      <div class="stage" id="stage">
+        <div class="scene" id="scene">
+          <picture>
+            <source type="image/avif" srcset="src/images/edificio-noite-900.avif 900w, src/images/edificio-noite-1400.avif 1400w, src/images/edificio-noite-2087.avif 2087w" sizes="(max-width: 860px) 231vw, max(107svh, 685px)">
+            <source type="image/webp" srcset="src/images/edificio-noite-900.webp 900w, src/images/edificio-noite-1400.webp 1400w, src/images/edificio-noite-2087.webp 2087w" sizes="(max-width: 860px) 231vw, max(107svh, 685px)">
+            <img class="photo" src="src/images/edificio-noite-1400.jpg" width="2087" height="1951" alt="Fachada noturna do Edifício Nivium: torre de 22 andares com varandas iluminadas" fetchpriority="high">
+          </picture>
+          <p class="giant" id="giant" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">V</span><span style="--i:3">I</span><span style="--i:4">U</span><span style="--i:5">M</span></p>
+          <img class="cut" src="src/images/edificio-torre.webp" width="777" height="1445" alt="" aria-hidden="true">
+        </div>
+        <svg class="ov" id="ov" viewBox="0 0 462 432" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Andares do edifício. Use as setas para cima e para baixo e Enter para entrar.">
+          <defs>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd9a3" stop-opacity=".25"/>
+              <stop offset=".45" stop-color="#ffcf8a" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#f3b768" stop-opacity=".35"/>
+            </linearGradient>
+            <linearGradient id="shootG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation=".7"/></filter>
+            <filter id="soft2" x="-5%" y="-200%" width="110%" height="500%"><feGaussianBlur stdDeviation=".5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="462" height="432">
+              <rect width="462" height="432" fill="#fff"/>
+              <polygon id="holeP" points="0,0 0,0 0,0 0,0" fill="#000"/>
+            </mask>
+          </defs>
+          <g id="stars" aria-hidden="true"></g>
+          <line class="shoot" x1="40" y1="30" x2="62" y2="38" aria-hidden="true"/>
+          <rect class="veil" width="462" height="432" mask="url(#hole)"/>
+          <g id="lights"></g>
+          <polyline class="sweep" id="sweep" points=""/>
+          <g class="ruler" id="ruler" aria-hidden="true"></g>
+          <g id="callouts" aria-hidden="true"></g>
+          <g id="bands"></g>
+          <polygon class="edge" id="edgeP" points="0,0 0,0 0,0 0,0"/>
+          <g class="lvl" id="lvl" aria-hidden="true">
+            <line id="lvlL" x1="0" y1="0" x2="0" y2="0"/>
+            <path class="mk" id="lvlM" d=""/>
+            <text class="num" id="lvlN" x="0" y="0">14</text>
+            <text class="sub" id="lvlS" x="0" y="0">ANDAR</text>
+          </g>
+        </svg>
+        <div id="coHtml"></div>
+        <div class="ficha" id="ficha" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="pick" id="pick" aria-live="polite">
+      <div class="ph">
+        <div><p id="pickK">Toque em um andar da fachada</p><b id="pickN">—</b></div>
+        <div class="lift"><button type="button" id="pUp" aria-label="Andar acima"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button><button type="button" id="pDn" aria-label="Andar abaixo"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></div>
+      </div>
+      <div class="units" id="pickU"><p class="empty">As janelas acesas estão à venda. Escolha um andar para ver as unidades e entrar.</p></div>
+    </div>
+
+    <div class="cue" aria-hidden="true"><i></i>Passe pela fachada</div>
+    <div class="grain" aria-hidden="true"></div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <div class="nums">
+    <div class="wrap">
+      <ol>
+        <li data-rv><b><span data-count="22">22</span></b><span>andares, com cobertura duplex no topo</span></li>
+        <li data-rv><b><span data-count="41">41</span></b><span>apartamentos, dois por andar</span></li>
+        <li data-rv><b><span data-count="118">118</span><small>a 286 m²</small></b><span>de área privativa</span></li>
+        <li data-rv><b><span data-count="12">12</span><small>/2028</small></b><span>entrega prevista</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="sk" id="mqSk"><div class="tr" id="mqTr">
+      <span>Edifício <em>Nivium</em><i></i>22 andares<i></i>41 apartamentos<i></i>Alto do <em>Mirante</em><i></i>Cobertura duplex com piscina<i></i>Entrega em 2028<i></i></span>
+      <span>Edifício <em>Nivium</em><i></i>22 andares<i></i>41 apartamentos<i></i>Alto do <em>Mirante</em><i></i>Cobertura duplex com piscina<i></i>Entrega em 2028<i></i></span>
+    </div></div>
+  </div>
+
+  <!-- O PROJETO -->
+  <section class="s" id="projeto">
+    <div class="wrap proj">
+      <figure data-clip><img src="https://images.unsplash.com/photo-1764101498799-802446f744d8?auto=format&fit=crop&w=1200&q=72" alt="Edifício residencial com janelas iluminadas à noite" loading="lazy" width="1200" height="1500" id="projImg"><figcaption>Imagem ilustrativa</figcaption></figure>
+      <div class="txt">
+        <span class="k" data-rv-k>O projeto</span>
+        <h2 class="h2" data-split>Dois apartamentos por andar. <span class="it">Nenhuma parede em comum.</span></h2>
+        <p data-rv>O Edifício Nivium foi desenhado para quem quer morar alto sem abrir mão de privacidade. Cada andar tem só duas unidades, separadas pelo núcleo de elevadores: uma voltada ao nascente, outra ao poente.</p>
+        <p data-rv>As varandas correm por toda a largura da sala e se fecham com vidro quando o tempo pede. No topo, a cobertura duplex tem piscina própria e vista de 360° sobre o vale.</p>
+        <ul class="feats" data-rv>
+          <li><span>Pé-direito</span><span>2,80 m nas salas</span></li>
+          <li><span>Elevadores</span><span>2 sociais + 1 de serviço</span></li>
+          <li><span>Varanda</span><span>Gourmet, com churrasqueira a carvão</span></li>
+          <li><span>Sustentabilidade</span><span>Painéis solares e reúso de água da chuva</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANTAS -->
+  <section class="s" id="plantas">
+    <div class="wrap">
+      <div class="shead">
+        <span class="k" data-rv-k>Plantas</span>
+        <h2 class="h2" data-split>Três plantas. <span class="it">Uma para cada rotina.</span></h2>
+        <p class="body" data-rv>Os ambientes destacados têm foto do decorado: toque na planta para ver. E se uma planta servir para você, o botão mostra na fachada quais andares ainda têm essa unidade.</p>
+      </div>
+      <div class="ptabs" role="tablist" aria-label="Tipologias" id="ptabs"></div>
+      <div class="pgrid" id="pgrid">
+        <figure class="plan" id="pplan"></figure>
+        <div class="pinfo" id="pinfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAZER -->
+  <section class="s" id="lazer">
+    <div class="wrap">
+      <div class="shead">
+        <span class="k" data-rv-k>Lazer</span>
+        <h2 class="h2" data-split>O lazer, <span class="it">andar por andar.</span></h2>
+        <p class="body" data-rv>Do térreo ao rooftop, cada pavimento comum tem uma função. Escolha um nível para ver o que há nele.</p>
+      </div>
+      <div class="corte">
+        <ol class="levels" role="tablist" aria-label="Pavimentos de lazer" id="levels"></ol>
+        <figure class="lzimg" id="lzimg" data-clip><figcaption>Imagens ilustrativas</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="s" id="local">
+    <div class="wrap">
+      <div class="shead">
+        <span class="k" data-rv-k>Localização</span>
+        <h2 class="h2" data-split>No alto do bairro, <span class="it">perto de tudo.</span></h2>
+        <p class="body" data-rv>O terreno fica na parte mais alta do Alto do Mirante, numa rua sem saída arborizada, a três minutos a pé do parque.</p>
+      </div>
+      <div class="loc">
+        <div class="map" id="map">
+          <svg viewBox="0 0 700 500" role="img" aria-labelledby="mapT">
+            <title id="mapT">Mapa ilustrativo do entorno do Edifício Nivium com seis pontos de interesse</title>
+            <path class="park" d="M430 70c60-20 140 0 170 50s-10 110-70 120-120-20-140-60-20-95 40-110z"/>
+            <path class="av" pathLength="1" d="M-10 300C150 280 260 330 380 300S600 220 720 250"/>
+            <path class="av" pathLength="1" d="M250 -10C270 120 300 220 330 510"/>
+            <path class="st" pathLength="1" d="M-10 150h720M-10 420h720M120 -10v520M520 -10v520"/>
+            <path class="st" pathLength="1" d="M-10 220c180 20 320-60 500-40M180 510c40-120 120-180 260-200M400 120l-40 120M600 300l-60 200M60 40l120 120"/>
+            <circle class="ring" cx="350" cy="240" r="90"/><circle class="ring" cx="350" cy="240" r="190"/>
+            <text class="rl" x="350" y="142" text-anchor="middle">500 m</text><text class="rl" x="350" y="42" text-anchor="middle">1 km</text>
+            <g id="pois"></g>
+            <g class="me" transform="translate(350 240)"><circle class="halo" r="9"/><circle r="7"/><text x="16" y="5">Nivium</text></g>
+          </svg>
+        </div>
+        <div class="places">
+          <p class="addr" data-rv>Alameda dos Ipês, 410<br><span class="it" style="color:var(--mute)">Alto do Mirante</span></p>
+          <ol id="places"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBRA -->
+  <section class="s" id="obra">
+    <div class="wrap">
+      <div class="shead">
+        <span class="k" data-rv-k>Andamento da obra</span>
+        <h2 class="h2" data-split>A estrutura já chegou <span class="it">ao 14º andar.</span></h2>
+        <p class="body" data-rv>Atualizamos este quadro todo mês com fotos e o relatório da construtora. Quem compra na planta acompanha a obra daqui.</p>
+      </div>
+      <div class="obra">
+        <div class="big" data-rv><b><span data-count="42">42</span>%</b><p>da obra concluída. Atualizado em dezembro de 2026, com entrega prevista para dezembro de 2028.</p></div>
+        <ul class="steps" id="steps">
+          <li style="--n:0"><span>Projeto e aprovações</span><span>100%</span><span class="bar"><i class="done" style="--p:1"></i></span></li>
+          <li style="--n:1"><span>Fundação</span><span>100%</span><span class="bar"><i class="done" style="--p:1"></i></span></li>
+          <li style="--n:2"><span>Estrutura · 14 de 22 lajes</span><span>64%</span><span class="bar"><i style="--p:.64"></i></span></li>
+          <li style="--n:3"><span>Alvenaria</span><span>31%</span><span class="bar"><i style="--p:.31"></i></span></li>
+          <li style="--n:4"><span>Instalações</span><span>18%</span><span class="bar"><i style="--p:.18"></i></span></li>
+          <li style="--n:5"><span>Fachada e esquadrias</span><span>0%</span><span class="bar"><i style="--p:0"></i></span></li>
+          <li style="--n:6"><span>Acabamentos e paisagismo</span><span>0%</span><span class="bar"><i style="--p:0"></i></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDIÇÕES -->
+  <section class="s" id="condicoes">
+    <div class="wrap">
+      <div class="shead">
+        <span class="k" data-rv-k>Condições</span>
+        <h2 class="h2" data-split>Pague durante a obra. <span class="it">Financie na entrega.</span></h2>
+        <p class="body" data-rv>Uma tabela simples, igual para todas as unidades. O valor de cada apartamento aparece direto na fachada.</p>
+      </div>
+      <ol class="cond">
+        <li data-rv><b><span data-count="10">10</span>%</b><strong>Sinal</strong><span>Na assinatura do contrato</span></li>
+        <li data-rv><b><span data-count="20">20</span>%</b><strong>Durante a obra</strong><span>Em 24 parcelas mensais</span></li>
+        <li data-rv><b><span data-count="10">10</span>%</b><strong>Reforços</strong><span>Em 2 parcelas anuais</span></li>
+        <li data-rv><b><span data-count="60">60</span>%</b><strong>Na entrega</strong><span>Financiamento bancário ou à vista</span></li>
+      </ol>
+      <p class="fine">Tabela ilustrativa de dezembro de 2026. Parcelas corrigidas pelo INCC durante a obra. Valores sujeitos a alteração sem aviso.</p>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="s" id="visita">
+    <div class="wrap visit">
+      <div class="txt">
+        <span class="k luz" data-rv-k>Agendar visita</span>
+        <h2 class="h2" data-split>Venha ver a vista <span class="it">do seu andar.</span></h2>
+        <p class="body" data-rv>O decorado fica no próprio terreno. Marque um horário e um corretor do Edifício Nivium recebe você.</p>
+        <ul data-rv>
+          <li><b>01</b>Escolha a unidade (ou deixe a gente sugerir)</li>
+          <li><b>02</b>O corretor confirma pelo WhatsApp</li>
+          <li><b>03</b>Você visita o decorado e sobe na obra com equipamento de segurança</li>
+        </ul>
+      </div>
+      <form class="f" id="form" novalidate>
+        <div class="fld"><label for="fNome">Nome</label><input id="fNome" name="nome" autocomplete="name" required></div>
+        <div class="fld"><label for="fZap">WhatsApp</label><input id="fZap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+        <div class="fld full"><label for="fUn">Unidade de interesse</label><select id="fUn" name="unidade"></select></div>
+        <div class="fld"><label for="fDia">Melhor dia</label><select id="fDia" name="dia"><option>Dia de semana</option><option>Sábado</option><option>Domingo</option></select></div>
+        <div class="fld"><label for="fHr">Período</label><select id="fHr" name="periodo"><option>Manhã</option><option>Tarde</option><option>Fim da tarde</option></select></div>
+        <div class="fld full"><label for="fMsg">Algo que a gente deva saber? (opcional)</label><textarea id="fMsg" name="mensagem" rows="3"></textarea></div>
+        <div class="send"><button class="btn luz mag" type="submit"><span data-t="Pedir visita">Pedir visita</span></button><p class="msg" id="fMsgOut" aria-live="polite">Formulário demonstrativo: nada é enviado.</p></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FICHA TÉCNICA -->
+  <section class="s" id="ficha-tecnica">
+    <div class="wrap tech">
+      <div class="shead" style="grid-column:1/-1;margin-bottom:28px"><span class="k" data-rv-k>Ficha técnica</span></div>
+      <dl data-rv>
+        <div><dt>Incorporação</dt><dd>Aurora Incorporações</dd></div>
+        <div><dt>Construção</dt><dd>Base Forte Engenharia</dd></div>
+        <div><dt>Arquitetura</dt><dd>Estúdio Linha Arquitetos</dd></div>
+        <div><dt>Paisagismo</dt><dd>Jardim Vivo</dd></div>
+        <div><dt>Interiores das áreas comuns</dt><dd>Casa Nove Interiores</dd></div>
+        <div><dt>Terreno</dt><dd>2.150 m²</dd></div>
+        <div><dt>Pavimentos</dt><dd>2 subsolos, térreo, lazer, 20 tipos e cobertura</dd></div>
+        <div><dt>Vagas</dt><dd>2 a 4 por unidade, com ponto de recarga</dd></div>
+        <div><dt>Registro</dt><dd>R.1 da matrícula nº 00.000, 1º Registro de Imóveis</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fwm" id="fwm" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">V</span><span style="--i:3">I</span><span style="--i:4">U</span><span style="--i:5">M</span><span class="it" style="--i:6">.</span></p>
+    <div class="legal">
+      <p>O Edifício Nivium é um empreendimento fictício, criado pela Nivium como vitrine para incorporadoras. Aurora Incorporações e as demais empresas citadas são marcas fictícias. Imóvel, valores, disponibilidade, registro e endereço ilustrativos, sem valor de oferta. Imagens meramente ilustrativas. · <a href="../privacidade.html">Privacidade</a></p>
+      <a class="niv" href="../index.html#projetos"><img src="../src/logo/light-crop.png" alt="" width="671" height="360">Uma vitrine Nivium para incorporadoras</a>
+    </div>
+  </div>
+</footer>
+
+<!-- APARTAMENTO -->
+<div class="apt" id="apt" role="dialog" aria-modal="true" aria-labelledby="aptT" hidden data-lenis-prevent>
+  <div class="apt-media">
+    <div class="ph" id="aptPh"></div>
+    <div class="rooms" role="tablist" aria-label="Ambientes" id="aptRooms"></div>
+  </div>
+  <div class="apt-info" id="aptInfo">
+    <div class="apt-top" style="--i:0">
+      <button class="back" type="button" id="aptClose"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Voltar à fachada</button>
+      <div class="lift" aria-label="Trocar de andar" role="group">
+        <button type="button" id="aUp" aria-label="Andar acima"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+        <span class="disp" id="aDisp" aria-live="polite"><span>14</span></span>
+        <button type="button" id="aDn" aria-label="Andar abaixo"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+      </div>
+    </div>
+    <div style="--i:1">
+      <span class="k" id="aptK">14º andar</span>
+      <h2 id="aptT">Apto 1401</h2>
+    </div>
+    <div class="unitsw" id="aptUnits" style="--i:2"></div>
+    <span class="status" id="aptStatus" style="--i:3"></span>
+    <dl class="specs" id="aptSpecs" style="--i:4"></dl>
+    <figure class="plan" id="aptPlan" style="--i:5"></figure>
+    <div class="price" id="aptPrice" style="--i:6"></div>
+    <div class="acts" id="aptActs" style="--i:7"></div>
+    <p class="note" style="--i:8">Decorado com móveis que não acompanham o imóvel. Valores e disponibilidade ilustrativos.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none), (max-width: 860px)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const IMG = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+  const BRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  /* ---------- rolagem suave ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: .1, wheelMultiplier: 1 });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  }
+  const goTo = (target, opts = {}) => { const t = typeof target === 'string' ? $(target) : target; if (!t) return; lenis ? lenis.scrollTo(t, { offset: opts.offset ?? -20, immediate: opts.immediate }) : t.scrollIntoView({ behavior: reduce || opts.immediate ? 'auto' : 'smooth' }); };
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2 || !$(id)) return; e.preventDefault(); goTo(id); }));
+
+  /* ---------- perspectiva da fachada (coordenadas da foto, 462 × 432) ----------
+     As lajes descem para a direita no alto e ficam quase retas perto do chão
+     (foto tirada de baixo). Inclinação medida na própria imagem. */
+  const TOP = 57, BOT = 347, ROWS = 22, H = (BOT - TOP) / ROWS, XR = 234;
+  const slope = y => .0014 * (358 - y);
+  const LY = (k, x) => { const y = TOP + k * H; return y + slope(y) * (x - XR); };   // linha da laje k (0 = topo) no ponto x
+  const TX0 = 191, TX1 = 318;                       // bordas da torre
+  const U1 = [231, 267], U2 = [271, 303];          // colunas de varandas: final 01 e final 02
+  const quad = (k0, k1, xa, xb, pt = 0, pb = 0) => [[xa, LY(k0, xa) + pt], [xb, LY(k0, xb) + pt], [xb, LY(k1, xb) - pb], [xa, LY(k1, xa) - pb]];
+  const pts = q => q.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+  // a quina esquerda da coroa recua no alto (as verticais convergem): a faixa segue o contorno
+  const xLeft = y => y < 90 ? Math.min(205, TX0 + (90 - y) / 3) : TX0;
+  const quadT = (k0, k1) => { const a = xLeft(LY(k0, 200)), b = xLeft(LY(k1, 200)); return [[a, LY(k0, a)], [TX1, LY(k0, TX1)], [TX1, LY(k1, TX1)], [b, LY(k1, b)]]; };
+
+  /* ---------- tipologias ---------- */
+  const TYPES = {
+    A: { nome: 'Nascente', area: 142, quartos: '3 suítes', vagas: 3, sol: 'Sol da manhã', base: 1420000, step: 18000,
+      resumo: 'Living de 42 m² com varanda gourmet de ponta a ponta, três suítes e cozinha fechada com copa.',
+      rooms: [
+        ['living', 'Living e jantar', '1600210492486-724fe5c67fb0', 'Living amplo com sofá de couro'],
+        ['cozinha', 'Cozinha', '1600585152220-90363fe7e115', 'Cozinha com ilha central e banquetas'],
+        ['suite', 'Suíte master', '1644057501622-dfa7dd26dbfb', 'Suíte master com cama e poltrona'],
+        ['banho', 'Banho master', '1600566752355-35792bedcfea', 'Banheiro com banheira e janela horizontal'],
+      ],
+      plan: { vb: [120, 80], walls: [[0, 0, 120, 80]], rooms: [
+        [0, 0, 44, 30, 'Suíte master', 'suite'], [44, 0, 18, 30, 'Banho', 'banho'], [62, 0, 29, 30, 'Suíte 2'], [91, 0, 29, 30, 'Suíte 3'],
+        [0, 30, 70, 36, 'Living e jantar', 'living'], [70, 30, 26, 24, 'Cozinha', 'cozinha'], [96, 30, 24, 24, 'Serviço'],
+        [70, 54, 50, 26, 'Hall e lavabo'], [0, 66, 70, 14, 'Varanda gourmet'],
+      ] } },
+    B: { nome: 'Poente', area: 118, quartos: '2 suítes + escritório', vagas: 2, sol: 'Sol da tarde', base: 1160000, step: 14000,
+      resumo: 'Planta compacta e bem resolvida: duas suítes, um escritório com porta e living aberto para o pôr do sol.',
+      rooms: [
+        ['living', 'Living', '1505691938895-1758d7feb511', 'Sala aconchegante com sofá e janelas'],
+        ['jantar', 'Jantar', '1657524398377-567034729507', 'Sala de jantar com mesa e cadeiras'],
+        ['suite', 'Suíte master', '1600607687644-c7171b42498f', 'Suíte com cama e janelas amplas'],
+        ['escritorio', 'Escritório', '1698864551603-0f7aefaebeb4', 'Canto de leitura com duas cadeiras'],
+      ],
+      plan: { vb: [110, 74], walls: [[0, 0, 110, 74]], rooms: [
+        [0, 0, 40, 28, 'Suíte master', 'suite'], [40, 0, 30, 28, 'Suíte 2'], [70, 0, 40, 28, 'Escritório', 'escritorio'],
+        [0, 28, 60, 34, 'Living', 'living'], [60, 28, 26, 34, 'Jantar', 'jantar'], [86, 28, 24, 34, 'Cozinha'],
+        [0, 62, 86, 12, 'Varanda'], [86, 62, 24, 12, 'Serviço'],
+      ] } },
+    C: { nome: 'Cobertura duplex', area: 286, quartos: '3 suítes + mezanino', vagas: 4, sol: 'Vista 360°', base: 3900000, step: 0,
+      resumo: 'Os dois últimos andares numa única unidade: living com pé-direito duplo, lareira e terraço com piscina privativa.',
+      rooms: [
+        ['living', 'Living com vista', '1560448204-e02f11c3d0e2', 'Sala clara com sofás e janelas panorâmicas'],
+        ['lareira', 'Estar com lareira', '1776935359455-94263068537c', 'Lareira moderna na sala de estar'],
+        ['mezanino', 'Mezanino', '1505873242700-f289a29e1e0f', 'Salão em pé-direito duplo com mezanino'],
+        ['piscina', 'Piscina privativa', '1571896349842-33c89424de2d', 'Piscina iluminada à noite com lounge'],
+      ],
+      plan: { vb: [204, 88], walls: [[0, 8, 96, 88], [108, 8, 204, 88]], labels: [[0, 4, 'PISO INFERIOR · 21º'], [108, 4, 'PISO SUPERIOR · 22º']], rooms: [
+        [0, 8, 58, 46, 'Living com vista', 'living'], [58, 8, 38, 28, 'Estar e lareira', 'lareira'], [58, 36, 38, 18, 'Cozinha'],
+        [0, 54, 44, 34, 'Suíte master'], [44, 54, 52, 34, 'Suítes 2 e 3'],
+        [108, 8, 64, 46, 'Terraço e piscina', 'piscina'], [172, 8, 32, 46, 'Gourmet'],
+        [108, 54, 52, 34, 'Mezanino', 'mezanino'], [160, 54, 44, 34, 'Estúdio'],
+      ] } },
+  };
+
+  /* ---------- unidades (status ilustrativo) ---------- */
+  const MAP = { 1: 'dv', 2: 'vd', 3: 'dd', 4: 'vd', 5: 'dr', 6: 'vv', 7: 'dd', 8: 'vd', 9: 'rv', 10: 'dd', 11: 'vv', 12: 'dv', 13: 'vd', 14: 'dv', 15: 'vr', 16: 'vv', 17: 'dv', 18: 'vv', 19: 'rd', 20: 'vv' };
+  const ST = { d: 'Disponível', r: 'Reservado', v: 'Vendido' };
+  const FLOORS = [];
+  for (let n = 1; n <= 20; n++) {
+    const k = ROWS - n;
+    FLOORS.push({ n, label: `${n}º andar`, k0: k, k1: k + 1, units: [
+      { id: `${n}01`, t: 'A', s: MAP[n][0], x: U1 },
+      { id: `${n}02`, t: 'B', s: MAP[n][1], x: U2 },
+    ] });
+  }
+  FLOORS.push({ n: 21, label: 'Cobertura', k0: 0, k1: 2, units: [{ id: '2101', t: 'C', s: 'r', x: [U1[0], U2[1]] }] });
+  FLOORS.forEach(f => f.units.forEach(u => { const T = TYPES[u.t]; u.floor = f; u.price = T.base + (f.n - 1) * T.step; }));
+  const UNITS = FLOORS.flatMap(f => f.units);
+  const altura = f => Math.round(f.n * 3.06 + 4.6);
+  const vista = f => f.n >= 21 ? 'Aberta, 360° sobre o vale' : f.n >= 15 ? 'Aberta para a serra' : f.n >= 7 ? 'Sobre os telhados do bairro' : 'Para as copas do jardim';
+  const aptName = u => u.t === 'C' ? 'Cobertura' : `Apto ${u.id}`;
+  const count = s => UNITS.filter(u => u.s === s).length;
+  $('#cD').dataset.to = count('d'); $('#cR').dataset.to = count('r'); $('#cV').dataset.to = count('v');
+
+  /* ---------- desenha a fachada ---------- */
+  const ov = $('#ov'), bandsG = $('#bands'), lightsG = $('#lights'), holeP = $('#holeP'), edgeP = $('#edgeP');
+  FLOORS.forEach((f, i) => {
+    const g = el('g', { class: 'fl', tabindex: '0', role: 'button', 'data-i': i, 'data-cursor': f.n >= 21 ? 'Entrar na cobertura' : `Entrar · ${f.n}º andar`,
+      'aria-label': `${f.label}: ` + f.units.map(u => `${aptName(u)} ${ST[u.s].toLowerCase()}`).join(', ') }, bandsG);
+    el('polygon', { class: 'hit', points: pts(quad(f.k0, f.k1, TX0 - 6, TX1 + 6)) }, g);
+    f.units.forEach((u, k) => {
+      el('polygon', { class: `u ${u.s}`, 'data-k': k, points: pts(quad(f.k0, f.k1, u.x[0], u.x[1], .9, .9)) }, g);
+      u.light = el('polygon', { class: `light t${u.t}`, points: pts(quad(f.k0, f.k1, u.x[0] + 1.2, u.x[1] - 1.2, 3.4, 2.6)) }, lightsG);
+    });
+  });
+  const bandEls = $$('.fl', bandsG);
+
+  // estrelas no céu (fora da torre)
+  const starsG = $('#stars');
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let s = 0; s < 46; s++) {
+    const left = rnd() < .45, x = left ? 6 + rnd() * 150 : 330 + rnd() * 126, y = 6 + Math.pow(rnd(), 1.4) * 170;
+    el('circle', { class: 'star', cx: x.toFixed(1), cy: y.toFixed(1), r: (.25 + rnd() * .55).toFixed(2), style: `--d:${(2 + rnd() * 4).toFixed(1)}s;--dl:${(-rnd() * 5).toFixed(1)}s` }, starsG);
+  }
+
+  // régua de altura, ao lado da torre
+  const ruler = $('#ruler'), RX = 328;
+  el('line', { class: 'axis', x1: RX, x2: RX, y1: LY(0, TX1), y2: LY(ROWS, TX1) + 22 }, ruler);
+  const groundY = LY(ROWS, TX1) + 22;
+  const tick = (y, big, label, i) => {
+    const g = el('g', { class: 'tk' + (big ? ' big' : ''), style: `--i:${i}` }, ruler);
+    el('line', { x1: RX - (big ? 4 : 2), x2: RX, y1: y, y2: y }, g);
+    if (label) { const t = el('text', { x: RX + 3, y: y + 1.3 }, g); t.textContent = label; }
+  };
+  tick(groundY, true, '0 m', 0);
+  for (let n = 1; n <= 20; n++) { const y = LY(ROWS - n + 1, TX1); tick(y, n % 5 === 0, n % 5 === 0 ? `${Math.round(n * 3.06 + 4.6)} m` : '', n); }
+  tick(LY(0, TX1), true, '71 m', 22);
+
+  // cotas no céu, apontando o que há no prédio
+  const CO = [
+    { a: [250, 44], l: [356, 60], side: 'r', t: 'Rooftop', d: 'Piscina de borda e mirante' },
+    { a: [298, 74], l: [356, 104], side: 'r', t: 'Cobertura duplex', d: '286 m² com piscina privativa' },
+    { a: [286, 360], l: [356, 356], side: 'r', t: 'Térreo', d: 'Hall com pé-direito duplo' },
+    { a: [120, 352], l: [96, 262], side: 'l', t: 'Pavimento de lazer', d: 'Piscina entre palmeiras' },
+  ];
+  const coG = $('#callouts'), coHtml = $('#coHtml');
+  CO.forEach((c, i) => {
+    const g = el('g', { class: 'cq' }, coG);
+    const ex = c.side === 'r' ? c.l[0] - 4 : c.l[0] + 4, mx = c.a[0] + (ex - c.a[0]) * .45;
+    el('polyline', { class: 'cl', pathLength: 1, points: `${c.a[0]},${c.a[1]} ${mx},${c.l[1]} ${ex},${c.l[1]}` }, g);
+    el('circle', { class: 'cd', cx: c.a[0], cy: c.a[1], r: 1.4 }, g);
+    const d = document.createElement('div');
+    d.className = 'co ' + c.side;
+    d.style.left = (c.l[0] / 462 * 100) + '%'; d.style.top = `calc(${c.l[1] / 432 * 100}% - 18px)`;
+    d.innerHTML = `<b>${c.t}</b><span>${c.d}</span>`;
+    coHtml.appendChild(d);
+    c.g = g; c.d = d;
+  });
+
+  /* ---------- foco num andar ---------- */
+  const ficha = $('#ficha'), tower = $('#tower'), hero = $('.hero');
+  let cur = -1, curUnit = -1;
+  // anima a faixa de um andar para outro (interpolação dos quatro cantos)
+  const tw = { from: null, to: null, t0: 0, raf: 0 };
+  const flat = q => q.flat();
+  function moveHole(q) {
+    const target = flat(q);
+    if (!tw.to || reduce) { tw.to = target; apply(target); return; }
+    tw.from = tw.now || tw.to; tw.to = target; tw.t0 = performance.now();
+    cancelAnimationFrame(tw.raf);
+    const step = now => {
+      const p = Math.min(1, Math.max(0, (now - tw.t0) / 380)), e = easeOut(p);
+      tw.now = tw.from.map((v, j) => v + (tw.to[j] - v) * e); apply(tw.now);
+      if (p < 1) tw.raf = requestAnimationFrame(step);
+    };
+    tw.raf = requestAnimationFrame(step);
+  }
+  function apply(a) {
+    const P = `${a[0]},${a[1]} ${a[2]},${a[3]} ${a[4]},${a[5]} ${a[6]},${a[7]}`;
+    holeP.setAttribute('points', P); edgeP.setAttribute('points', P);
+    const yl = (a[1] + a[7]) / 2, yr = (a[3] + a[5]) / 2;
+    $('#lvlL').setAttribute('x1', a[0] - 16); $('#lvlL').setAttribute('x2', a[0] - 2);
+    $('#lvlL').setAttribute('y1', yl); $('#lvlL').setAttribute('y2', yl);
+    $('#lvlM').setAttribute('d', `M${RX} ${yr}l3 -2.2v4.4z`);
+    $('#lvlN').setAttribute('x', RX + 5); $('#lvlN').setAttribute('y', yr + 5);
+    $('#lvlS').setAttribute('x', RX + 5.4); $('#lvlS').setAttribute('y', yr + 10.5);
+  }
+  const fichaHTML = f => `<div class="fk"><span>${f.n >= 21 ? '21º e 22º · duplex' : 'a ' + altura(f) + ' m do chão'}</span><b>${f.n >= 21 ? 'Cobertura' : f.n + 'º andar'}</b></div>` +
+    f.units.map((u, k) => `<div class="row ${u.s}" data-k="${k}"><i class="dot ${u.s}"></i><strong>${aptName(u)}</strong><small>${TYPES[u.t].nome} · ${TYPES[u.t].area} m²</small><em>${u.s === 'v' ? 'Vendido' : u.s === 'r' ? 'Reservado' : BRL(u.price)}</em></div>`).join('') +
+    `<p class="hint">${touch.matches ? 'Toque numa unidade para entrar' : 'Clique para entrar no apartamento'}</p>`;
+  function focusFloor(i, unit = -1) {
+    if (i < 0) { cur = -1; ov.classList.remove('focus'); tower.classList.remove('focus'); ficha.classList.remove('on'); bandEls.forEach(b => b.classList.remove('cur')); return; }
+    const f = FLOORS[i];
+    if (i !== cur) {
+      cur = i;
+      bandEls.forEach((b, k) => b.classList.toggle('cur', k === i));
+      moveHole(quadT(f.k0, f.k1));
+      $('#lvlN').textContent = f.n >= 21 ? 'C' : f.n; $('#lvlS').textContent = f.n >= 21 ? 'COBERTURA' : `${altura(f)} M`;
+      ficha.innerHTML = fichaHTML(f);
+      ficha.style.top = Math.min(80, Math.max(26, (LY(f.k0, TX0) + LY(f.k1, TX0)) / 2 / 432 * 100)) + '%';
+      renderPick(f);
+      hero.classList.add('used');
+    }
+    ov.classList.add('focus'); tower.classList.add('focus'); ficha.classList.add('on');
+    markUnit(unit);
+  }
+  function markUnit(k) {
+    curUnit = k;
+    if (cur < 0) return;
+    $$('.u', bandEls[cur]).forEach(r => r.classList.toggle('hov', +r.dataset.k === k));
+    $$('.row', ficha).forEach(r => r.classList.toggle('hov', +r.dataset.k === k));
+  }
+  const unitAt = (f, x) => f.units.findIndex(u => x >= u.x[0] - 3 && x <= u.x[1] + 3);
+  const svgX = e => { const p = ov.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(ov.getScreenCTM().inverse()).x; };
+
+  bandEls.forEach((b, i) => {
+    b.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; focusFloor(i, unitAt(FLOORS[i], svgX(e))); });
+    b.addEventListener('focus', () => focusFloor(i));
+    b.addEventListener('click', e => {
+      if (touch.matches) { focusFloor(i); return; }
+      const k = unitAt(FLOORS[i], svgX(e));
+      openApt(i, k < 0 ? 0 : k);
+    });
+    b.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openApt(i, 0); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const j = i + (e.key === 'ArrowUp' ? 1 : -1); if (bandEls[j]) bandEls[j].focus(); }
+    });
+  });
+  bandsG.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !aptOpen) focusFloor(-1); });
+  ov.addEventListener('focusout', e => { if (!bandsG.contains(e.relatedTarget) && !aptOpen && !touch.matches) focusFloor(-1); });
+
+  /* painel do andar no toque */
+  const pickU = $('#pickU');
+  function renderPick(f) {
+    $('#pickK').textContent = f.n >= 21 ? '21º e 22º andares' : `a ${altura(f)} m do chão`;
+    $('#pickN').textContent = f.n >= 21 ? 'Cobertura' : `${f.n}º andar`;
+    pickU.innerHTML = f.units.map((u, k) => `<button type="button" class="${u.s}" data-k="${k}" style="--i:${k}"><i class="dot ${u.s}"></i><strong>${aptName(u)}</strong><small>${TYPES[u.t].nome} · ${TYPES[u.t].area} m² · ver por dentro</small><em>${u.s === 'd' ? BRL(u.price) : ST[u.s]}</em></button>`).join('');
+  }
+  pickU.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b && cur >= 0) openApt(cur, +b.dataset.k); });
+  const stepPick = d => { const j = (cur < 0 ? 9 : cur) + d; if (FLOORS[j]) focusFloor(j); };
+  $('#pUp').addEventListener('click', () => stepPick(1));
+  $('#pDn').addEventListener('click', () => stepPick(-1));
+
+  /* ---------- entrada da fachada: o prédio sobe, a régua aparece, a linha de nível acende as janelas ---------- */
+  const scene = $('#scene');
+  function lightAll() { UNITS.forEach(u => u.light.classList.toggle('on', u.s === 'd')); }
+  function sweepUp() {
+    const sw = $('#sweep');
+    if (reduce) { lightAll(); return; }
+    sw.classList.add('run');
+    const t0 = performance.now(), dur = 2300, lit = new Set();
+    const step = now => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), k = ROWS - easeOut(p) * ROWS;     // de baixo (22) para cima (0)
+      const xs = [TX0, (TX0 + TX1) / 2, TX1];
+      sw.setAttribute('points', xs.map(x => `${x},${LY(k, x)}`).join(' '));
+      FLOORS.forEach(f => { if (!lit.has(f) && k <= f.k0 + .2) { lit.add(f); f.units.forEach(u => { if (u.s === 'd') u.light.classList.add('on'); }); } });
+      if (p < 1) requestAnimationFrame(step); else { sw.classList.remove('run'); lightAll(); }
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { sw.classList.remove('run'); lightAll(); }, dur + 150);
+  }
+  function countUp(elm, dur = 1500) {
+    const to = +(elm.dataset.to ?? elm.dataset.count); if (reduce) { elm.textContent = to; return; }
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / dur)); elm.textContent = Math.round(to * easeOut(p)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    setTimeout(() => { elm.textContent = to; }, dur + 120);   // garante o número final mesmo se a aba estiver em segundo plano
+  }
+  function intro() {
+    hero.classList.add('go');
+    $('h1[data-split]').classList.add('in');
+    setTimeout(() => scene.classList.add('built'), reduce ? 0 : 2100);
+    setTimeout(sweepUp, reduce ? 0 : 1300);
+    setTimeout(() => $$('.legend b').forEach(b => countUp(b, 1800)), reduce ? 0 : 900);
+    CO.forEach((c, i) => setTimeout(() => { c.g.classList.add('on'); c.d.classList.add('on'); }, reduce ? 0 : 2600 + i * 260));
+  }
+
+  /* ---------- "NIVIUM" gigante atrás da torre: ocupa a largura da fachada ---------- */
+  const giant = $('#giant'), stage = $('#stage');
+  let mx = 0, my = 0, sy = 0;
+  function parallax() {
+    giant.style.transform = `translate3d(${(-mx * 22).toFixed(1)}px, ${(-my * 10 + sy * .35).toFixed(1)}px, 0)`;
+    starsG.style.transform = `translate(${(-mx * 4).toFixed(2)}px, ${(-my * 3).toFixed(2)}px)`;
+  }
+  if (fine && !reduce) hero.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; parallax(); });
+
+  /* ---------- planta em SVG ---------- */
+  function planSVG(T, sel) {
+    const p = T.plan, [w, h] = p.vb, tot = p.rooms.reduce((a, r) => a + r[2] * r[3], 0);
+    let s = `<svg viewBox="-2 -2 ${w + 4} ${h + 4}" role="img" aria-label="Planta ${T.nome}, ${T.area} m²">`;
+    (p.labels || []).forEach(([x, y, t]) => { s += `<text class="lbl" x="${x}" y="${y}">${t}</text>`; });
+    p.rooms.forEach(([x, y, rw, rh, name, key], i) => {
+      const area = Math.round(rw * rh * T.area / tot);
+      s += `<g class="room${key ? ' ph' : ''}${key && key === sel ? ' sel' : ''}" style="--i:${i}"${key ? ` data-room="${key}" data-cursor="Ver ${name.toLowerCase()}" tabindex="0" role="button" aria-label="Ver ${name}"` : ''}><rect pathLength="1" x="${x}" y="${y}" width="${rw}" height="${rh}"/><text x="${x + 2.4}" y="${y + 5}">${name}</text><text x="${x + 2.4}" y="${y + 9}" style="fill:rgba(235,230,220,.4)">${area} m²</text></g>`;
+    });
+    p.walls.forEach(([x0, y0, x1, y1]) => { s += `<rect class="wall" pathLength="1" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/>`; });
+    return s + '</svg>';
+  }
+  const drawPlan = fig => { if (reduce) return; fig.classList.remove('draw'); void fig.offsetWidth; fig.classList.add('draw'); };
+
+  /* ---------- apartamento ---------- */
+  const apt = $('#apt'), aptPh = $('#aptPh');
+  let aptOpen = false, aI = 0, aK = 0, room = '', lastFocus = null, busy = false;
+
+  function setRoom(key) {
+    const T = TYPES[FLOORS[aI].units[aK].t];
+    const r = T.rooms.find(x => x[0] === key) || T.rooms[0];
+    room = r[0];
+    aptPh.dataset.want = r[2];
+    const img = new Image();
+    img.alt = r[3]; img.decoding = 'async'; img.className = 'out';
+    img.src = IMG(r[2]);
+    const show = () => {
+      if (aptPh.dataset.want !== r[2]) return;
+      const old = $$('img', aptPh);
+      aptPh.appendChild(img);
+      void img.offsetWidth;
+      img.classList.remove('out');
+      old.forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 950); });
+    };
+    img.complete ? show() : (img.onload = show, img.onerror = show);
+    $$('#aptRooms button').forEach(b => b.setAttribute('aria-selected', b.dataset.room === room));
+    $$('#aptPlan .room').forEach(g => g.classList.toggle('sel', g.dataset.room === room));
+  }
+
+  let lastN = null;
+  function fillApt() {
+    const f = FLOORS[aI], u = f.units[aK], T = TYPES[u.t];
+    const d = $('#aDisp'), label = f.n >= 21 ? 'C' : f.n;
+    if (lastN !== null && lastN !== f.n) { d.classList.remove('up', 'dn'); void d.offsetWidth; d.classList.add(f.n > lastN ? 'up' : 'dn'); }
+    d.innerHTML = `<span>${label}</span>`; lastN = f.n;
+    $('#aUp').disabled = aI >= FLOORS.length - 1; $('#aDn').disabled = aI <= 0;
+    $('#aptK').textContent = f.n >= 21 ? '21º e 22º andares · duplex' : `${f.n}º andar · a ${altura(f)} m do chão`;
+    $('#aptT').innerHTML = u.t === 'C' ? 'Cobertura <span class="it">duplex</span>' : `${aptName(u)} <span class="it">${T.nome}</span>`;
+    const uw = $('#aptUnits');
+    uw.hidden = f.units.length < 2;
+    uw.innerHTML = f.units.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${k === aK}"><span><i class="dot ${x.s}" style="display:inline-block;margin-right:8px"></i>Final ${x.id.slice(-2)}</span><em>${TYPES[x.t].area} m² · ${ST[x.s]}</em></button>`).join('');
+    const st = $('#aptStatus'); st.className = 'status ' + u.s;
+    st.innerHTML = `<i class="dot ${u.s}"></i>${ST[u.s]}${u.s === 'r' ? ' · entre na fila de espera' : ''}`;
+    $('#aptSpecs').innerHTML = [['Área privativa', T.area + ' m²'], ['Quartos', T.quartos], ['Vagas', T.vagas], ['Sol', T.sol], ['Vista', vista(f)], ['Altura do piso', f.n >= 21 ? '68 a 71 m' : altura(f) + ' m']]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    if (!T.rooms.find(r => r[0] === room)) room = T.rooms[0][0];
+    const plan = $('#aptPlan');
+    plan.innerHTML = planSVG(T, room) + '<figcaption>Planta ilustrativa. Toque nos ambientes destacados.</figcaption>';
+    drawPlan(plan);
+    $('#aptPrice').innerHTML = u.s === 'v'
+      ? `<span>Unidade vendida</span><strong>Vendido</strong><small>Veja outras unidades ${TYPES[u.t].nome} disponíveis na fachada.</small>`
+      : `<span>Valor de tabela</span><strong>${BRL(u.price)}</strong><small>Sinal a partir de ${BRL(Math.round(u.price * .1))} · 24 mensais de ${BRL(Math.round(u.price * .2 / 24))}</small>`;
+    $('#aptActs').innerHTML = u.s === 'v'
+      ? `<button class="btn ghost" type="button" data-near><span data-t="Ver a unidade disponível mais próxima">Ver a unidade disponível mais próxima</span></button>`
+      : `<a class="btn luz" href="#visita" data-visit="${u.id}"><span data-t="${u.s === 'r' ? 'Entrar na fila de espera' : 'Agendar visita a este apartamento'}">${u.s === 'r' ? 'Entrar na fila de espera' : 'Agendar visita a este apartamento'}</span></a>`;
+    $('#aptRooms').innerHTML = T.rooms.map(r => `<button type="button" role="tab" data-room="${r[0]}" aria-selected="false">${r[1]}</button>`).join('');
+    setRoom(room);
+    try { history.replaceState(null, '', location.pathname + location.search + '#apto-' + u.id); } catch (_) {}
+  }
+
+  // retângulo do andar na tela, com o prédio sem zoom
+  function bandRect(i) {
+    const z = stage.classList.contains('zoom');
+    if (z) { stage.style.transition = 'none'; stage.classList.remove('zoom'); }
+    const R = stage.getBoundingClientRect();
+    if (z) { stage.classList.add('zoom'); void stage.offsetWidth; stage.style.transition = ''; }
+    const f = FLOORS[i], q = quad(f.k0, f.k1, TX0, TX1), sx = R.width / 462, sy2 = R.height / 432;
+    const ys = q.map(p => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    return { x: R.left + TX0 * sx, y: R.top + y0 * sy2, w: (TX1 - TX0) * sx, h: (y1 - y0) * sy2 };
+  }
+  const inset = r => `inset(${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px)`;
+  function aimStage(i) {
+    const f = FLOORS[i], yc = (LY(f.k0, 255) + LY(f.k1, 255)) / 2;
+    stage.style.transformOrigin = `${255 / 462 * 100}% ${yc / 432 * 100}%`;
+    const b = bandRect(i);
+    stage.style.setProperty('--z', Math.min(9, Math.max(3, innerWidth / b.w * .9)).toFixed(2));
+  }
+
+  function openApt(i, k) {
+    if (busy) return;
+    lastFocus = document.activeElement;
+    aI = i; aK = Math.min(k, FLOORS[i].units.length - 1); room = ''; lastN = null;
+    focusFloor(i, aK);
+    const tr = tower.getBoundingClientRect();
+    if (tr.top < -innerHeight * .4 || tr.top > innerHeight * .6) { if (lenis) lenis.scrollTo(tower, { immediate: true }); else scrollTo({ top: scrollY + tr.top, behavior: 'instant' }); }
+    fillApt();
+    aptOpen = true; busy = true;
+    document.documentElement.classList.add('lock'); if (lenis) lenis.stop();
+    cbub.classList.remove('on');
+    apt.classList.remove('show', 'out'); void apt.offsetWidth; apt.classList.add('show');
+    if (reduce) { apt.hidden = false; apt.style.clipPath = 'none'; busy = false; $('#aptClose').focus({ preventScroll: true }); return; }
+    aimStage(i);
+    const b = bandRect(i);
+    apt.classList.remove('anim'); apt.style.clipPath = inset(b); apt.hidden = false;
+    void apt.offsetWidth;
+    stage.classList.add('zoom');
+    setTimeout(() => { apt.classList.add('anim'); apt.style.clipPath = 'inset(0px 0px 0px 0px)'; }, 380);
+    setTimeout(() => { busy = false; apt.style.clipPath = 'none'; $('#aptClose').focus({ preventScroll: true }); }, 1400);
+  }
+
+  function closeApt(then) {
+    if (!aptOpen || busy) return;
+    busy = true;
+    const done = () => {
+      apt.hidden = true; apt.classList.remove('anim', 'show', 'out'); apt.style.clipPath = '';
+      aptOpen = false; busy = false;
+      document.documentElement.classList.remove('lock'); if (lenis) lenis.start();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+      if (then) then(); else (bandEls[aI] || lastFocus || document.body).focus({ preventScroll: true });
+      if (touch.matches) focusFloor(aI);
+    };
+    if (reduce) { stage.classList.remove('zoom'); done(); return; }
+    aimStage(aI);
+    const b = bandRect(aI);
+    // a tela do apartamento encolhe até a faixa do andar e se dissolve enquanto o prédio sai do zoom,
+    // tudo ao mesmo tempo: assim nada fica parado na tela esperando o fim
+    apt.classList.remove('anim'); apt.style.clipPath = 'inset(0px 0px 0px 0px)'; void apt.offsetWidth;
+    apt.classList.add('out'); apt.style.clipPath = inset(b);
+    stage.classList.remove('zoom');
+    setTimeout(done, 1100);
+  }
+
+  $('#aptClose').addEventListener('click', () => closeApt());
+  addEventListener('keydown', e => {
+    if (!aptOpen) return;
+    if (e.key === 'Escape') closeApt();
+    if (e.key === 'Tab') {
+      const f = $$('button:not([disabled]), a[href], [tabindex="0"]', apt).filter(x => x.getClientRects().length);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  const moveFloor = d => {
+    const j = aI + d; if (!FLOORS[j]) return;
+    const want = FLOORS[aI].units[aK].t;
+    aI = j; const k = FLOORS[j].units.findIndex(u => u.t === want); aK = k < 0 ? 0 : k;
+    focusFloor(aI, aK); fillApt();
+  };
+  $('#aUp').addEventListener('click', () => moveFloor(1));
+  $('#aDn').addEventListener('click', () => moveFloor(-1));
+  $('#aptUnits').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; aK = +b.dataset.k; focusFloor(aI, aK); fillApt(); });
+  $('#aptRooms').addEventListener('click', e => { const b = e.target.closest('button[data-room]'); if (b) setRoom(b.dataset.room); });
+  const planPick = e => { const g = e.target.closest('.room.ph'); if (g) setRoom(g.dataset.room); };
+  $('#aptPlan').addEventListener('click', planPick);
+  $('#aptPlan').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); planPick(e); } });
+  $('#aptActs').addEventListener('click', e => {
+    const v = e.target.closest('[data-visit]');
+    if (v) { e.preventDefault(); const id = v.dataset.visit; closeApt(() => { $('#fUn').value = id; goTo('#visita'); setTimeout(() => $('#fNome').focus({ preventScroll: true }), reduce ? 0 : 1200); }); }
+    if (e.target.closest('[data-near]')) {
+      const t = FLOORS[aI].units[aK].t;
+      const near = UNITS.filter(u => u.t === t && u.s === 'd').sort((a, b) => Math.abs(a.floor.n - FLOORS[aI].n) - Math.abs(b.floor.n - FLOORS[aI].n))[0];
+      if (near) { aI = FLOORS.indexOf(near.floor); aK = near.floor.units.indexOf(near); focusFloor(aI, aK); fillApt(); }
+    }
+  });
+
+  /* ---------- plantas ---------- */
+  let pType = 'A';
+  const ptabs = $('#ptabs');
+  ptabs.innerHTML = Object.entries(TYPES).map(([k, T]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === pType}">${T.nome} · ${T.area} m²</button>`).join('');
+  function renderPlanta(anim) {
+    const T = TYPES[pType];
+    $$('button', ptabs).forEach(b => b.setAttribute('aria-selected', b.dataset.t === pType));
+    const fig = $('#pplan');
+    fig.innerHTML = planSVG(T, '') + '<figcaption>Planta ilustrativa, fora de escala. Ambientes destacados têm foto do decorado.</figcaption>';
+    if (anim) drawPlan(fig);
+    const av = UNITS.filter(u => u.t === pType && u.s === 'd');
+    $('#pinfo').innerHTML = `<h3 style="--i:0">${T.nome} <span class="it">${T.area} m²</span></h3><p style="--i:1">${T.resumo}</p>
+      <dl class="specs" style="--i:2"><div><dt>Quartos</dt><dd>${T.quartos}</dd></div><div><dt>Vagas</dt><dd>${T.vagas}</dd></div><div><dt>Sol</dt><dd>${T.sol}</dd></div><div><dt>A partir de</dt><dd>${BRL(T.base)}</dd></div></dl>
+      <p class="avail" style="--i:3"><i class="dot ${av.length ? 'd' : 'r'}"></i>${av.length ? `${av.length} ${av.length > 1 ? 'unidades disponíveis' : 'unidade disponível'}` : 'Sem unidades disponíveis no momento'}</p>
+      <button class="btn luz" type="button" data-show style="--i:4"><span data-t="Ver na fachada">Ver na fachada</span></button>`;
+  }
+  ptabs.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b && b.dataset.t !== pType) { pType = b.dataset.t; renderPlanta(true); } });
+  $('#pplan').addEventListener('click', e => {
+    const g = e.target.closest('.room.ph'); if (!g) return;
+    const u = UNITS.find(x => x.t === pType && x.s === 'd') || UNITS.find(x => x.t === pType);
+    goTo(hero, { immediate: true, offset: 0 });
+    setTimeout(() => { openApt(FLOORS.indexOf(u.floor), u.floor.units.indexOf(u)); setRoom(g.dataset.room); }, 60);
+  });
+  $('#pinfo').addEventListener('click', e => {
+    if (!e.target.closest('[data-show]')) return;
+    goTo(hero, { offset: 0 });
+    ov.dataset.only = pType;
+    clearTimeout(ov._t); ov._t = setTimeout(() => delete ov.dataset.only, 6500);
+  });
+  renderPlanta(false);
+
+  /* ---------- lazer ---------- */
+  const LV = [
+    ['R', 'Rooftop', 'Piscina de borda com vista, lounge do mirante e coworking com terraço.', '1600573472550-8090b5e0745e', 'Lounge envidraçado com escada e vista para a piscina'],
+    ['L', 'Pavimento de lazer', 'Piscina adulto e infantil entre palmeiras, academia, salão de festas, espaço gourmet e brinquedoteca.', '1520250497591-112f2f40a3f4', 'Piscina com deck e vegetação'],
+    ['T', 'Térreo e subsolos', 'Hall com pé-direito duplo, jardim, pet place, bicicletário, sala de entregas e duas garagens com recarga para carro elétrico.', '1600566753190-17f0baa2a6c3', 'Chegada por um jardim com fachada contemporânea'],
+  ];
+  const levels = $('#levels'), lzimg = $('#lzimg');
+  levels.innerHTML = LV.map((l, i) => `<li><button type="button" role="tab" data-i="${i}" aria-selected="${i === 0}"><b>${l[0]}</b><strong>${l[1]}</strong><span>${l[2]}</span></button></li>`).join('');
+  lzimg.insertAdjacentHTML('afterbegin', LV.map((l, i) => `<img src="${IMG(l[3], 1400)}" alt="${l[4]}" loading="lazy" class="${i === 0 ? 'on' : ''}">`).join(''));
+  let lvCur = 0;
+  const setLevel = i => {
+    if (i === lvCur) return;
+    const imgs = $$('img', lzimg), old = imgs[lvCur];
+    imgs.forEach(m => m.classList.remove('prev'));
+    old.classList.remove('on'); old.classList.add('prev');
+    imgs[i].classList.add('on'); lvCur = i;
+    $$('button', levels).forEach((b, k) => b.setAttribute('aria-selected', k === i));
+    setTimeout(() => { if (lvCur !== imgs.indexOf(old)) old.classList.remove('prev'); }, 1150);
+  };
+  levels.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLevel(+b.dataset.i); });
+  levels.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') setLevel(+b.dataset.i); });
+
+  /* ---------- localização ---------- */
+  const PL = [['Mercado e padaria', '2 min a pé', 300, 300], ['Parque do Mirante', '3 min a pé', 500, 150], ['Colégio Horizonte', '6 min a pé', 200, 170], ['Hospital Santa Clara', '8 min de carro', 600, 380], ['Shopping Vale', '10 min de carro', 110, 420], ['Centro', '15 min de carro', 640, 60]];
+  $('#places').innerHTML = PL.map((p, i) => `<li data-i="${i}" tabindex="0" data-rv style="transition-delay:${i * 70}ms"><i>${i + 1}</i><span>${p[0]}</span><span>${p[1]}</span></li>`).join('');
+  $('#pois').innerHTML = PL.map((p, i) => `<g class="poi" data-i="${i}" style="--i:${i}"><path class="ln" d="M350 240L${p[2]} ${p[3]}"/><g transform="translate(${p[2]} ${p[3]})"><circle r="11"/><text>${i + 1}</text></g></g>`).join('');
+  const hiP = i => { $$('#places li').forEach((l, k) => l.classList.toggle('on', k === i)); $$('#pois .poi').forEach((g, k) => g.classList.toggle('on', k === i)); };
+  $('#places').addEventListener('pointerover', e => { const l = e.target.closest('li'); if (l) hiP(+l.dataset.i); });
+  $('#places').addEventListener('focusin', e => { const l = e.target.closest('li'); if (l) hiP(+l.dataset.i); });
+  $('#places').addEventListener('pointerleave', () => hiP(-1));
+
+  /* ---------- formulário de visita ---------- */
+  const sel = $('#fUn');
+  sel.innerHTML = '<option value="">Ainda não sei, quero sugestões</option>' + FLOORS.slice().reverse().map(f => {
+    const opts = f.units.filter(u => u.s !== 'v').map(u => `<option value="${u.id}">${aptName(u)} · ${TYPES[u.t].nome} · ${TYPES[u.t].area} m²${u.s === 'r' ? ' (fila de espera)' : ''}</option>`).join('');
+    return opts ? `<optgroup label="${f.n >= 21 ? 'Cobertura' : f.n + 'º andar'}">${opts}</optgroup>` : '';
+  }).join('');
+  const zap = $('#fZap');
+  zap.addEventListener('input', () => { const d = zap.value.replace(/\D/g, '').slice(0, 11); zap.value = d.length < 3 ? d : d.length < 8 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; });
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const out = $('#fMsgOut');
+    if (!$('#fNome').value.trim() || zap.value.replace(/\D/g, '').length < 10) { out.className = 'msg'; out.textContent = 'Preencha seu nome e um WhatsApp com DDD.'; return; }
+    out.className = 'msg ok';
+    out.textContent = `Pedido registrado, ${$('#fNome').value.trim().split(' ')[0]}. Na versão real, um corretor confirma pelo WhatsApp em até 1 hora. (Demonstração: nada foi enviado.)`;
+  });
+
+  /* ---------- títulos palavra por palavra ---------- */
+  $$('[data-split]').forEach(h => {
+    let i = 0;
+    const wrapWords = (text, cls) => text.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="w"><span${cls ? ` class="${cls}"` : ''} style="--i:${i++}">${w}</span></span>`).join('');
+    h.innerHTML = [...h.childNodes].map(n => n.nodeType === 3 ? wrapWords(n.textContent) : n.nodeName === 'BR' ? '<br>' : wrapWords(n.textContent, n.className)).join('');
+  });
+
+  /* ---------- cursor e botões magnéticos ---------- */
+  const cbub = $('#cbub');
+  if (fine) {
+    let bx = 0, by = 0, tx = 0, ty = 0, on = false;
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      const t = e.target.closest && e.target.closest('[data-cursor]');
+      const want = !!t && !aptOpen;
+      if (want) cbub.textContent = t.getAttribute('data-cursor');
+      if (want !== on) { on = want; cbub.classList.toggle('on', on); }
+    }, { passive: true });
+    const loop = () => { bx += (tx - bx) * .22; by += (ty - by) * .22; cbub.style.left = bx + 'px'; cbub.style.top = by + 'px'; requestAnimationFrame(loop); };
+    loop();
+    if (!reduce) $$('.mag').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 12}px, ${((e.clientY - r.top) / r.height - .5) * 10}px)`; });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* ---------- revelações ao rolar ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target; t.classList.add('in'); io.unobserve(t);
+    $$('[data-count]', t).forEach(c => countUp(c));
+    if (t.matches('[data-count]')) countUp(t);
+    if (t.id === 'pgrid') drawPlan($('#pplan'));
+  }), { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-rv], [data-rv-k], [data-clip], [data-split]:not(h1), #steps, #map, #fwm, .nums li, .big, .cond li, #pgrid').forEach(x => io.observe(x));
+
+  /* ---------- rolagem: navegação, parallax da fachada e faixa corrida ---------- */
+  const nav = $('#nav'), copy = $('#heroCopy'), mqSk = $('#mqSk'), projImg = $('#projImg');
+  let lastY = 0;
+  const onScroll = (y, v = 0) => {
+    nav.classList.toggle('solid', y > 40);
+    nav.classList.toggle('hide', y > innerHeight && y > lastY && !aptOpen); lastY = y;
+    if (!reduce && !touch.matches && y < innerHeight * 1.2) {
+      sy = y;
+      copy.style.transform = `translate3d(0, ${-y * .18}px, 0)`; copy.style.opacity = Math.max(0, 1 - y / (innerHeight * .7));
+      if (!aptOpen) tower.style.transform = `translate3d(0, ${y * .12}px, 0)`;
+      parallax();
+    }
+    if (!reduce) mqSk.style.transform = `skewX(${Math.max(-8, Math.min(8, -v * .35)).toFixed(2)}deg)`;
+    if (!reduce && projImg) { const r = projImg.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) projImg.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -.08).toFixed(1)}px`; }
+  };
+  if (lenis) lenis.on('scroll', e => onScroll(e.scroll, e.velocity));
+  else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+
+  addEventListener('resize', () => { if (aptOpen && !busy) aimStage(aI); });
+  apply(flat(quadT(ROWS - 14, ROWS - 13)));
+  if (reduce) { scene.classList.add('built'); }
+  /* ---------- abertura: o elevador sobe do térreo ao 22º e as portas abrem para a fachada ---------- */
+  function opening() {
+    const op = $('#op');
+    if (!op) { setTimeout(intro, 150); return; }
+    if (reduce || /^#(apto|andar)-/.test(location.hash)) { op.remove(); setTimeout(intro, reduce ? 0 : 150); return; }
+    const root = document.documentElement;
+    root.classList.add('lock'); if (lenis) lenis.stop();
+    const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms));
+    const photo = $('.scene img.photo');
+    const ready = new Promise(res => {
+      if (photo.complete) return res();
+      photo.addEventListener('load', res, { once: true }); photo.addEventListener('error', res, { once: true });
+      setTimeout(res, 7000);                       // não segura o visitante se a rede estiver lenta
+    });
+    const opM = $('#opM');
+    const meters = (dur) => {
+      const t0 = performance.now(), ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / dur)); opM.textContent = Math.round(71 * ease(p)); if (p < 1 && !opened) requestAnimationFrame(step); };
+      requestAnimationFrame(step); at(dur + 80, () => { opM.textContent = 71; });
+    };
+    let opened = false;
+    const open = fast => {
+      if (opened) return; opened = true;
+      T.forEach(clearTimeout);
+      op.classList.add('s4');
+      setTimeout(() => { op.classList.add('s5'); intro(); }, fast ? 250 : 700);
+      setTimeout(() => {
+        op.remove();
+        if (!aptOpen) { root.classList.remove('lock'); if (lenis) lenis.start(); }
+      }, (fast ? 250 : 700) + 1750);
+    };
+    at(80, () => op.classList.add('s1'));
+    at(650, () => { op.classList.add('s2'); meters(3200); });
+    at(4050, () => op.classList.add('s3'));
+    at(5900, () => ready.then(() => open(false)));
+    const skip = () => open(true);
+    op.addEventListener('click', skip);
+    addEventListener('keydown', function k(e) { if (opened) return removeEventListener('keydown', k); if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skip(); });
+    addEventListener('wheel', skip, { once: true, passive: true });
+    addEventListener('touchmove', skip, { once: true, passive: true });
+  }
+  opening();
+
+  // links diretos: #apto-1401 abre a unidade, #andar-14 destaca o andar
+  const deepF = location.hash.match(/^#andar-(\d{1,2})$/);
+  if (deepF) { const f = FLOORS.find(x => x.n === Math.min(21, +deepF[1])); if (f) setTimeout(() => focusFloor(FLOORS.indexOf(f), 0), reduce ? 0 : 3600); }
+  const deep = location.hash.match(/^#apto-(\d{3,4})$/);
+  if (deep) { const u = UNITS.find(x => x.id === deep[1]); if (u) setTimeout(() => openApt(FLOORS.indexOf(u.floor), u.floor.units.indexOf(u)), reduce ? 0 : 1600); }
+})();
+</script>
+</body>
+</html>

@@ -10,7 +10,9 @@
   var VERSION = 1;
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   var PIXEL_ID = '1662759838639966';
-  var POLICY = 'privacidade.html#cookies';
+  // resolve a política a partir do próprio script, para funcionar também em subpastas (ex.: /edificio-nivium/)
+  var SELF = document.currentScript && document.currentScript.src;
+  var POLICY = SELF ? new URL('../../privacidade.html#cookies', SELF).href : 'privacidade.html#cookies';
 
   function read() {
     try {
